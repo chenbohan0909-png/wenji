@@ -1,0 +1,63 @@
+#ready{width:min(480px,96vw);max-height:95dvh;overflow:auto;padding:0;border:2px solid var(--g);border-radius:12px;outline:none;color:#34291e;text-align:left;background:#fff4df;font:16px/1.45 "Songti SC",serif}
+#ready::backdrop{background:#130f0aa8;backdrop-filter:blur(5px)}
+#ready [hidden]{display:none!important}
+#ready button{margin:0;padding:6px;border:1px solid #9d754d75;border-radius:5px;letter-spacing:1px;background:#fffaf0;color:var(--c);font-weight:bold}
+#ready button:disabled{opacity:.55;cursor:default}
+#ready button:hover{text-decoration:none;border-color:var(--g)}
+#ready .crest{display:flex;align-items:center;gap:14px;background:linear-gradient(96deg,var(--c) 32%,transparent 150%),var(--vista) center/cover;color:#fff6e1;border-bottom:3px double var(--g);padding:13px 22px}
+#ready .crest img{border:1px solid var(--g);background:#f5dfb8;width:64px;height:64px;object-fit:cover}
+#ready h2{font-size:25px;letter-spacing:4px;margin:2px 0 0}
+#ready small{color:#ffe6b4;letter-spacing:2px}
+#ready #dismiss{margin-left:auto;width:42px;font:26px Georgia;background:#1b100757;color:white;border-radius:50%}
+#paper{padding:6px 24px 22px;background:radial-gradient(ellipse at 95% 90%,#d99d3921,transparent 55%)}
+#ready .label{display:flex;align-items:center;justify-content:space-between;color:var(--c);font-weight:700;font-size:17px;margin:14px 0 8px}
+#ready .label span,#ready #audition{color:#8a4722;font-size:13px;font-weight:500}
+#ready #audition{background:none;border:0;min-height:28px;padding:0}
+#ready .tabs,#ready .toggles,#ready .entry,#ready .row4{display:flex;gap:8px}
+#ready .tabs button,#ready .toggles label,#ready .row4 button{flex:1}
+#ready button[aria-pressed=true],#ready .primary{background:var(--c);color:#fff4d8;outline:1px solid var(--g);outline-offset:-4px}
+#ready .primary{display:block;width:100%;min-height:50px;letter-spacing:4px;font-size:18px;margin-top:14px}
+#ready p,#issue,#sayStatus{font:14px/1.55 system-ui;color:#675442;margin:7px 0}
+#ready .toggles label{display:flex;gap:8px;align-items:center;border-block:1px solid #c79b654f;padding:9px 0}
+#ready input[type=checkbox]{appearance:auto;margin:0;accent-color:var(--c);width:19px;height:19px}
+#ready .entry input,#ready #draft4{min-width:0;background:#fffcf5;border:1px solid #af9067;border-radius:5px;font-size:16px}
+#ready .entry button{min-width:60px}
+#ready #issue,#ready .private{color:#952f1d}
+#ready #round{padding-top:10px}
+#ready #round button{margin:4px 4px 4px 0;padding-inline:10px}
+#ready #round strong{display:block;margin:12px 0;color:var(--c);font-size:19px}
+#ready #round .record{max-height:20vh;overflow:auto;border-block:1px solid #c39a65;padding:5px 0}
+#ready #round .private{padding:8px;background:#f4dfc7}
+#ready #round input[type=checkbox]{vertical-align:middle;margin:0 5px 0 10px}
+@media(max-width:500px),(max-height:730px){
+ #paper{padding:4px 16px 15px}
+ #ready .crest{padding:9px 15px}#ready .crest img{width:52px;height:52px}
+ #ready h2{font-size:22px}#ready .label{margin:9px 0 5px}
+ #ready p{font-size:13px;margin:5px 0}
+ #ready .tabs button{padding:4px 1px;font-size:15px}
+}
+#ready label{color:#402f20;letter-spacing:1px}
+#ready label:before,#ready label:after{display:none}
+#ready #round label{display:inline-flex;gap:2px;align-items:center}
+#ready .toggles label:has(:disabled){color:#796b59}
+#ready .label span{letter-spacing:0}
+#ready .entry input{padding:8px}
+#ready #launch{position:sticky;bottom:0;z-index:2}
+@media(max-height:640px){
+ #ready{max-height:98dvh}
+ #ready .crest{padding:5px 12px}#ready .crest img{width:40px;height:40px}
+ #ready h2{font-size:18px;margin:0}#ready small{font-size:12px}
+ #ready .label{font-size:15px;margin:4px 0 3px}
+ #ready .tabs button,#ready .entry button{min-height:36px}
+ #ready .toggles label{padding:5px 0}
+ #ready p,#ready .label span{font-size:12px;line-height:1.35;margin:3px 0}
+ #ready .primary{margin:6px 0 0;min-height:42px}
+ #paper{padding:4px 12px 10px}
+}
+/* 避免密码框触发系统安全键盘，遮罩不接收点击。 */
+#ready .name-field{position:relative;flex:1;min-width:0;display:flex}
+#ready #secret{width:100%;caret-color:var(--c);font-family:system-ui,sans-serif}
+#ready .name-field:not(.revealed) #secret{color:transparent;-webkit-text-fill-color:transparent}
+#ready #secret::placeholder{color:#776a5b;-webkit-text-fill-color:#776a5b}
+#ready #nameMask{position:absolute;inset:1px 9px;display:flex;align-items:center;overflow:hidden;pointer-events:none;font:13px system-ui;letter-spacing:3px}
+#ready .revealed #nameMask{display:none}

@@ -1,0 +1,117 @@
+<!doctype html><html lang=zh-CN><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="/themed/N0-face.webp"><title>问迹 · 游戏大厅</title>
+<style>
+*{box-sizing:border-box}body{--c:#123e40;--g:#edca87;background:#fff3df;color:var(--c);margin:0;font:17px "Songti SC",serif}body.W{--c:#542f20;--g:#ffbf79}body.E{--c:#721d2a;--g:#ffda83}
+button,input,textarea{font:inherit;color:inherit}button{border:0;background:none;cursor:pointer;min-height:42px}button:hover{filter:brightness(1.12);text-decoration:underline;text-underline-offset:5px}header,footer,nav,.line{display:flex;align-items:center;justify-content:space-between}header{padding:0 6%;height:74px;background:var(--c);color:#fff1d8;border-bottom:4px double var(--g)}header button{display:flex;align-items:center;gap:7px}header button:first-child{margin-right:auto}header svg,.line svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.6}header svg{color:var(--g)}header span{border:1px solid var(--g);border-radius:50%;width:36px;line-height:34px;background:#f9e7c4;color:var(--c)}
+main{position:relative;min-height:calc(100svh - 74px);display:grid;grid-template-columns:52% 48%;align-items:center;padding:26px max(5vw,calc(50vw - 545px)) 66px;overflow:hidden}
+#land{position:absolute;left:0;bottom:0;width:100%;height:85%;z-index:-2}
+.stage{position:relative;display:flex;justify-content:center;align-items:center;height:clamp(485px,75svh,810px)}
+canvas{height:100%;max-width:88%;object-fit:contain;touch-action:pan-y;cursor:grab;filter:drop-shadow(0 6px 5px #53341b24);position:relative}
+#portrait{width:min(76%,45vh);aspect-ratio:1;border-radius:50%;border:5px double var(--c);box-shadow:0 0 0 5px #ffeacd}
+#tag{position:absolute;left:5%;top:22%;writing-mode:vertical-rl;font-size:36px;letter-spacing:6px;border-right:1px solid;padding-right:8px}#tag small{font-size:15px;background:#ad3923;color:white;padding:6px 2px;letter-spacing:3px;margin-top:10px}
+section{text-align:center;max-width:455px;width:100%;margin:auto}h1{font:normal 86px/1.1 "STKaiti","Kaiti SC",serif;letter-spacing:7px;margin:0}sup{font:14px "Songti SC";writing-mode:vertical-rl;background:#ad3923;color:white;letter-spacing:3px;padding:5px 2px;vertical-align:top;margin:10px 0 0 -5px} .line{justify-content:center;gap:12px;margin:14px 0 22px;font-size:20px}.line button{display:flex;align-items:center;gap:4px;font-size:15px;border-bottom:1px solid}
+.panel,dialog{background:var(--c);color:#fff1d6;padding:30px 32px;border:1px solid var(--c);outline:1px solid var(--g);outline-offset:-7px;box-shadow:0 12px 30px #2d1f172e;border-radius:6px;position:relative;isolation:isolate}
+#pattern{position:absolute;inset:0;width:100%;height:100%;opacity:.09;z-index:-1}
+label{display:flex;align-items:center;gap:12px;color:var(--g);letter-spacing:5px;font-size:15px}label:before,label:after{content:'';height:1px;background:currentColor;opacity:.45;flex:1}
+nav{margin:12px 0 22px;gap:8px}nav button{flex:1;border:1px solid #eace9166;border-radius:3px;padding:0;font-size:16px}button[aria-pressed=true]{background:#fff1d6;color:var(--c);font-weight:bold}
+#start{width:100%;background:linear-gradient(110deg,var(--g),#fff0bf,var(--g));color:var(--c);height:60px;font:bold 25px "Songti SC";letter-spacing:6px;outline:1px solid;outline-offset:-5px;clip-path:polygon(10px 0,calc(100% - 10px) 0,100% 10px,100% calc(100% - 10px),calc(100% - 10px) 100%,10px 100%,0 calc(100% - 10px),0 10px)}
+footer{position:absolute;bottom:0;width:100%;justify-content:center;gap:16px;background:#fff3dfea;font-size:15px}
+dialog{width:min(410px,94vw);text-align:center}dialog::backdrop{background:#10181888}dialog button{border:1px solid #efd09788;padding:5px 13px;margin:5px}dialog img{display:block;width:56px;border-radius:50%}dialog input,textarea{background:#fff3df;color:#28231c;width:100%;padding:10px}input[type=checkbox]{width:auto}h2{margin:0 0 16px}
+@media(max-width:850px){
+header{height:54px;padding:0 3%;font-size:15px}header span{width:30px;line-height:28px}main{display:block;min-height:0;padding:0 14px 43px}.stage{height:max(288px,calc(100svh - 372px));padding-top:5px}#land{top:0;height:70%}#tag{left:8%;top:36%;font-size:26px}h1{position:absolute;top:18px;left:6%;font-size:40px;letter-spacing:1px}sup{font-size:10px;margin:3px 0 0 3px}#portrait{width:min(60%,32vh)}.line{font-size:16px;gap:6px;margin:0 0 6px;background:#fff3dfdd;border-radius:25px}.line button{font-size:14px;padding:1px;border:0}.panel{padding:16px 18px}nav{margin:6px 0 10px;gap:5px}nav button{font-size:15px}#start{height:48px;font-size:21px}label{font-size:13px}footer{left:0}.line svg{width:17px}}
+@media(max-height:660px) and (max-width:850px){.stage{height:calc(100svh - 380px);min-height:180px;overflow:hidden}canvas{height:164%;align-self:flex-start}h1{font-size:31px}#tag{font-size:21px}}
+.line button{white-space:nowrap}
+@media(max-width:360px){.line{font-size:13px;gap:2px}.line button{font-size:12px}header button{padding:2px}}
+
+#land{inset:0;height:100%;background:url(scenes.png) 50% .25% no-repeat}
+body.W #land{background-position:50% 50%}body.E #land{background-position:50% 99.75%}
+
+#land{background-size:100% 301.5%;width:max(100%,calc(300svh - 222px),1731px);left:50%;transform:translateX(-50%)}
+h1,#tag{color:#fff3df;text-shadow:0 2px 6px #261305,0 0 16px #301600}
+#tag{background:var(--c);padding:14px 7px;border:3px double var(--g)}
+.line{background:#fff3dff5;border-radius:30px;box-shadow:0 4px 18px #25120140}
+@media(max-width:850px){
+#land{width:max(100%,calc(300svh - 1020px),940px);height:calc(100% - 258px);left:65%;mask-image:linear-gradient(black 85%,transparent)}
+body.W #land,body.E #land{left:32%}
+#tag{left:4%;padding:9px 3px;font-size:23px}h1{left:4%}
+.line{gap:4px}
+}
+@media(max-width:850px) and (max-height:660px){#land{width:max(100%,calc(300svh - 1020px),690px)}}
+
+#bust{background:url(han.png) no-repeat;background-size:301% 201%;aspect-ratio:2/3;height:min(100%,63vw);mask-image:linear-gradient(#000 72%,transparent 99%);filter:drop-shadow(0 4px 10px #51200026)}
+.stage{overflow:visible}
+#tag{left:0;top:30%}
+#land:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 48%,#fff3df66 80%,#fff3df 100%)}
+@media(max-width:850px){
+#bust{height:min(106%,137vw);margin-top:7%}
+#tag{left:1%;top:33%;font-size:21px}
+.stage{padding-top:14px;overflow:hidden}
+h1{font-size:34px;left:3%}
+.line{position:relative;margin-top:-12px;margin-bottom:12px}
+}
+@media(max-width:360px){h1{font-size:26px}#tag{font-size:16px}}
+
+.N #land{width:100%;left:0;transform:none;background:url(lake.png) center center/cover no-repeat}
+.N #land:after{background:linear-gradient(transparent 77%,#fff3dfaa)}
+:is(.S,.N) .stage{align-items:end}
+:is(.S,.N) #bust{height:88%;mask-image:linear-gradient(black 76%,transparent 100%)}
+@media(max-width:850px){
+.N #land{background-position:33% center}
+:is(.S,.N) #bust{height:min(84%,114vw);margin:0 0 0 12%}
+:is(.S,.N) #tag{top:46%;left:4%}
+}
+.N #bust{background-image:url(busts.png)}
+#start:disabled{cursor:default;opacity:.8;font-size:18px;letter-spacing:3px;text-decoration:none}
+.mini{display:block;width:56px;height:84px;background:url(han.png) no-repeat;background-size:301% 201%}
+</style><link rel="stylesheet" href="welcome.css">
+<header><button id="user"><span>客</span><strong>过客</strong></button><button id="stats"><svg viewBox="0 0 24 24"><path d="M6 3h12v6a6 6 0 0 1-12 0zM6 5H2q0 7 5 7m11-7h4q0 7-5 7m-5 3v6m-5 0h10"/></svg>战绩</button><button id="settings"><svg viewBox="0 0 24 24"><path d="M2 7h6m5 0h9M2 17h10m5 0h5"/><circle cx="10" cy="7" r="2.5"/><circle cx="14" cy="17" r="2.5"/></svg>设置</button></header>
+<main>
+<div id="land" aria-hidden="true"></div>
+<div class="stage"><div id="greeting"></div><div id="bust" role="img"></div><div id="tag"></div></div>
+<section><h1>问迹<sup>猜人物</sup></h1>
+<div class="line"><button aria-label="试听原声" id="play"><svg viewBox="0 0 24 24"><path d="M2 9h5l6-5v16l-6-5H2zM16 8q4 4 0 8m3-11q7 7 0 14"/></svg></button><span id="hello"></span><button id="swap">换对手 ⇄</button></div>
+<div class="panel"><svg id="pattern"><pattern id="tile" width="42" height="42" patternUnits="userSpaceOnUse"><path id="motif" stroke="currentColor" fill="none"/></pattern><rect width="100%" height="100%" fill="url(#tile)"/></svg>
+<div class="theme13"><label>选择主题</label><button id="again13" hidden></button></div><nav><button>三国正史</button><button>水浒传</button><button>古代皇帝</button></nav>
+<label>对局玩法</label><nav><button>我来猜</button><button>AI 来猜</button><button>双向对猜</button></nav>
+<div id="chooseNote" role="status"></div><button id="start">开始游戏</button></div></section>
+<footer><button id="rules">玩法规则</button>◇<button id="nominate11">申请收录</button>◇<button id="feedback">意见反馈</button>◇<button id="share18">分享游戏</button></footer></main>
+<dialog><h2></h2><div id="body"></div><button id="closePublic">关闭</button></dialog>
+<dialog id="gate16" aria-labelledby="title16">
+ <div class="frame16"></div>
+ <div class="mark16">
+  <h1 id="title16">问迹<span>推<br>理</span></h1>
+  <p>一问一答，寻迹识人</p>
+  <button id="enter16" autofocus>点击进入问迹</button>
+ </div>
+</dialog>
+<audio></audio><script src="roles-ui.js"></script><script src="greeting-policy.js"></script><script src="music.js"></script><script src="hall.js"></script><link rel="stylesheet" href="pick.css">
+<dialog id="pick" aria-label="选择对手">
+<div class="rail"><button id="leave">‹ 返回大厅</button><strong>选择对手</strong><span id="number"></span></div>
+<div class="model" role="img"><span class="lamplight" aria-hidden="true"></span></div>
+<div class="bio">
+<div class="identity"><strong id="rname"></strong><span id="animal"></span><button id="listen">▷ 试听原声</button></div>
+<div id="trait"></div><p id="strategy"></p>
+<div id="faces"></div>
+<button id="confirmRole">确认选择</button>
+</div></dialog><script defer src="pick.js"></script><link rel="stylesheet" href="setup.css">
+<dialog id="ready" aria-labelledby="heading">
+<div class="crest"><img id="rival" alt=""><div><small id="chapter"></small><h2 id="heading">开局设置</h2></div><button id="dismiss" aria-label="返回大厅">×</button></div>
+<div id="paper">
+<div id="options">
+<div class="label">对局玩法</div>
+<div id="ways" class="tabs"><button>我来猜</button><button>AI 来猜</button><button>双向对猜</button></div>
+<p id="how"></p>
+<div class="label">难度 <span id="suggest"></span></div>
+<div id="levels" class="tabs"><button>简单</button><button>普通</button><button>困难</button></div>
+<p id="range"></p>
+<div class="label">对话方式 <button id="audition">▷ 试听原声</button></div>
+<div class="toggles"><label><input id="dictate" type="checkbox">语音输入</label><label><input id="speak" type="checkbox">角色播报</label></div>
+<p id="soundInfo"></p>
+<div id="privateLock" hidden><label class="label" for="secret">私下出题 <span>仅自己可见</span></label>
+<div class="entry"><div class="name-field"><input type="text" lang="zh-CN" inputmode="text" id="secret" maxlength="32" placeholder="输入人物姓名" autocomplete="off" spellcheck="false" autocapitalize="off" autocorrect="off"><span aria-hidden="true" id="nameMask"></span></div><button id="peek" aria-controls="secret" aria-pressed="false">显示</button></div>
+<p>可选本主题内任一已收录人物，锁定后不能更改。</p></div>
+<div id="issue" role="alert"></div>
+<button class="primary" id="launch">开始对局</button>
+</div>
+<div id="round" hidden></div>
+</div></dialog>
+<link rel="stylesheet" href="battle.css"><link rel="stylesheet" href="results.css"><script src="results.js"></script><script src="setup.js"></script></html>

@@ -1,0 +1,191 @@
+#ready.finished #round{grid-template-columns:46% 54%;grid-template-rows:100%;min-height:0}
+.land6{position:relative;isolation:isolate;padding:5%;color:#fff4d8;background:linear-gradient(#120e0899,transparent 35%,#100b07aa)}
+.land6:before{content:"";position:absolute;inset:7% 0 0;background:var(--painting) center bottom/contain no-repeat;z-index:-1}
+.folio6{letter-spacing:3px;text-shadow:1px 1px 5px #211}
+.quote6{position:absolute;left:7%;right:7%;bottom:7%;border:1px solid var(--g);padding:18px 22px;background:#1e1812df;line-height:1.7;font-size:19px}
+.quote6 b,.quote6 #sayStatus{color:var(--g)}
+#ready.finished #round .replay{position:absolute;right:10px;top:6px;color:var(--g);background:none;border:0;font-size:14px}
+.sheet6{overflow:auto;display:flex;flex-direction:column;background:radial-gradient(ellipse at top right,#eac88566,transparent 60%),#fff6e5;border-left:5px double #ba915c}
+.leaf6{width:min(100%,620px);padding:clamp(20px,4vw,55px);margin:auto;outline:none;overflow-wrap:anywhere}
+.mark6,.card6 span{color:#944623;font-weight:bold;letter-spacing:2px}
+#ready.finished h2{font-size:clamp(28px,3vw,44px);color:var(--c);margin-top:8px}
+#ready.finished .leaf6 p{font-size:16px;line-height:1.7}
+.card6{border-top:1px solid #ba915c85;padding:14px 0;line-height:1.6}
+.card6 strong{font-size:24px;color:var(--c);margin-left:15px}
+.fact6{background:#edd6ab80;padding:8px 14px;border-radius:0 14px 14px 14px;margin-top:8px;color:#633819;font-size:15px}
+.row6{display:flex;gap:10px}
+.row6 button{flex:1}
+#ready.finished #round .again6{width:100%;min-height:54px;background:var(--c);color:#fff4d6;outline:1px solid var(--g);outline-offset:-5px;font-size:20px;margin:12px 0;letter-spacing:4px}
+#ready.finished #round .row6:last-child button{border:none;background:none}
+.log6{display:grid;grid-template-columns:auto 1fr auto;gap:14px;padding:15px 0;border-bottom:1px solid #ac824a55}
+.log6 strong,.leaf6 h3{color:var(--c)}
+dialog.book6{width:min(910px,96vw);max-height:94dvh;overflow:auto;padding:24px}
+.book6 h2{margin:4px 0 16px}
+.filters6,.summary6,.values6{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.filters6{grid-template-columns:repeat(4,1fr);margin-bottom:12px}
+.filters6 select{font:inherit;color:#ffe6bb;background:var(--c);padding:9px;border:1px solid #ebca8b80;border-radius:4px}
+.summary6{background:#fff4df;text-align:left;padding:12px 22px;color:#463321;font:15px/1.6 system-ui;gap:24px;overflow-wrap:anywhere}
+.summary6 h3{font:700 21px "Songti SC",serif;color:var(--c);margin:12px 0}
+.summary6 p,.recent6{margin:0;padding:8px 0;border-bottom:1px solid #94673533}
+.recent6{font-size:14px}
+.chart6{text-align:center}
+.radar{display:block;width:100%;max-width:320px;margin:auto}
+.values6{gap:2px;color:var(--c)}
+.book6 details{margin:16px auto;font-size:15px;line-height:1.65}
+.book6 summary{cursor:pointer}
+@media(max-width:760px){
+ #ready.finished #round{display:block;height:auto;background-attachment:fixed}
+ .land6{height:clamp(195px,29dvh,275px);padding:12px;font-size:14px}
+ .land6:before{inset:12% 46% 0 0;background-position:left bottom}
+ .folio6{letter-spacing:1px;text-align:right}
+ .quote6{left:44%;right:3%;bottom:10%;padding:12px;font-size:16px;line-height:1.5}
+ .sheet6{border:0;border-top:4px double #ba915c;min-height:71dvh}
+ .leaf6{margin:0 auto}
+ dialog.book6{padding:18px 14px}
+ .summary6{grid-template-columns:100%;padding:12px}
+ .filters6{grid-template-columns:repeat(2,1fr)}
+ .log6{gap:7px;font-size:15px}
+}
+#ready.finished .leaf6 small{display:block;color:#715239;line-height:1.65;margin:10px 0;letter-spacing:0}
+#ready.finished .leaf6 h3{margin-bottom:6px}
+#ready.finished .leaf6 summary{cursor:pointer}
+
+/* 对局评价 */
+dialog.survey10{padding:0;outline:0;width:min(436px,94vw);max-height:94dvh;overflow:auto;background:#fff6e5;color:#213d38;border:1px solid #d3ac69;text-align:left}
+.survey10::backdrop{background:#071a1ddd;backdrop-filter:blur(3px)}
+.cap10{display:flex;align-items:center;justify-content:space-between;padding:20px 24px;background:linear-gradient(100deg,#0c3435fa,#143834aa 68%,#16363066),url(themed/lake.webp) center 42%/cover;color:#fff5db;border-bottom:3px double #e8c17e}
+.cap10 small{color:#ffe2a2;letter-spacing:1px}
+.cap10 h2{margin:5px 0 0;font-size:26px;letter-spacing:3px}
+.survey10 button{margin:0;font-size:16px;border-radius:5px}
+.cap10 button{font:25px sans-serif;color:white;border:0}
+.body10{padding:16px 24px 22px}
+.body10 p{margin:0;line-height:1.55}
+.body10 .hint10,.scale10{font-size:14px;color:#775c3f}
+.field10{border:0;padding:0;margin:16px 0;min-width:0}
+.field10 legend{font-weight:bold;padding:0;margin:0 0 8px}
+.picks10,.scale10{display:flex;justify-content:space-between;gap:7px}
+.picks10 button{flex:1;min-height:40px;padding:4px;border:1px solid #cbb58b;background:#fffbf3;color:#583c26}
+.stuck .picks10{display:grid;grid-template-columns:repeat(4,1fr)}
+.picks10 [aria-pressed=true]{background:#174b44;border-color:#174b44;color:#fff4d7;box-shadow:inset 0 0 0 2px #174b44,inset 0 0 0 3px #daba7a}
+.rating button{font:bold 20px Georgia,serif}
+.scale10{margin-top:4px;font-size:13px}
+.survey10 .submit10{width:100%;background:#943f27;color:#fff6dc;min-height:46px;letter-spacing:2px}
+.survey10 .submit10:disabled{background:#e0d4bc;color:#6b604e;cursor:default}
+.body10 .privacy10{text-align:center;margin-top:9px}
+.issue10:not(:empty){padding-bottom:8px;color:#9a3522}
+.note10{padding:14px 0 20px}
+.note10 strong{font-size:21px}
+.note10 p{margin-top:10px}
+.draft10{border-top:1px solid #dabd90;padding:12px 0 4px;margin:10px 0}
+.draft10 summary{cursor:pointer;font-size:15px}
+.draft10 textarea{background:#fffdf6;border:1px solid #cbb58b;margin:12px 0 4px;font-size:16px;resize:vertical}
+#ready.finished #round .row6:last-child{gap:0}
+#ready.finished #round .row6:last-child button{padding:6px 1px;letter-spacing:0;font-size:15px}
+@media(max-width:360px),(max-height:720px){
+ .body10{padding:10px 14px}.cap10{padding:12px 14px}.field10{margin:10px 0}.field10 legend{margin-bottom:5px}.picks10 button{font-size:15px;min-height:36px}.picks10{gap:5px}.body10 .hint10{font-size:13px}
+}
+@media(max-height:620px) and (orientation:portrait){
+ .cap10{padding:7px 14px}.cap10 h2{margin:1px 0 0;font-size:21px}
+ .survey10 .field10{margin:7px 0}.survey10 .field10 legend{margin-bottom:3px;font-size:16px}
+ .body10 .privacy10{margin-top:4px}.survey10 .submit10{min-height:41px}
+ .survey10 .body10{padding:6px 14px}
+}
+@media(orientation:landscape) and (min-width:650px) and (max-height:520px){
+ dialog.survey10:has(.field10){width:min(780px,96vw)}
+ .survey10:has(.field10) .cap10{padding:4px 16px}
+ .survey10:has(.field10) .cap10>div{display:flex;align-items:center;flex-direction:row-reverse;gap:20px}
+ .survey10 .cap10 h2{font-size:21px;margin:0}
+ .body10:has(.field10){display:grid;grid-template-columns:1fr 1.15fr;gap:8px 20px;align-items:start}
+ .body10:has(.field10)>p,.body10:has(.field10) details{grid-column:1/-1}
+ .body10 .field10{margin:0}
+ .body10 .issue10:empty{display:none}
+ .body10:has(.field10) .submit10{grid-column:2;min-height:40px}
+ .body10:has(.field10) .privacy10{grid-column:1;grid-row:4;text-align:left}
+ .body10:has(.issue10:not(:empty)) .privacy10{grid-row:5}
+}
+
+/* 人物收录 */
+.nomination11 .cap10{background-image:linear-gradient(95deg,#0a292cee,#0a292c99 55%,#0a292c44),var(--scene11)}
+.nomination11 .body10{display:block}
+.nomination11 .field10{margin:4px 0 18px}
+.nomination11 label{display:block;font-weight:bold;letter-spacing:0;text-align:left}
+.nomination11 input{margin:8px 0;border:1px solid #c5a674;border-radius:5px;background:#fffdf7;font-size:16px}
+.nomination11 input:focus{outline:2px solid #235750}
+.nomination11 .message11{color:#9e3825;font-size:15px;margin:12px 0}
+.nomination11 .note10 p:last-child{color:#725136;font-size:15px}
+#ready #issue button,#ready.finished #round .apply11{display:block;margin:5px 0;border:none;padding:0;background:none;color:#8d401e;text-decoration:underline;text-underline-offset:4px;min-height:32px;font-size:15px}
+@media(max-width:480px){body main footer{gap:6px;font-size:14px}body main footer button{padding:0 2px}}
+@media(max-width:360px){.nomination11 .picks10 button{font-size:14px}}
+@media(orientation:landscape) and (max-height:520px){
+ .nomination11 .body10{padding:8px 16px}.nomination11 .field10{margin:0 0 6px}
+ .nomination11 .message11{margin:5px 0}.nomination11 input{margin:4px 0;padding:6px}
+}
+
+/* 原页面内的对局恢复 */
+dialog.recovery12{width:min(396px,93vw)}
+.recovery12 .cap10{background-image:linear-gradient(100deg,#0b3735f5,#16383477),var(--vista,url(themed/lake.webp))}
+.recovery12 .body10 p{font-size:16px;line-height:1.7;margin:3px 0}
+.choices12{display:flex;gap:10px;margin-top:18px}
+.choices12:empty{display:none}
+.choices12 button{flex:1;border:1px solid #bc9664;color:#784325;background:#fff9ec;padding:7px 2px}
+.choices12 button:first-child{background:#174b44;color:#fff1cd;border-color:#174b44}
+.choices12 button:disabled{opacity:.6;cursor:wait}
+
+body header button.music15,#pick .rail .music15,#ready .crest .music15,#ready.battle #round button.music15{
+ display:inline-flex;align-items:center;justify-content:center;flex:none;width:38px;height:38px;min-height:38px;padding:0;margin:0;border:1px solid #e9c993a6;border-radius:50%;background:#17292899;color:#ffdfaa;box-shadow:none;cursor:pointer
+}
+body.N header .music15 svg,.music15 svg{display:block;width:21px;height:21px;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.music15[aria-pressed=true] .slash15{display:none}
+.music15:focus-visible{outline:2px solid #fff2cc;outline-offset:2px}
+#ready.battle #round .land6 button.music15{position:absolute;left:12px;top:10px;z-index:5}
+@media(max-width:420px){
+ body header button.music15{width:33px;height:33px;min-height:33px}
+ #ready .crest{gap:7px}
+ #pick .rail #number{display:none}
+ body.N header:after{left:41%;font-size:23px}
+ body.N header #user strong{max-width:3em}
+}
+@media(max-width:360px){
+ body.N header #user strong,#ready.battle .logo5{display:none}
+ body header button svg{display:none}
+ body.N header:after{left:34%}
+}
+#ready .crest button.music15{margin-left:auto}
+#ready .crest #dismiss{margin-left:0;flex:none}
+@media(max-width:390px){#ready .crest #chapter{font-size:12px;letter-spacing:0}#ready .crest img{width:36px;height:36px}}
+@media(min-width:761px){#ready.battle #round .land6 button.music15{left:auto;right:14px}}
+
+.book6 .tabs17{display:flex;justify-content:center;margin:0 auto 6px}
+.book6 .tabs17 button{font:15px "Songti SC",serif;margin:0;padding:9px 14px;border:1px solid #89653988;background:transparent;color:#453626;border-radius:0}
+.book6 .tabs17 button[aria-pressed=true]{background:var(--c);color:#ffedc5}
+.book6 .compare17{width:100%;border-collapse:collapse;font-size:clamp(12px,3.4vw,14px);font-variant-numeric:tabular-nums}
+.compare17 td,.compare17 th{padding:5px 0;border-bottom:1px solid #ae804437;text-align:center}
+.compare17 th:first-child{text-align:left;font-weight:500}
+.compare17 thead th:not(:first-child){width:24%;color:var(--line17)}
+.compare17 thead th:not(:first-child):before{content:"";display:block;margin:0 auto 4px;width:28px;border-top:3px solid}
+.compare17 thead th:nth-child(3):before{border-top-style:dashed}
+.compare17 thead th:nth-child(4):before{border-top-style:dotted}
+.compare17 small{display:block;font-weight:400;font-size:12px}
+.compare17 tbody tr:first-child{background:#cf9e5017;font-size:12px}
+.book6 .scores17 p{font-size:13px}
+
+body main footer:has(#share18){gap:clamp(3px,1vw,14px)}
+@media(max-width:480px){body main footer #share18,body main footer:has(#share18) button{font-size:clamp(12px,3.5vw,15px);padding:5px 1px;white-space:nowrap}}
+body dialog.share18{position:fixed;inset:0;margin:auto;padding:24px 20px 16px;width:min(366px,94vw);max-height:94dvh;overflow:auto;background:linear-gradient(155deg,#fff8e8,#f6e4c1);color:#443221;border:1px solid #ad8442;outline-color:#bc9354;text-align:center}
+.share18::backdrop{background:#061b1cc2}
+.share18 h2{color:var(--c);font:700 28px "Songti SC",serif;letter-spacing:4px;margin:0}
+.share18 p{margin:10px 0;font:14px/1.5 system-ui}
+.share18 .status18{color:#765433;font-size:13px}
+.share18 .inviteBody18 img{margin:12px auto;width:min(186px,38dvh);height:auto;border-radius:3px;box-shadow:0 0 0 1px #d4ac69}
+.share18 .inviteBody18 input{width:100%;border:1px solid #c8a678;background:#fffaf0;color:#55432d;font:14px system-ui;padding:9px}
+.shareActions18{display:flex;gap:8px;margin-top:10px}
+.share18 .shareActions18 button{flex:1;background:var(--c);color:#fff1d6;border:1px solid #bc995f;margin:0;padding:10px 4px}
+.share18 .close18{margin:0;border:0;color:var(--c);background:transparent}
+#ready.finished #round button.invite18{display:block;margin:6px auto;color:var(--c);background:transparent;border:1px solid #a5784855;font-size:15px;padding:6px 24px}
+@media(max-height:480px) and (orientation:landscape){
+ .share18 .inviteBody18{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;align-items:center}
+ .share18 .inviteBody18 img{grid-row:1/4;width:min(30dvh,120px);margin:0}
+ .share18 .inviteBody18 p,.share18 .shareActions18{margin:0}
+ body dialog.share18{width:min(500px,94vw);padding:14px 20px}
+ .share18 .status18{margin:5px}
+}
