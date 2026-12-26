@@ -1,0 +1,10 @@
+.private/
+.env*
+*.env
+*.log
+*.sqlite*
+node_modules/
+.vercel/
+.DS_Store
+*.pem
+*.key

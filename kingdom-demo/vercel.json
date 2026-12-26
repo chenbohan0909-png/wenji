@@ -1,0 +1,70 @@
+{
+  "framework": null,
+  "outputDirectory": "public",
+  "functions": {
+    "api/game.mjs": {
+      "includeFiles": "engine/**"
+    },
+    "api/room.mjs": {
+      "includeFiles": "kingdom/**",
+      "maxDuration": 120
+    }
+  },
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "no-referrer"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'"
+        }
+      ]
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/hall",
+      "destination": "/hall.html"
+    },
+    {
+      "source": "/cat",
+      "destination": "/cat.html"
+    },
+    {
+      "source": "/guess",
+      "destination": "/guess.html"
+    },
+    {
+      "source": "/scene",
+      "destination": "/scene.webp"
+    },
+    {
+      "source": "/atlas",
+      "destination": "/atlas.webp"
+    },
+    {
+      "source": "/speech",
+      "destination": "/api/game?op=speech"
+    },
+    {
+      "source": "/signal",
+      "destination": "/api/room?channel=signal"
+    },
+    {
+      "source": "/qr",
+      "destination": "/api/room?channel=qr"
+    }
+  ]
+}

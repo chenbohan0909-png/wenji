@@ -1,0 +1,252 @@
+import {
+  matching,
+  has,
+  timers,
+  verbs,
+  requireLaw,
+  trigger,
+} from "./mechanics.mjs";
+import { giftIntent } from "./actions.mjs";
+import { act, room, places, items } from "./engine.mjs";
+import { catalog, rules } from "./rules.mjs";
+import { randomInt } from "node:crypto";
+const valid = (id) => Number.isInteger(id) && !!rules[id];
+function ensure(ok, msg) {
+  if (!ok) throw Error(msg);
+}
+export function simulate(mode, w, trace) {
+  const r = room();
+  for (const key of ["A", "B"])
+    act(r, key, { op: "join", arg: { name: key, avatar: 0 } }, 0);
+  r.mode = mode;
+  r.world = w;
+  for (const key of ["A", "B"]) act(r, key, { op: "ready" }, 0);
+  const path = [];
+  function step(i, op, arg, depth = 0) {
+    if (depth > 10 || path.length > 160) throw Error("条件循环或时间不足");
+    const p = r.players[i];
+    const event = { move: "移动", take: "拾取", escape: "出城", event: arg }[
+      op
+    ];
+    for (const l of matching(w, event, op === "event" ? p.pos : arg)) {
+      for (const j of op === "escape" ? [0, 1] : [i]) {
+        const actor = r.players[j];
+        if (has(r, actor, l.need)) continue;
+        if (l.need === "猫" || l.need === "猫耳") {
+          if (op === "take" && l.need === "猫") throw Error("猫化无法拾取");
+          while (!has(r, actor, l.need)) step(j, "risk", 0, depth + 1);
+        } else {
+          const source = w.laws.find(
+            (x) => x.grant === l.need && verbs(w).includes(x.on),
+          );
+          if (!source) throw Error("缺少前提");
+          const giver = source.scope === "伙伴" ? 1 - j : j;
+          // A gift cannot be triggered at the gate from another player's inventory.
+          const place = [0, 1, 2, 3, 4].find((pos) => {
+            try {
+              return (
+                (source.at < 0 || source.at === pos) &&
+                giftIntent(source.on, pos)?.[0] === "gift"
+              );
+            } catch {
+              return false;
+            }
+          });
+          if (place !== undefined) {
+            ensure(giftIntent(source.on, place)[1] === 0, "该信物不能赠给居民");
+            const owner = r.players.findIndex((x) => x.bag.includes(0));
+            ensure(owner >= 0, "先取得鱼干");
+            const back = r.players[owner].pos;
+            if (r.players[giver].pos !== place)
+              step(giver, "move", place, depth + 1);
+            if (owner !== giver) {
+              if (back !== place) step(owner, "move", place, depth + 1);
+              step(owner, "give", 0, depth + 1);
+              if (w.ids.includes(0)) path.push([giver, "accept", 0]);
+              if (back !== place) step(owner, "move", back, depth + 1);
+            }
+          } else if (source.at >= 0 && r.players[giver].pos !== source.at)
+            step(giver, "move", source.at, depth + 1);
+          step(giver, "event", source.on, depth + 1);
+          // The planner keeps the fish in hand; the live replay must explicitly reclaim it.
+          if (place !== undefined) path.push([giver, "retrieve", 0]);
+          if (op === "escape" && r.players[giver].pos !== 4)
+            step(giver, "move", 4, depth + 1);
+        }
+      }
+    }
+    timers(r, (path.length + 1) * 5);
+    const before = trace && r.players.map((x) => [...(x.traits || [])]);
+    if (op === "risk") p.mark = (p.mark || 0) + 1;
+    else act(r, i ? "B" : "A", { op, arg }, (path.length + 1) * 5000);
+    path.push([i, op, arg]);
+    if (trace) {
+      const changes = r.players.flatMap((x, j) => {
+        const after = x.traits || [],
+          who = (i === j ? "本人" : "伙伴") + "玩家" + j;
+        return [
+          ...after
+            .filter((t) => !before[j].includes(t))
+            .map((t) => who + "新增" + t),
+          ...before[j]
+            .filter((t) => !after.includes(t))
+            .map((t) => who + "失去" + t),
+        ];
+      });
+      if (op === "event" || changes.length)
+        trace.push(
+          "第" +
+            path.length +
+            "步 玩家" +
+            i +
+            "在" +
+            places[p.pos] +
+            "执行" +
+            (op === "event" ? arg : op) +
+            "，" +
+            changes.join("，"),
+        );
+      if (op === "escape")
+        trace.push({
+          result: r.phase,
+          exitChecks: matching(w, "出城", 4).map((l) => ({
+            need: l.need,
+            passedByPlayer: r.players.map((x) => has(r, x, l.need)),
+          })),
+          players: r.players.map((x, j) => ({
+            player: j,
+            location: places[x.pos],
+            items: x.bag.map((k) => items[k]),
+            traits: [...(x.traits || [])],
+            mark: x.mark || 0,
+          })),
+        });
+    }
+  }
+  // All dependencies are monotonic team inventory checks. Try every remaining source until no progress.
+  while (r.taken.length < 4) {
+    const before = r.taken.length;
+    for (let item = 0; item < 4; item++) {
+      if (r.taken.includes(item)) continue;
+      const i = w.tasks.includes(item) ? w.tasks.indexOf(item) : item % 2;
+      try {
+        step(i, "move", item);
+        step(i, "take", item);
+      } catch {}
+    }
+    ensure(r.taken.length > before, "取物死锁，已取得 " + r.taken.join(","));
+  }
+  step(0, "move", 4);
+  step(1, "move", 4);
+  step(0, "escape", 4);
+  ensure(
+    r.phase === "双人通关" && r.players.every((p) => p.found),
+    "双人任务失败",
+  );
+  return { path, seconds: path.length * 5, limit: r.end / 1000 };
+}
+export function compile(mode, required, kind, draft) {
+  ensure(
+    mode === "新手"
+      ? kind === "true"
+      : mode === "普通" && ["false", "hidden"].includes(kind),
+    "难度不匹配",
+  );
+  const { ids, title, story, tasks } = draft;
+  ensure(
+    Array.isArray(ids) &&
+      ids.every(valid) &&
+      new Set(ids).size === ids.length &&
+      ids.length === count(kind) &&
+      required.every((id) => ids.includes(id)),
+    "规则数量或提案不符",
+  );
+  ensure(
+    [title, story].every(
+      (x) => typeof x === "string" && x.trim() && x.length <= 160,
+    ) &&
+      Array.isArray(tasks) &&
+      tasks.length === 2 &&
+      new Set(tasks).size === 2 &&
+      tasks.every((x) => Number.isInteger(x) && x >= 0 && x <= 3),
+    "任务或叙事无效",
+  );
+  const visible = ids.map((id) => rules[id]);
+  if (kind === "hidden") {
+    const optional = ids.filter((x) => !required.includes(x));
+    ensure(optional.length >= 2, "不能隐藏提案");
+    for (const id of optional.slice(-2))
+      visible.splice(visible.indexOf(rules[id]), 1);
+  }
+  if (kind === "false")
+    visible.splice(randomInt(8), 0, "一人到达城门即可独自出城");
+  const w = { ids, tasks, public: { title, story, rules: visible } };
+  w.proof = simulate(mode, w);
+  return w;
+}
+const count = (kind) => (kind === "hidden" ? 10 : kind === "false" ? 7 : 6);
+export async function audit(mode, proposals, ask) {
+  const result = await ask("audit", { ...catalog, mode, proposals });
+  ensure(
+    Array.isArray(result?.ids) &&
+      result.ids.length === proposals.length &&
+      result.ids.every(valid),
+    "审核格式错误",
+  );
+  // Reject dependency cycles before requesting a world. Any replacement is still author-gated.
+  const ids = [];
+  for (const [i, line] of proposals.entries()) {
+    const id = rules.includes(line) ? rules.indexOf(line) : result.ids[i];
+    try {
+      simulate(mode, { ids: [...ids, id], tasks: [1, 2] });
+      ids.push(id);
+    } catch {
+      ids.push([0, 1, 13, 14, 15, 16].find((x) => !ids.includes(x)));
+    }
+  }
+  return ids;
+}
+export async function build(
+  mode,
+  accepted,
+  ask,
+  progress = () => {},
+  kind = mode === "新手" ? "true" : randomInt(2) ? "false" : "hidden",
+) {
+  const required = [...new Set(accepted)];
+  let failure = "";
+  for (let attempt = 0; attempt < 2; attempt++) {
+    try {
+      progress(attempt ? "修复并重验" : "生成世界");
+      const draft = await ask("build", {
+        ...catalog,
+        mode,
+        required,
+        count: count(kind),
+        previousFailure: failure,
+      });
+      progress("双人模拟");
+      const w = compile(mode, required, kind, draft);
+      progress("独立复核");
+      const result = await ask("review", {
+        ...catalog,
+        mode,
+        required,
+        kind,
+        world: w,
+        step: "[席位0或1,操作,地点或物品编号]，4为城门，每步预估5秒",
+      });
+      ensure(
+        result?.ok === true,
+        "语义未通过：" +
+          String(result?.reason || "请重新检查因果").slice(0, 120),
+      );
+      w.proof = simulate(mode, w);
+      return w;
+    } catch (e) {
+      if (e.stopRetry) throw e;
+      failure = e.message;
+    }
+  }
+  throw Error("生成或复核失败");
+}

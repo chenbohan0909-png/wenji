@@ -1,0 +1,3458 @@
+[
+  {
+    "id": "S01",
+    "person_id": "S01",
+    "theme": "三国时期人物",
+    "name": "曹操",
+    "aliases": [
+      "孟德",
+      "魏武帝"
+    ],
+    "gender": "男",
+    "role": "曹魏奠基者",
+    "tier": "基础",
+    "facts": [
+      {
+        "id": "S01-01",
+        "claim": "沛国谯人，字孟德",
+        "evidence": "S1-9109b0a7447c"
+      },
+      {
+        "id": "S01-02",
+        "claim": "曾在官渡与袁绍交战",
+        "evidence": "S1-859cbd5115ff"
+      },
+      {
+        "id": "S01-03",
+        "claim": "赤壁之战败于孙刘联军",
+        "evidence": "S32-9e793cf073c8"
+      },
+      {
+        "id": "S01-04",
+        "claim": "魏武帝是身后追尊，生前没有称帝",
+        "evidence": "S2-cc408d33b324"
+      }
+    ],
+    "note": "生前为魏王，魏武帝为追尊。",
+    "status": "初核待人工审定"
+  },
+  {
+    "id": "S02",
+    "person_id": "S02",
+    "theme": "三国时期人物",
+    "name": "刘备",
+    "aliases": [
+      "玄德",
+      "汉昭烈帝",
+      "刘玄德"
+    ],
+    "gender": "男",
+    "role": "蜀汉开国皇帝",
+    "tier": "基础",
+    "facts": [
+      {
+        "id": "S02-01",
+        "claim": "涿郡涿县人，字玄德",
+        "evidence": "S32-3c96cbddec82"
+      },
+      {
+        "id": "S02-02",
+        "claim": "关羽、张飞早年就追随他",
+        "evidence": "S36-d29cac4819b8"
+      },
+      {
+        "id": "S02-03",
+        "claim": "先称汉中王，后在成都称帝",
+        "evidence": "S32-63fcd1d9de7d"
+      },
+      {
+        "id": "S02-04",
+        "claim": "刘禅是他的儿子和继承人",
+        "evidence": "S33-4afcd4b65a87"
+      }
+    ],
+    "note": "",
+    "status": "初核待人工审定"
+  },
+  {
+    "id": "S03",
+    "person_id": "S03",
+    "theme": "三国时期人物",
+    "name": "孙权",
+    "aliases": [
+      "仲谋",
+      "吴大帝"
+    ],
+    "gender": "男",
+    "role": "东吴开国皇帝",
+    "tier": "基础",
+    "facts": [
+      {
+        "id": "S03-01",
+        "claim": "字仲谋，孙策之弟",
+        "evidence": "S47-be598922cdce"
+      },
+      {
+        "id": "S03-02",
+        "claim": "派周瑜等与刘备联合抗曹",
+        "evidence": "S32-2ae41648eab8"
+      },
+      {
+        "id": "S03-03",
+        "claim": "任陆逊为大都督抵御刘备",
+        "evidence": "Z69-5064f9da840f"
+      },
+      {
+        "id": "S03-04",
+        "claim": "称帝后改元黄龙",
+        "evidence": "S47-532f261156c4"
+      }
+    ],
+    "note": "",
+    "status": "初核待人工审定"
+  },
+  {
+    "id": "S04",
+    "person_id": "S04",
+    "theme": "三国时期人物",
+    "name": "诸葛亮",
+    "aliases": [
+      "孔明",
+      "卧龙",
+      "诸葛孔明"
+    ],
+    "gender": "男",
+    "role": "蜀汉丞相",
+    "tier": "基础",
+    "facts": [
+      {
+        "id": "S04-01",
+        "claim": "琅邪阳都人，字孔明",
+        "evidence": "S35-a09f71ace261"
+      },
+      {
+        "id": "S04-02",
+        "claim": "刘备曾三次前往拜访",
+        "evidence": "S35-2a4b77831b15"
+      },
+      {
+        "id": "S04-03",
+        "claim": "曾与张飞、赵云率军入蜀",
+        "evidence": "S32-651ad547ed30"
+      },
+      {
+        "id": "S04-04",
+        "claim": "刘备称帝后任丞相",
+        "evidence": "S35-308061354ddf"
+      },
+      {
+        "id": "S04-05",
+        "claim": "北伐时曾进驻五丈原",
+        "evidence": "S35-c6ffa8f2c990"
+      }
+    ],
+    "note": "",
+    "status": "初核待人工审定"
+  },
+  {
+    "id": "S05",
+    "person_id": "S05",
+    "theme": "三国时期人物",
+    "name": "关羽",
+    "aliases": [
+      "云长",
+      "关云长"
+    ],
+    "gender": "男",
+    "role": "刘备部将",
+    "tier": "基础",
+    "facts": [
+      {
+        "id": "S05-01",
+        "claim": "河东解人，本字长生",
+        "evidence": "S36-fe376b719404"
+      },
+      {
+        "id": "S05-02",
+        "claim": "曾为曹操效力并斩颜良",
+        "evidence": "S36-0fa194ccab52"
+      },
+      {
+        "id": "S05-03",
+        "claim": "离开曹操后重归刘备",
+        "evidence": "S36-3a3d8dde6072"
+      },
+      {
+        "id": "S05-04",
+        "claim": "曾与东吴争夺荆州",
+        "evidence": "S54-b602a79710ee"
+      }
+    ],
+    "note": "效力与归属要区分时段，不能回答一直为曹操效力。",
+    "status": "初核待人工审定"
+  },
+  {
+    "id": "S06",
+    "person_id": "S06",
+    "theme": "三国时期人物",
+    "name": "张飞",
+    "aliases": [
+      "益德",
+      "张益德",
+      "翼德",
+      "张翼德"
+    ],
+    "gender": "男",
+    "role": "蜀汉武将",
+    "tier": "基础",
+    "facts": [
+      {
+        "id": "S06-01",
+        "claim": "本传作益德，翼德为通行异写，涿郡人",
+        "evidence": "S36-cdb30b1f9a9b"
+      },
+      {
+        "id": "S06-02",
+        "claim": "长坂撤退时率少数骑兵断后",
+        "evidence": "Jian-d1e9afddb71f"
+      },
+      {
+        "id": "S06-03",
+        "claim": "追随刘备入蜀",
+        "evidence": "S35-a8bbe317c9b9"
+      },
+      {
+        "id": "S06-04",
+        "claim": "刘备称帝后任车骑将军",
+        "evidence": "S36-29a5f0885d24"
+      }
+    ],
+    "note": "字据本传作益德。翼德只用于兼容玩家输入。",
+    "status": "初核待人工审定"
+  },
+  {
+    "id": "S07",
+    "person_id": "S07",
+    "theme": "三国时期人物",
+    "name": "赵云",
+    "aliases": [
+      "子龙",
+      "赵子龙"
+    ],
+    "gender": "男",
+    "role": "蜀汉武将",
+    "tier": "基础",
+    "facts": [
+      {
+        "id": "S07-01",
+        "claim": "常山真定人，字子龙",
+        "evidence": "S36-88dd60946b2b"
+      },
+      {
+        "id": "S07-02",
+        "claim": "在长坂保护年幼的刘禅和甘夫人",
+        "evidence": "S36-489c1dde244d"
+      },
+      {
+        "id": "S07-03",
+        "claim": "北伐时曾与邓芝出兵",
+        "evidence": "S35-cb315bb8390b"
+      },
+      {
+        "id": "S07-04",
+        "claim": "箕谷失利后贬为镇军将军",
+        "evidence": "S36-886302e54d9e"
+      }
+    ],
+    "note": "",
+    "status": "初核待人工审定"
+  },
+  {
+    "id": "S08",
+    "person_id": "S08",
+    "theme": "三国时期人物",
+    "name": "马超",
+    "aliases": [
+      "孟起",
+      "马孟起"
+    ],
+    "gender": "男",
+    "role": "蜀汉武将",
+    "tier": "基础",
+    "facts": [
+      {
+        "id": "S08-01",
+        "claim": "扶风茂陵人，父亲是马腾",
+        "evidence": "S36-77fb960501e9"
+      },
+      {
+        "id": "S08-02",
+        "claim": "曾在关中与曹操作战",
+        "evidence": "S1-9d8a902a3746"
+      },
+      {
+        "id": "S08-03",
+        "claim": "后归刘备，参与成都战事",
+        "evidence": "S36-3c4fc4a48f6b"
+      },
+      {
+        "id": "S08-04",
+        "claim": "在蜀汉官至骠骑将军",
+        "evidence": "S36-d25bf487a1c3"
+      }
+    ],
+    "note": "",
+    "status": "初核待人工审定"
+  },
+  {
+    "id": "S09",
+    "person_id": "S09",
+    "theme": "三国时期人物",
+    "name": "黄忠",
+    "aliases": [
+      "汉升",
+      "黄汉升"
+    ],
+    "gender": "男",
+    "role": "刘备部将",
+    "tier": "基础",
+    "facts": [
+      {
+        "id": "S09-01",
+        "claim": "南阳人，字汉升",
+        "evidence": "S36-50080006f3c3"
+      },
+      {
+        "id": "S09-02",
+        "claim": "曾在长沙任职",
+        "evidence": "S36-33b6f73c5930"
+      },
+      {
+        "id": "S09-03",
+        "claim": "定军山之战受刘备派遣进攻夏侯渊",
+        "evidence": "S32-58925072685a"
+      },
+      {
+        "id": "S09-04",
+        "claim": "黄忠所部击斩夏侯渊",
+        "evidence": "S36-34b905ae0bdd"
+      },
+      {
+        "id": "S09-05",
+        "claim": "刘备称汉中王后任后将军",
+        "evidence": "S36-eef7e63d26c9"
+      }
+    ],
+    "note": "",
+    "status": "初核待人工审定"
+  },
+  {
+    "id": "S10",
+    "person_id": "S10",
+    "theme": "三国时期人物",
+    "name": "吕布",
+    "aliases": [
+      "奉先",
+      "吕奉先"
+    ],
+    "gender": "男",
+    "role": "东汉末将领",
+    "tier": "基础",
+    "facts": [
+      {
+        "id": "S10-01",
+        "claim": "五原郡九原人，字奉先",
+        "evidence": "KS7-d655e66ff98f"
+      },
+      {
+        "id": "S10-02",
+        "claim": "曾为董卓部下，后参与诛杀董卓",
+        "evidence": "S6-2f44219d5f9b"
+      },
+      {
+        "id": "S10-03",
+        "claim": "曾趁刘备外出夺取下邳",
+        "evidence": "S32-1f9f56ef5e0b"
+      },
+      {
+        "id": "S10-04",
+        "claim": "最终在下邳败于曹操",
+        "evidence": "S1-dc7221f4cf0d"
+      }
+    ],
+    "note": "",
+    "status": "初核待人工审定"
+  },
+  {
+    "id": "S11",
+    "person_id": "S11",
+    "theme": "三国时期人物",
+    "name": "周瑜",
+    "aliases": [
+      "公瑾",
+      "周公瑾"
+    ],
+    "gender": "男",
+    "role": "江东将领",
+    "tier": "基础",
+    "facts": [
+      {
+        "id": "S11-01",
+        "claim": "庐江舒人，字公瑾",
+        "evidence": "S54-363df38afb8c"
+      },
+      {
+        "id": "S11-02",
+        "claim": "所娶为小桥，通称小乔",
+        "evidence": "S54-46b13d89059a"
+      },
+      {
+        "id": "S11-03",
+        "claim": "率军与刘备协力抗曹",
+        "evidence": "S32-2ae41648eab8"
+      },
+      {
+        "id": "S11-04",
+        "claim": "在赤壁与曹军交战",
+        "evidence": "S54-bd8af197ad0a"
+      }
+    ],
+    "note": "本传作小桥，通称小乔。",
+    "status": "初核待人工审定"
+  },
+  {
+    "id": "S12",
+    "person_id": "S12",
+    "theme": "三国时期人物",
+    "name": "司马懿",
+    "aliases": [
+      "仲达",
+      "晋宣帝"
+    ],
+    "gender": "男",
+    "role": "曹魏重臣",
+    "tier": "基础",
+    "facts": [
+      {
+        "id": "S12-01",
+        "claim": "河内温县人，字仲达",
+        "evidence": "KJ1-e9b97459ed28"
+      },
+      {
+        "id": "S12-02",
+        "claim": "曾在诸葛亮北伐时与蜀军对峙",
+        "evidence": "S35-e5638f189b5f"
+      },
+      {
+        "id": "S12-03",
+        "claim": "趁曹爽随皇帝拜陵时发动政变",
+        "evidence": "KJ1-c186320b0e85"
+      },
+      {
+        "id": "S12-04",
+        "claim": "晋宣帝为追尊，不是生前称帝",
+        "evidence": "KJ1-a4fde1188e3d"
+      }
+    ],
+    "note": "追尊不等于生前称帝。",
+    "status": "初核待人工审定"
+  },
+  {
+    "id": "S13",
+    "person_id": "S13",
+    "theme": "三国时期人物",
+    "name": "刘禅",
+    "aliases": [
+      "公嗣",
+      "阿斗",
+      "后主"
+    ],
+    "gender": "男",
+    "role": "蜀汉末帝",
+    "tier": "基础",
+    "facts": [
+      {
+        "id": "S13-01",
+        "claim": "字公嗣，刘备之子",
+        "evidence": "S33-9935981b20fd"
+      },
+      {
+        "id": "S13-02",
+        "claim": "幼年在长坂得到赵云保护",
+        "evidence": "S36-7063e646f3f5"
+      },
+      {
+        "id": "S13-03",
+        "claim": "诸葛亮出师时向他上表",
+        "evidence": "S35-5d31cb178041"
+      },
+      {
+        "id": "S13-04",
+        "claim": "魏军入蜀后向邓艾投降",
+        "evidence": "S33-a32b10cbdd5e"
+      }
+    ],
+    "note": "",
+    "status": "初核待人工审定"
+  },
+  {
+    "id": "S14",
+    "person_id": "S14",
+    "theme": "三国时期人物",
+    "name": "曹丕",
+    "aliases": [
+      "子桓",
+      "魏文帝"
+    ],
+    "gender": "男",
+    "role": "曹魏开国皇帝",
+    "tier": "基础",
+    "facts": [
+      {
+        "id": "S14-01",
+        "claim": "字子桓，曹操之子",
+        "evidence": "S2-b588c28461dc"
+      },
+      {
+        "id": "S14-02",
+        "claim": "曾被立为魏太子",
+        "evidence": "S1-1ebcbd490f17"
+      },
+      {
+        "id": "S14-03",
+        "claim": "受汉禅让，年号黄初",
+        "evidence": "S2-8c50ab915c5b"
+      },
+      {
+        "id": "S14-04",
+        "claim": "《资治通鉴》将他列为魏文皇帝",
+        "evidence": "Z69-106e7667dac7"
+      }
+    ],
+    "note": "",
+    "status": "初核待人工审定"
+  },
+  {
+    "id": "S15",
+    "person_id": "S15",
+    "theme": "三国时期人物",
+    "name": "曹植",
+    "aliases": [
+      "子建",
+      "陈思王"
+    ],
+    "gender": "男",
+    "role": "曹魏宗室文学家",
+    "tier": "基础",
+    "facts": [
+      {
+        "id": "S15-01",
+        "claim": "字子建，曹操之子",
+        "evidence": "S19-13d87e6a1b1f"
+      },
+      {
+        "id": "S15-02",
+        "claim": "少年时就擅长文辞",
+        "evidence": "S19-9a0345462b82"
+      },
+      {
+        "id": "S15-03",
+        "claim": "曾封临菑侯",
+        "evidence": "S19-53018b0d8de4"
+      },
+      {
+        "id": "S15-04",
+        "claim": "后被立为鄄城王",
+        "evidence": "S2-fe465c077f54"
+      },
+      {
+        "id": "S15-05",
+        "claim": "后封陈王，谥思",
+        "evidence": "S19-01c04ecbd82a"
+      }
+    ],
+    "note": "",
+    "status": "初核待人工审定"
+  },
+  {
+    "id": "S16",
+    "person_id": "S16",
+    "theme": "三国时期人物",
+    "name": "董卓",
+    "aliases": [
+      "仲颖",
+      "董仲颖"
+    ],
+    "gender": "男",
+    "role": "东汉末权臣",
+    "tier": "基础",
+    "facts": [
+      {
+        "id": "S16-01",
+        "claim": "陇西临洮人，字仲颖",
+        "evidence": "S6-68e8dc037e5f"
+      },
+      {
+        "id": "S16-02",
+        "claim": "入洛阳后控制朝政",
+        "evidence": "S1-73acbcb4cc6b"
+      },
+      {
+        "id": "S16-03",
+        "claim": "曾迫使朝廷迁往长安",
+        "evidence": "S6-b89105eef0b4"
+      },
+      {
+        "id": "S16-04",
+        "claim": "被吕布等人诛杀",
+        "evidence": "KS7-884a1d5736c5"
+      }
+    ],
+    "note": "",
+    "status": "初核待人工审定"
+  },
+  {
+    "id": "S17",
+    "person_id": "S17",
+    "theme": "三国时期人物",
+    "name": "袁绍",
+    "aliases": [
+      "本初",
+      "袁本初"
+    ],
+    "gender": "男",
+    "role": "东汉末群雄",
+    "tier": "基础",
+    "facts": [
+      {
+        "id": "S17-01",
+        "claim": "汝南汝阳人，字本初",
+        "evidence": "S6-ec080b133aca"
+      },
+      {
+        "id": "S17-02",
+        "claim": "取得冀州，势力以河北为主",
+        "evidence": "S6-b41f9cac427f"
+      },
+      {
+        "id": "S17-03",
+        "claim": "在官渡败于曹操",
+        "evidence": "S1-859cbd5115ff"
+      },
+      {
+        "id": "S17-04",
+        "claim": "颜良是其部将",
+        "evidence": "S36-944f443d8f19"
+      }
+    ],
+    "note": "",
+    "status": "初核待人工审定"
+  },
+  {
+    "id": "S18",
+    "person_id": "S18",
+    "theme": "三国时期人物",
+    "name": "孙策",
+    "aliases": [
+      "伯符",
+      "小霸王"
+    ],
+    "gender": "男",
+    "role": "江东势力奠基者",
+    "tier": "基础",
+    "facts": [
+      {
+        "id": "S18-01",
+        "claim": "字伯符，孙坚之子",
+        "evidence": "S46-db670e039bf6"
+      },
+      {
+        "id": "S18-02",
+        "claim": "与周瑜交好，合力经营江东",
+        "evidence": "S54-4fca1a5258ff"
+      },
+      {
+        "id": "S18-03",
+        "claim": "所娶为大桥，通称大乔",
+        "evidence": "S54-8106dcb11e36"
+      },
+      {
+        "id": "S18-04",
+        "claim": "孙权是其弟，后继掌江东",
+        "evidence": "S47-faef55827bbd"
+      }
+    ],
+    "note": "本传作大桥，通称大乔。",
+    "status": "初核待人工审定"
+  },
+  {
+    "id": "S19",
+    "person_id": "S19",
+    "theme": "三国时期人物",
+    "name": "华佗",
+    "aliases": [
+      "元化",
+      "华元化"
+    ],
+    "gender": "男",
+    "role": "东汉医者",
+    "tier": "基础",
+    "facts": [
+      {
+        "id": "S19-01",
+        "claim": "沛国谯人，字元化",
+        "evidence": "S29-2fe27da1a0b9"
+      },
+      {
+        "id": "S19-02",
+        "claim": "传记记载其使用麻沸散",
+        "evidence": "S29-42b817984f3b"
+      },
+      {
+        "id": "S19-03",
+        "claim": "传授五禽之戏",
+        "evidence": "D82-bcd7d46d3c9b"
+      },
+      {
+        "id": "S19-04",
+        "claim": "曾为曹操治病",
+        "evidence": "S29-009cc15eaecb"
+      }
+    ],
+    "note": "",
+    "status": "初核待人工审定"
+  },
+  {
+    "id": "S20",
+    "person_id": "S20",
+    "theme": "三国时期人物",
+    "name": "蔡文姬",
+    "aliases": [
+      "蔡琰",
+      "文姬",
+      "蔡昭姬"
+    ],
+    "gender": "女",
+    "role": "东汉末才女",
+    "tier": "基础",
+    "facts": [
+      {
+        "id": "S20-01",
+        "claim": "名琰，蔡邕之女，后嫁董祀",
+        "evidence": "D84-74f494ef56d1"
+      },
+      {
+        "id": "S20-02",
+        "claim": "战乱中被掳，流落南匈奴",
+        "evidence": "D84-34af32ea4969"
+      },
+      {
+        "id": "S20-03",
+        "claim": "《蔡琰别传》也记载她被掳",
+        "evidence": "YY-af03adfcddfb"
+      },
+      {
+        "id": "S20-04",
+        "claim": "曹操遣人赎回",
+        "evidence": "D84-304a1b9458f4"
+      },
+      {
+        "id": "S20-05",
+        "claim": "返回中原后再嫁董祀",
+        "evidence": "D84-c3cf83755fa8"
+      }
+    ],
+    "note": "《后汉书》作左贤王，《乐府诗集》引《蔡琰别传》作右贤王。具体部伍不作是非题，两处仅共同支持被掳。",
+    "status": "初核待人工审定"
+  },
+  {
+    "id": "S21",
+    "person_id": "S21",
+    "theme": "三国时期人物",
+    "name": "庞统",
+    "aliases": [
+      "士元",
+      "凤雏"
+    ],
+    "gender": "男",
+    "role": "刘备谋士",
+    "tier": "进阶",
+    "facts": [
+      {
+        "id": "S21-01",
+        "claim": "襄阳人，字士元",
+        "evidence": "S37-00ffd7b8a070"
+      },
+      {
+        "id": "S21-02",
+        "claim": "曾任耒阳县令",
+        "evidence": "S37-c682b6015a21"
+      },
+      {
+        "id": "S21-03",
+        "claim": "随刘备入蜀并参与谋划",
+        "evidence": "S32-cc09eb42a4d1"
+      },
+      {
+        "id": "S21-04",
+        "claim": "围攻雒县时中流矢身亡",
+        "evidence": "S37-284fe9b7820d"
+      }
+    ],
+    "note": "",
+    "status": "初核待人工审定"
+  },
+  {
+    "id": "S22",
+    "person_id": "S22",
+    "theme": "三国时期人物",
+    "name": "姜维",
+    "aliases": [
+      "伯约",
+      "姜伯约"
+    ],
+    "gender": "男",
+    "role": "蜀汉后期将领",
+    "tier": "进阶",
+    "facts": [
+      {
+        "id": "S22-01",
+        "claim": "天水冀人，字伯约",
+        "evidence": "S44-5bb42429433e"
+      },
+      {
+        "id": "S22-02",
+        "claim": "诸葛亮北伐期间归蜀",
+        "evidence": "S35-7ef334c81f4e"
+      },
+      {
+        "id": "S22-03",
+        "claim": "以卫将军出兵进攻雍州",
+        "evidence": "S33-dbd36efcd6a6"
+      },
+      {
+        "id": "S22-04",
+        "claim": "曾在侯和被邓艾击败",
+        "evidence": "S33-1dd36088e7f7"
+      }
+    ],
+    "note": "",
+    "status": "初核待人工审定"
+  },
+  {
+    "id": "S23",
+    "person_id": "S23",
+    "theme": "三国时期人物",
+    "name": "魏延",
+    "aliases": [
+      "文长",
+      "魏文长"
+    ],
+    "gender": "男",
+    "role": "蜀汉将领",
+    "tier": "进阶",
+    "facts": [
+      {
+        "id": "S23-01",
+        "claim": "义阳人，字文长",
+        "evidence": "S40-56b0975e03e3"
+      },
+      {
+        "id": "S23-02",
+        "claim": "被刘备选中镇守汉中",
+        "evidence": "S32-adec5cea05c0"
+      },
+      {
+        "id": "S23-03",
+        "claim": "领汉中太守",
+        "evidence": "Z68-ebf9b137dcfd"
+      },
+      {
+        "id": "S23-04",
+        "claim": "参与诸葛亮北伐",
+        "evidence": "S35-c60e9d19e7de"
+      }
+    ],
+    "note": "",
+    "status": "初核待人工审定"
+  },
+  {
+    "id": "S24",
+    "person_id": "S24",
+    "theme": "三国时期人物",
+    "name": "郭嘉",
+    "aliases": [
+      "奉孝",
+      "郭奉孝"
+    ],
+    "gender": "男",
+    "role": "曹操谋士",
+    "tier": "进阶",
+    "facts": [
+      {
+        "id": "S24-01",
+        "claim": "颍川阳翟人，字奉孝",
+        "evidence": "S14-30ca0e216593"
+      },
+      {
+        "id": "S24-02",
+        "claim": "早年曾往见袁绍",
+        "evidence": "S14-4635c35423a8"
+      },
+      {
+        "id": "S24-03",
+        "claim": "支持曹操远征乌丸",
+        "evidence": "S14-285cd75cc25e"
+      },
+      {
+        "id": "S24-04",
+        "claim": "曾参与攻吕布时的水攻谋划",
+        "evidence": "S1-257d31b85888"
+      },
+      {
+        "id": "S24-05",
+        "claim": "从柳城回师后病逝",
+        "evidence": "S14-cee3b422dbcf"
+      }
+    ],
+    "note": "",
+    "status": "初核待人工审定"
+  },
+  {
+    "id": "S25",
+    "person_id": "S25",
+    "theme": "三国时期人物",
+    "name": "荀彧",
+    "aliases": [
+      "文若",
+      "荀文若"
+    ],
+    "gender": "男",
+    "role": "东汉重臣",
+    "tier": "进阶",
+    "facts": [
+      {
+        "id": "S25-01",
+        "claim": "颍川颍阴人，字文若",
+        "evidence": "S10-4fa2a67efdd2"
+      },
+      {
+        "id": "S25-02",
+        "claim": "曾任守宫令",
+        "evidence": "S10-d7d71a37cc7e"
+      },
+      {
+        "id": "S25-03",
+        "claim": "在吕布攻兖州时协助曹操守后方",
+        "evidence": "S1-124a933038b6"
+      },
+      {
+        "id": "S25-04",
+        "claim": "曾向曹操举荐郭嘉",
+        "evidence": "S14-0e5304e88522"
+      }
+    ],
+    "note": "",
+    "status": "初核待人工审定"
+  },
+  {
+    "id": "S26",
+    "person_id": "S26",
+    "theme": "三国时期人物",
+    "name": "张辽",
+    "aliases": [
+      "文远",
+      "张文远"
+    ],
+    "gender": "男",
+    "role": "曹魏将领",
+    "tier": "进阶",
+    "facts": [
+      {
+        "id": "S26-01",
+        "claim": "雁门马邑人，字文远",
+        "evidence": "S17-e827f258d765"
+      },
+      {
+        "id": "S26-02",
+        "claim": "曾为吕布部将，后归曹操",
+        "evidence": "S17-c580c85328e1"
+      },
+      {
+        "id": "S26-03",
+        "claim": "在合肥率八百人出击",
+        "evidence": "S17-ecde31fab98e"
+      },
+      {
+        "id": "S26-04",
+        "claim": "曾在合肥击退孙权军",
+        "evidence": "S54-18bc10cfe7ca"
+      }
+    ],
+    "note": "",
+    "status": "初核待人工审定"
+  },
+  {
+    "id": "S27",
+    "person_id": "S27",
+    "theme": "三国时期人物",
+    "name": "典韦",
+    "aliases": [
+      "典君"
+    ],
+    "gender": "男",
+    "role": "曹操护卫",
+    "tier": "进阶",
+    "facts": [
+      {
+        "id": "S27-01",
+        "claim": "陈留己吾人",
+        "evidence": "S18-3035b2fca074"
+      },
+      {
+        "id": "S27-02",
+        "claim": "早年曾随张邈",
+        "evidence": "S18-ee974d7480e7"
+      },
+      {
+        "id": "S27-03",
+        "claim": "以勇力著称，使用双戟",
+        "evidence": "S18-95b82745721f"
+      },
+      {
+        "id": "S27-04",
+        "claim": "保护曹操时战死",
+        "evidence": "S18-6c51625a0942"
+      },
+      {
+        "id": "S27-05",
+        "claim": "相关战事发生在宛城张绣降而复反时",
+        "evidence": "S1-9b7bd7941019"
+      }
+    ],
+    "note": "",
+    "status": "初核待人工审定"
+  },
+  {
+    "id": "S28",
+    "person_id": "S28",
+    "theme": "三国时期人物",
+    "name": "吕蒙",
+    "aliases": [
+      "子明",
+      "吕子明"
+    ],
+    "gender": "男",
+    "role": "江东将领",
+    "tier": "进阶",
+    "facts": [
+      {
+        "id": "S28-01",
+        "claim": "汝南富陂人，字子明",
+        "evidence": "S54-064abc953d55"
+      },
+      {
+        "id": "S28-02",
+        "claim": "早年跟随姐夫邓当",
+        "evidence": "S54-c191f517b50a"
+      },
+      {
+        "id": "S28-03",
+        "claim": "曾接替鲁肃驻守陆口",
+        "evidence": "S54-d19edf00e876"
+      },
+      {
+        "id": "S28-04",
+        "claim": "参与袭取关羽所守荆州",
+        "evidence": "Z68-d8dc51696b1a"
+      }
+    ],
+    "note": "",
+    "status": "初核待人工审定"
+  },
+  {
+    "id": "S29",
+    "person_id": "S29",
+    "theme": "三国时期人物",
+    "name": "陆逊",
+    "aliases": [
+      "伯言",
+      "陆伯言"
+    ],
+    "gender": "男",
+    "role": "东吴将领",
+    "tier": "进阶",
+    "facts": [
+      {
+        "id": "S29-01",
+        "claim": "吴郡吴人，本名议，字伯言",
+        "evidence": "S58-8c8180a26851"
+      },
+      {
+        "id": "S29-02",
+        "claim": "曾领宜都太守",
+        "evidence": "Z68-c126b96213af"
+      },
+      {
+        "id": "S29-03",
+        "claim": "受孙权委任为大都督",
+        "evidence": "Z69-5064f9da840f"
+      },
+      {
+        "id": "S29-04",
+        "claim": "夷陵之战击败刘备",
+        "evidence": "Z69-9f82c0bacbe1"
+      }
+    ],
+    "note": "",
+    "status": "初核待人工审定"
+  },
+  {
+    "id": "S30",
+    "person_id": "S30",
+    "theme": "三国时期人物",
+    "name": "鲁肃",
+    "aliases": [
+      "子敬",
+      "鲁子敬"
+    ],
+    "gender": "男",
+    "role": "江东谋臣",
+    "tier": "进阶",
+    "facts": [
+      {
+        "id": "S30-01",
+        "claim": "临淮东城人，字子敬",
+        "evidence": "S54-d6bf2e79d9e1"
+      },
+      {
+        "id": "S30-02",
+        "claim": "曾赠粮周瑜",
+        "evidence": "S54-36524a51e3bb"
+      },
+      {
+        "id": "S30-03",
+        "claim": "刘备败退时曾与之接洽",
+        "evidence": "S32-f5ab342a2236"
+      },
+      {
+        "id": "S30-04",
+        "claim": "曾与关羽会谈荆州问题",
+        "evidence": "S54-38da23c68ce9"
+      }
+    ],
+    "note": "",
+    "status": "初核待人工审定"
+  },
+  {
+    "id": "W01",
+    "person_id": "W01",
+    "theme": "水浒传（120回本）",
+    "name": "宋江",
+    "aliases": [
+      "宋公明",
+      "及时雨",
+      "呼保义"
+    ],
+    "gender": "男",
+    "role": "梁山首领",
+    "tier": "基础",
+    "facts": [
+      {
+        "id": "W01-01",
+        "claim": "以仗义助人闻名",
+        "evidence": "W18-b6700b549434"
+      },
+      {
+        "id": "W01-02",
+        "claim": "曾在江州面临处决",
+        "evidence": "W40-3295854fc044"
+      },
+      {
+        "id": "W01-03",
+        "claim": "上山后成为梁山首领",
+        "evidence": "W71-8f40190ff0e7"
+      },
+      {
+        "id": "W01-04",
+        "claim": "率众接受朝廷招安",
+        "evidence": "W82-15420cb2e2f7"
+      },
+      {
+        "id": "W01-05",
+        "claim": "梁山一百零八将排第1位",
+        "evidence": "W71-691e6ffcd590"
+      }
+    ],
+    "note": "",
+    "status": "初核待人工审定"
+  },
+  {
+    "id": "W02",
+    "person_id": "W02",
+    "theme": "水浒传（120回本）",
+    "name": "卢俊义",
+    "aliases": [
+      "玉麒麟",
+      "卢员外"
+    ],
+    "gender": "男",
+    "role": "梁山头领",
+    "tier": "基础",
+    "facts": [
+      {
+        "id": "W02-01",
+        "claim": "大名府富户",
+        "evidence": "W61-a4d234cff4c7"
+      },
+      {
+        "id": "W02-02",
+        "claim": "曾与燕青奉命在曾头市附近设伏",
+        "evidence": "W68-5f32bd05e0fa"
+      },
+      {
+        "id": "W02-03",
+        "claim": "排在宋江之后",
+        "evidence": "W71-f9da4d9ef1c9"
+      },
+      {
+        "id": "W02-04",
+        "claim": "受招安后与宋江分别赴任",
+        "evidence": "W120-b1cb66d4cd25"
+      },
+      {
+        "id": "W02-05",
+        "claim": "梁山一百零八将排第2位",
+        "evidence": "W71-dd0a7179ce15"
+      }
+    ],
+    "note": "",
+    "status": "初核待人工审定"
+  },
+  {
+    "id": "W03",
+    "person_id": "W03",
+    "theme": "水浒传（120回本）",
+    "name": "吴用",
+    "aliases": [
+      "智多星",
+      "吴学究"
+    ],
+    "gender": "男",
+    "role": "梁山军师",
+    "tier": "基础",
+    "facts": [
+      {
+        "id": "W03-01",
+        "claim": "参与智取生辰纲",
+        "evidence": "W16-55672914ec03"
+      },
+      {
+        "id": "W03-02",
+        "claim": "晁盖掌管山寨时任军师",
+        "evidence": "W20-b7681019da2c"
+      },
+      {
+        "id": "W03-03",
+        "claim": "派时迁盗甲",
+        "evidence": "W56-6579d9323998"
+      },
+      {
+        "id": "W03-04",
+        "claim": "对应天机星",
+        "evidence": "W71-692191eb8218"
+      },
+      {
+        "id": "W03-05",
+        "claim": "梁山一百零八将排第3位",
+        "evidence": "W71-ce13ce631ad9"
+      }
+    ],
+    "note": "",
+    "status": "初核待人工审定"
+  },
+  {
+    "id": "W04",
+    "person_id": "W04",
+    "theme": "水浒传（120回本）",
+    "name": "林冲",
+    "aliases": [
+      "豹子头",
+      "林教头"
+    ],
+    "gender": "男",
+    "role": "梁山武将",
+    "tier": "基础",
+    "facts": [
+      {
+        "id": "W04-01",
+        "claim": "原为八十万禁军教头",
+        "evidence": "W7-2ecd242583e3"
+      },
+      {
+        "id": "W04-02",
+        "claim": "曾被派往草料场",
+        "evidence": "W10-1c1b7a8bf5f4"
+      },
+      {
+        "id": "W04-03",
+        "claim": "雪中醉倒，后获柴进相助",
+        "evidence": "W11-06224506d17d"
+      },
+      {
+        "id": "W04-04",
+        "claim": "在梁山杀死王伦",
+        "evidence": "W20-9adc6ac06b13"
+      },
+      {
+        "id": "W04-05",
+        "claim": "梁山一百零八将排第6位",
+        "evidence": "W71-2e430d381ad0"
+      }
+    ],
+    "note": "",
+    "status": "初核待人工审定"
+  },
+  {
+    "id": "W05",
+    "person_id": "W05",
+    "theme": "水浒传（120回本）",
+    "name": "鲁智深",
+    "aliases": [
+      "鲁达",
+      "鲁提辖",
+      "花和尚"
+    ],
+    "gender": "男",
+    "role": "梁山僧人",
+    "tier": "基础",
+    "facts": [
+      {
+        "id": "W05-01",
+        "claim": "出家前称鲁达，曾任提辖",
+        "evidence": "W3-b25f00df6852"
+      },
+      {
+        "id": "W05-02",
+        "claim": "在五台山出家",
+        "evidence": "W4-fcdc5de11f60"
+      },
+      {
+        "id": "W05-03",
+        "claim": "在菜园拔起绿杨树",
+        "evidence": "W7-a83af6dafb09"
+      },
+      {
+        "id": "W05-04",
+        "claim": "后来在浙江坐化",
+        "evidence": "W119-c67a943d6e91"
+      },
+      {
+        "id": "W05-05",
+        "claim": "梁山一百零八将排第13位",
+        "evidence": "W71-a1ec52cff0ae"
+      }
+    ],
+    "note": "",
+    "status": "初核待人工审定"
+  },
+  {
+    "id": "W06",
+    "person_id": "W06",
+    "theme": "水浒传（120回本）",
+    "name": "武松",
+    "aliases": [
+      "武二郎",
+      "行者",
+      "武都头"
+    ],
+    "gender": "男",
+    "role": "梁山好汉",
+    "tier": "基础",
+    "facts": [
+      {
+        "id": "W06-01",
+        "claim": "在景阳冈打虎",
+        "evidence": "W23-11b74a77a820"
+      },
+      {
+        "id": "W06-02",
+        "claim": "武大的弟弟，曾查问哥哥死因",
+        "evidence": "W26-ba7b4190408d"
+      },
+      {
+        "id": "W06-03",
+        "claim": "在十字坡遇张青夫妇",
+        "evidence": "W27-e77bf050f864"
+      },
+      {
+        "id": "W06-04",
+        "claim": "上梁山后绰号行者",
+        "evidence": "W71-041d80d37ea5"
+      },
+      {
+        "id": "W06-05",
+        "claim": "梁山一百零八将排第14位",
+        "evidence": "W71-e35e55da33be"
+      }
+    ],
+    "note": "",
+    "status": "初核待人工审定"
+  },
+  {
+    "id": "W07",
+    "person_id": "W07",
+    "theme": "水浒传（120回本）",
+    "name": "李逵",
+    "aliases": [
+      "黑旋风",
+      "铁牛"
+    ],
+    "gender": "男",
+    "role": "梁山好汉",
+    "tier": "基础",
+    "facts": [
+      {
+        "id": "W07-01",
+        "claim": "在江州结识宋江",
+        "evidence": "W38-e479e48d3d6a"
+      },
+      {
+        "id": "W07-02",
+        "claim": "持板斧参与江州劫法场",
+        "evidence": "W40-ecc9d3b47f54"
+      },
+      {
+        "id": "W07-03",
+        "claim": "惯用两把板斧",
+        "evidence": "W44-7619ff3314c4"
+      },
+      {
+        "id": "W07-04",
+        "claim": "结局中应宋江之邀前去相见",
+        "evidence": "W120-ccba61e6a0b8"
+      },
+      {
+        "id": "W07-05",
+        "claim": "梁山一百零八将排第22位",
+        "evidence": "W71-2eca958c23a9"
+      }
+    ],
+    "note": "",
+    "status": "初核待人工审定"
+  },
+  {
+    "id": "W08",
+    "person_id": "W08",
+    "theme": "水浒传（120回本）",
+    "name": "杨志",
+    "aliases": [
+      "青面兽",
+      "杨制使"
+    ],
+    "gender": "男",
+    "role": "梁山武将",
+    "tier": "基础",
+    "facts": [
+      {
+        "id": "W08-01",
+        "claim": "受梁中书委托押送生辰纲",
+        "evidence": "W16-e2a79fd7db2d"
+      },
+      {
+        "id": "W08-02",
+        "claim": "生辰纲在黄泥冈失陷",
+        "evidence": "W16-2fe04166a9f8"
+      },
+      {
+        "id": "W08-03",
+        "claim": "后来随梁山兵马出征",
+        "evidence": "W66-2ccdebc47adc"
+      },
+      {
+        "id": "W08-04",
+        "claim": "梁山一百零八将排第17位",
+        "evidence": "W71-2e3cb4579073"
+      }
+    ],
+    "note": "",
+    "status": "初核待人工审定"
+  },
+  {
+    "id": "W09",
+    "person_id": "W09",
+    "theme": "水浒传（120回本）",
+    "name": "燕青",
+    "aliases": [
+      "浪子",
+      "燕小乙"
+    ],
+    "gender": "男",
+    "role": "梁山好汉",
+    "tier": "基础",
+    "facts": [
+      {
+        "id": "W09-01",
+        "claim": "随卢俊义在曾头市一带埋伏",
+        "evidence": "W68-5f32bd05e0fa"
+      },
+      {
+        "id": "W09-02",
+        "claim": "在李师师家见过道君皇帝",
+        "evidence": "W82-cb750656dc87"
+      },
+      {
+        "id": "W09-03",
+        "claim": "得到个人赦书",
+        "evidence": "W82-5d8cf0127492"
+      },
+      {
+        "id": "W09-04",
+        "claim": "梁山绰号浪子",
+        "evidence": "W71-4e87deebcd4c"
+      },
+      {
+        "id": "W09-05",
+        "claim": "梁山一百零八将排第36位",
+        "evidence": "W71-0c5554eac7b0"
+      }
+    ],
+    "note": "",
+    "status": "初核待人工审定"
+  },
+  {
+    "id": "W10",
+    "person_id": "W10",
+    "theme": "水浒传（120回本）",
+    "name": "史进",
+    "aliases": [
+      "九纹龙",
+      "史大郎"
+    ],
+    "gender": "男",
+    "role": "梁山好汉",
+    "tier": "基础",
+    "facts": [
+      {
+        "id": "W10-01",
+        "claim": "绰号来自身上龙纹",
+        "evidence": "W2-64ee32cc445b"
+      },
+      {
+        "id": "W10-02",
+        "claim": "曾向王进学武",
+        "evidence": "W2-24f6c657e44c"
+      },
+      {
+        "id": "W10-03",
+        "claim": "与鲁达在渭州相识",
+        "evidence": "W3-324ce7e1c565"
+      },
+      {
+        "id": "W10-04",
+        "claim": "对应天微星",
+        "evidence": "W71-5d4a264ce3e5"
+      },
+      {
+        "id": "W10-05",
+        "claim": "梁山一百零八将排第23位",
+        "evidence": "W71-9922d7442d2b"
+      }
+    ],
+    "note": "",
+    "status": "初核待人工审定"
+  },
+  {
+    "id": "W11",
+    "person_id": "W11",
+    "theme": "水浒传（120回本）",
+    "name": "花荣",
+    "aliases": [
+      "小李广"
+    ],
+    "gender": "男",
+    "role": "梁山武将",
+    "tier": "基础",
+    "facts": [
+      {
+        "id": "W11-01",
+        "claim": "曾在清风寨任职",
+        "evidence": "W33-c03012bbad6c"
+      },
+      {
+        "id": "W11-02",
+        "claim": "擅长射箭",
+        "evidence": "W33-fb4217f005cd"
+      },
+      {
+        "id": "W11-03",
+        "claim": "攻大名府时负责策应",
+        "evidence": "W66-41ab9cd10e34"
+      },
+      {
+        "id": "W11-04",
+        "claim": "绰号小李广",
+        "evidence": "W71-57233f387ec0"
+      },
+      {
+        "id": "W11-05",
+        "claim": "梁山一百零八将排第9位",
+        "evidence": "W71-8575e94bb1a3"
+      }
+    ],
+    "note": "",
+    "status": "初核待人工审定"
+  },
+  {
+    "id": "W12",
+    "person_id": "W12",
+    "theme": "水浒传（120回本）",
+    "name": "晁盖",
+    "aliases": [
+      "托塔天王",
+      "晁保正"
+    ],
+    "gender": "男",
+    "role": "梁山前任首领",
+    "tier": "基础",
+    "facts": [
+      {
+        "id": "W12-01",
+        "claim": "绰号与夺塔有关",
+        "evidence": "W14-d657c3e2e6fa"
+      },
+      {
+        "id": "W12-02",
+        "claim": "参与夺取生辰纲",
+        "evidence": "W16-db14e638ef3b"
+      },
+      {
+        "id": "W12-03",
+        "claim": "王伦死后成为山寨首领",
+        "evidence": "W20-f88435cf6092"
+      },
+      {
+        "id": "W12-04",
+        "claim": "攻曾头市时中毒箭",
+        "evidence": "W60-db69ba17be14"
+      }
+    ],
+    "note": "",
+    "status": "初核待人工审定"
+  },
+  {
+    "id": "W13",
+    "person_id": "W13",
+    "theme": "水浒传（120回本）",
+    "name": "扈三娘",
+    "aliases": [
+      "一丈青"
+    ],
+    "gender": "女",
+    "role": "梁山女将",
+    "tier": "基础",
+    "facts": [
+      {
+        "id": "W13-01",
+        "claim": "祝家庄之战后宋江为她安排婚事",
+        "evidence": "W50-f716b607ed97"
+      },
+      {
+        "id": "W13-02",
+        "claim": "曾出战彭玘",
+        "evidence": "W55-6f4b49c85323"
+      },
+      {
+        "id": "W13-03",
+        "claim": "曾乔装村妇潜入大名府",
+        "evidence": "W66-68246878f7fd"
+      },
+      {
+        "id": "W13-04",
+        "claim": "梁山绰号一丈青",
+        "evidence": "W71-e7529b59ad81"
+      },
+      {
+        "id": "W13-05",
+        "claim": "梁山一百零八将排第59位",
+        "evidence": "W71-5cc8030ad4ec"
+      }
+    ],
+    "note": "",
+    "status": "初核待人工审定"
+  },
+  {
+    "id": "W14",
+    "person_id": "W14",
+    "theme": "水浒传（120回本）",
+    "name": "孙二娘",
+    "aliases": [
+      "母夜叉"
+    ],
+    "gender": "女",
+    "role": "梁山女将",
+    "tier": "基础",
+    "facts": [
+      {
+        "id": "W14-01",
+        "claim": "张青之妻，在十字坡开店",
+        "evidence": "W27-d01779ab4c8d"
+      },
+      {
+        "id": "W14-02",
+        "claim": "与张青登上鳌山放火",
+        "evidence": "W66-31de41a1cd00"
+      },
+      {
+        "id": "W14-03",
+        "claim": "梁山绰号母夜叉",
+        "evidence": "W71-b7ae3861160b"
+      },
+      {
+        "id": "W14-04",
+        "claim": "梁山一百零八将排第103位",
+        "evidence": "W71-46743ff56805"
+      }
+    ],
+    "note": "",
+    "status": "初核待人工审定"
+  },
+  {
+    "id": "W15",
+    "person_id": "W15",
+    "theme": "水浒传（120回本）",
+    "name": "潘金莲",
+    "aliases": [
+      "金莲"
+    ],
+    "gender": "女",
+    "role": "阳谷县人物",
+    "tier": "基础",
+    "facts": [
+      {
+        "id": "W15-01",
+        "claim": "曾在大户人家做使女",
+        "evidence": "W24-dece5430eb11"
+      },
+      {
+        "id": "W15-02",
+        "claim": "嫁给武大",
+        "evidence": "W24-eeb3faa810ce"
+      },
+      {
+        "id": "W15-03",
+        "claim": "参与用砒霜毒害丈夫的谋划",
+        "evidence": "W25-b6e12f465cdf"
+      },
+      {
+        "id": "W15-04",
+        "claim": "武松回乡后追查此案",
+        "evidence": "W26-4cf3e3c7d991"
+      }
+    ],
+    "note": "",
+    "status": "初核待人工审定"
+  },
+  {
+    "id": "W16",
+    "person_id": "W16",
+    "theme": "水浒传（120回本）",
+    "name": "武大郎",
+    "aliases": [
+      "武大"
+    ],
+    "gender": "男",
+    "role": "阳谷县人物",
+    "tier": "基础",
+    "facts": [
+      {
+        "id": "W16-01",
+        "claim": "靠挑卖炊饼谋生",
+        "evidence": "W24-cde81df4d2e2"
+      },
+      {
+        "id": "W16-02",
+        "claim": "妻子是潘金莲",
+        "evidence": "W24-eeb3faa810ce"
+      },
+      {
+        "id": "W16-03",
+        "claim": "被人以服药为名毒害",
+        "evidence": "W25-a28a740120c8"
+      },
+      {
+        "id": "W16-04",
+        "claim": "弟弟是武松",
+        "evidence": "W26-4cf3e3c7d991"
+      }
+    ],
+    "note": "",
+    "status": "初核待人工审定"
+  },
+  {
+    "id": "W17",
+    "person_id": "W17",
+    "theme": "水浒传（120回本）",
+    "name": "西门庆",
+    "aliases": [
+      "西门大官人"
+    ],
+    "gender": "男",
+    "role": "阳谷县人物",
+    "tier": "基础",
+    "facts": [
+      {
+        "id": "W17-01",
+        "claim": "与王婆、潘金莲卷入武大命案",
+        "evidence": "W25-b207a958ebd7"
+      },
+      {
+        "id": "W17-02",
+        "claim": "在县前开药铺",
+        "evidence": "W26-50d9b9c7b99e"
+      },
+      {
+        "id": "W17-03",
+        "claim": "曾给何九叔银子试图掩盖死因",
+        "evidence": "W26-0093dea9b1f1"
+      }
+    ],
+    "note": "",
+    "status": "初核待人工审定"
+  },
+  {
+    "id": "W18",
+    "person_id": "W18",
+    "theme": "水浒传（120回本）",
+    "name": "高俅",
+    "aliases": [
+      "高太尉"
+    ],
+    "gender": "男",
+    "role": "朝廷官员",
+    "tier": "基础",
+    "facts": [
+      {
+        "id": "W18-01",
+        "claim": "早年因蹴鞠得名",
+        "evidence": "W2-a9a9ded2c9da"
+      },
+      {
+        "id": "W18-02",
+        "claim": "与林冲误入白虎堂的事件有关",
+        "evidence": "W7-6186ce24f873"
+      },
+      {
+        "id": "W18-03",
+        "claim": "问呼延灼先锋人选",
+        "evidence": "W55-a1df6036bae7"
+      },
+      {
+        "id": "W18-04",
+        "claim": "涉及朝廷招安事宜",
+        "evidence": "W82-cd38309a9848"
+      }
+    ],
+    "note": "",
+    "status": "初核待人工审定"
+  },
+  {
+    "id": "W19",
+    "person_id": "W19",
+    "theme": "水浒传（120回本）",
+    "name": "方腊",
+    "aliases": [],
+    "gender": "男",
+    "role": "江南势力首领",
+    "tier": "基础",
+    "facts": [
+      {
+        "id": "W19-01",
+        "claim": "在江南与宋江所率兵马交战",
+        "evidence": "W118-a69b9cc3a242"
+      },
+      {
+        "id": "W19-02",
+        "claim": "庞万春是其部将",
+        "evidence": "W118-79b266c6865f"
+      },
+      {
+        "id": "W19-03",
+        "claim": "曾把金甲锦袍赐给驸马柯引",
+        "evidence": "W119-a5c7545f17e0"
+      },
+      {
+        "id": "W19-04",
+        "claim": "柴进曾打入其阵营",
+        "evidence": "W120-7a58841afeaa"
+      }
+    ],
+    "note": "仅按一百二十回本判定，不混入史实或其他改编。",
+    "status": "初核待人工审定"
+  },
+  {
+    "id": "W20",
+    "person_id": "W20",
+    "theme": "水浒传（120回本）",
+    "name": "宋徽宗",
+    "aliases": [
+      "道君皇帝",
+      "徽宗",
+      "赵佶"
+    ],
+    "gender": "男",
+    "role": "小说中的宋朝皇帝",
+    "tier": "基础",
+    "facts": [
+      {
+        "id": "W20-01",
+        "claim": "在李师师家遇见燕青",
+        "evidence": "W82-cb750656dc87"
+      },
+      {
+        "id": "W20-02",
+        "claim": "下令招安梁山",
+        "evidence": "W82-23efe3ffb28e"
+      },
+      {
+        "id": "W20-03",
+        "claim": "结局中仍是当朝皇帝",
+        "evidence": "W120-d8ebf4d3d490"
+      }
+    ],
+    "note": "仅依据小说，不从历史档案补充情节。",
+    "status": "初核待人工审定"
+  },
+  {
+    "id": "W21",
+    "person_id": "W21",
+    "theme": "水浒传（120回本）",
+    "name": "公孙胜",
+    "aliases": [
+      "入云龙",
+      "一清道人"
+    ],
+    "gender": "男",
+    "role": "梁山道士",
+    "tier": "进阶",
+    "facts": [
+      {
+        "id": "W21-01",
+        "claim": "参与智取生辰纲",
+        "evidence": "W16-ace59d0cc9ec"
+      },
+      {
+        "id": "W21-02",
+        "claim": "与吴用同掌兵权",
+        "evidence": "W20-9faca353b15e"
+      },
+      {
+        "id": "W21-03",
+        "claim": "主持梁山斋事",
+        "evidence": "W71-029c7ae54be0"
+      },
+      {
+        "id": "W21-04",
+        "claim": "对应天闲星",
+        "evidence": "W71-b3e5bc24c617"
+      },
+      {
+        "id": "W21-05",
+        "claim": "梁山一百零八将排第4位",
+        "evidence": "W71-e73ab6cb09bc"
+      }
+    ],
+    "note": "",
+    "status": "初核待人工审定"
+  },
+  {
+    "id": "W22",
+    "person_id": "W22",
+    "theme": "水浒传（120回本）",
+    "name": "戴宗",
+    "aliases": [
+      "神行太保",
+      "戴院长"
+    ],
+    "gender": "男",
+    "role": "梁山好汉",
+    "tier": "进阶",
+    "facts": [
+      {
+        "id": "W22-01",
+        "claim": "会使用神行法赶路",
+        "evidence": "W38-820bbb345447"
+      },
+      {
+        "id": "W22-02",
+        "claim": "与宋江同陷江州危局",
+        "evidence": "W40-19fe96ae15e9"
+      },
+      {
+        "id": "W22-03",
+        "claim": "曾自告奋勇外出寻人",
+        "evidence": "W44-3e216feb81f7"
+      },
+      {
+        "id": "W22-04",
+        "claim": "梁山绰号神行太保",
+        "evidence": "W71-8c226a9fa61b"
+      },
+      {
+        "id": "W22-05",
+        "claim": "梁山一百零八将排第20位",
+        "evidence": "W71-58abdb189fde"
+      }
+    ],
+    "note": "",
+    "status": "初核待人工审定"
+  },
+  {
+    "id": "W23",
+    "person_id": "W23",
+    "theme": "水浒传（120回本）",
+    "name": "时迁",
+    "aliases": [
+      "鼓上蚤"
+    ],
+    "gender": "男",
+    "role": "梁山好汉",
+    "tier": "进阶",
+    "facts": [
+      {
+        "id": "W23-01",
+        "claim": "曾被祝家庄一方抓住",
+        "evidence": "W50-52703ba8ede0"
+      },
+      {
+        "id": "W23-02",
+        "claim": "受吴用派遣盗甲",
+        "evidence": "W56-985e07363308"
+      },
+      {
+        "id": "W23-03",
+        "claim": "参与元宵节攻取大名府的计划",
+        "evidence": "W66-5e57cf6b0208"
+      },
+      {
+        "id": "W23-04",
+        "claim": "对应地贼星",
+        "evidence": "W71-5b53e38b8a4d"
+      },
+      {
+        "id": "W23-05",
+        "claim": "梁山一百零八将排第107位",
+        "evidence": "W71-fbf6aec6ad8c"
+      }
+    ],
+    "note": "",
+    "status": "初核待人工审定"
+  },
+  {
+    "id": "W24",
+    "person_id": "W24",
+    "theme": "水浒传（120回本）",
+    "name": "秦明",
+    "aliases": [
+      "霹雳火",
+      "秦统制"
+    ],
+    "gender": "男",
+    "role": "梁山武将",
+    "tier": "进阶",
+    "facts": [
+      {
+        "id": "W24-01",
+        "claim": "原为朝廷军官",
+        "evidence": "W34-884dd74c7fef"
+      },
+      {
+        "id": "W24-02",
+        "claim": "惯用狼牙棒",
+        "evidence": "W34-e4790d144bcc"
+      },
+      {
+        "id": "W24-03",
+        "claim": "曾率欧鹏和燕顺出战",
+        "evidence": "W66-868ff2140a99"
+      },
+      {
+        "id": "W24-04",
+        "claim": "梁山绰号霹雳火",
+        "evidence": "W71-778308bda01b"
+      },
+      {
+        "id": "W24-05",
+        "claim": "梁山一百零八将排第7位",
+        "evidence": "W71-0e880d7e03bb"
+      }
+    ],
+    "note": "",
+    "status": "初核待人工审定"
+  },
+  {
+    "id": "W25",
+    "person_id": "W25",
+    "theme": "水浒传（120回本）",
+    "name": "呼延灼",
+    "aliases": [
+      "双鞭"
+    ],
+    "gender": "男",
+    "role": "梁山武将",
+    "tier": "进阶",
+    "facts": [
+      {
+        "id": "W25-01",
+        "claim": "原奉朝廷之命征讨梁山",
+        "evidence": "W55-7b0f99af2fa1"
+      },
+      {
+        "id": "W25-02",
+        "claim": "军阵使用连环马",
+        "evidence": "W55-fe49a2930f08"
+      },
+      {
+        "id": "W25-03",
+        "claim": "后来上梁山，绰号双鞭",
+        "evidence": "W71-a6a701331268"
+      },
+      {
+        "id": "W25-04",
+        "claim": "招安后仍为朝廷效力",
+        "evidence": "W120-80d6f68c2de5"
+      },
+      {
+        "id": "W25-05",
+        "claim": "梁山一百零八将排第8位",
+        "evidence": "W71-a46dfab130fc"
+      }
+    ],
+    "note": "",
+    "status": "初核待人工审定"
+  },
+  {
+    "id": "W26",
+    "person_id": "W26",
+    "theme": "水浒传（120回本）",
+    "name": "柴进",
+    "aliases": [
+      "小旋风",
+      "柴大官人"
+    ],
+    "gender": "男",
+    "role": "梁山好汉",
+    "tier": "进阶",
+    "facts": [
+      {
+        "id": "W26-01",
+        "claim": "曾在沧州一带帮助林冲",
+        "evidence": "W11-06887bc8e308"
+      },
+      {
+        "id": "W26-02",
+        "claim": "在庄上调解武松与宋江的误会",
+        "evidence": "W23-021b3295feb5"
+      },
+      {
+        "id": "W26-03",
+        "claim": "对应天贵星",
+        "evidence": "W71-879efb41f0fb"
+      },
+      {
+        "id": "W26-04",
+        "claim": "征方腊时以化名成为驸马",
+        "evidence": "W120-db5160f10b50"
+      },
+      {
+        "id": "W26-05",
+        "claim": "梁山一百零八将排第10位",
+        "evidence": "W71-b15182b23f53"
+      }
+    ],
+    "note": "",
+    "status": "初核待人工审定"
+  },
+  {
+    "id": "W27",
+    "person_id": "W27",
+    "theme": "水浒传（120回本）",
+    "name": "阮小七",
+    "aliases": [
+      "活阎罗"
+    ],
+    "gender": "男",
+    "role": "梁山水军",
+    "tier": "进阶",
+    "facts": [
+      {
+        "id": "W27-01",
+        "claim": "阮氏三兄弟之一",
+        "evidence": "W15-ee53e7d545da"
+      },
+      {
+        "id": "W27-02",
+        "claim": "参与夺取生辰纲",
+        "evidence": "W16-988052e2ebbb"
+      },
+      {
+        "id": "W27-03",
+        "claim": "对应天败星",
+        "evidence": "W71-3066234e211b"
+      },
+      {
+        "id": "W27-04",
+        "claim": "因穿戴方腊的衣冠受到追究",
+        "evidence": "W120-5d9a61c0dd59"
+      },
+      {
+        "id": "W27-05",
+        "claim": "梁山一百零八将排第31位",
+        "evidence": "W71-ac16febe0f8c"
+      }
+    ],
+    "note": "",
+    "status": "初核待人工审定"
+  },
+  {
+    "id": "W28",
+    "person_id": "W28",
+    "theme": "水浒传（120回本）",
+    "name": "张顺",
+    "aliases": [
+      "浪里白跳",
+      "浪里白条"
+    ],
+    "gender": "男",
+    "role": "梁山水军",
+    "tier": "进阶",
+    "facts": [
+      {
+        "id": "W28-01",
+        "claim": "在江州与卖鱼生意有关",
+        "evidence": "W38-6f4d16f6e495"
+      },
+      {
+        "id": "W28-02",
+        "claim": "在江心与李逵交手",
+        "evidence": "W38-1a9059e3b2ce"
+      },
+      {
+        "id": "W28-03",
+        "claim": "参与江州营救",
+        "evidence": "W40-a71a4018d795"
+      },
+      {
+        "id": "W28-04",
+        "claim": "石碣作浪里白跳，对应天损星",
+        "evidence": "W71-452965d7a2e8"
+      },
+      {
+        "id": "W28-05",
+        "claim": "梁山一百零八将排第30位",
+        "evidence": "W71-774c38aacf1f"
+      }
+    ],
+    "note": "第38回作浪里白条，第71回石碣作浪里白跳。",
+    "status": "初核待人工审定"
+  },
+  {
+    "id": "W29",
+    "person_id": "W29",
+    "theme": "水浒传（120回本）",
+    "name": "顾大嫂",
+    "aliases": [
+      "母大虫"
+    ],
+    "gender": "女",
+    "role": "梁山女将",
+    "tier": "进阶",
+    "facts": [
+      {
+        "id": "W29-01",
+        "claim": "在祝家庄之战中持双刀作战",
+        "evidence": "W50-4f3646277ad7"
+      },
+      {
+        "id": "W29-02",
+        "claim": "在大名府行动中与孙新配合",
+        "evidence": "W66-668c9173d418"
+      },
+      {
+        "id": "W29-03",
+        "claim": "对应地阴星",
+        "evidence": "W71-c5b89f306236"
+      },
+      {
+        "id": "W29-04",
+        "claim": "后来返回登州",
+        "evidence": "W120-0e4d02fb9c7a"
+      },
+      {
+        "id": "W29-05",
+        "claim": "梁山一百零八将排第101位",
+        "evidence": "W71-238423d5076d"
+      }
+    ],
+    "note": "",
+    "status": "初核待人工审定"
+  },
+  {
+    "id": "W30",
+    "person_id": "W30",
+    "theme": "水浒传（120回本）",
+    "name": "杨雄",
+    "aliases": [
+      "病关索"
+    ],
+    "gender": "男",
+    "role": "梁山好汉",
+    "tier": "进阶",
+    "facts": [
+      {
+        "id": "W30-01",
+        "claim": "在蓟州兼做行刑刽子手",
+        "evidence": "W44-f86c8d74eece"
+      },
+      {
+        "id": "W30-02",
+        "claim": "曾持枪出战祝彪",
+        "evidence": "W50-c49f1b89e352"
+      },
+      {
+        "id": "W30-03",
+        "claim": "参与攻打曾头市",
+        "evidence": "W60-e81f3803e18b"
+      },
+      {
+        "id": "W30-04",
+        "claim": "对应天牢星",
+        "evidence": "W71-6138affb1cc0"
+      },
+      {
+        "id": "W30-05",
+        "claim": "梁山一百零八将排第32位",
+        "evidence": "W71-9e79df63f8d4"
+      }
+    ],
+    "note": "",
+    "status": "初核待人工审定"
+  },
+  {
+    "id": "E01",
+    "person_id": "E01",
+    "theme": "中国古代皇帝",
+    "name": "嬴政",
+    "aliases": [
+      "秦始皇",
+      "秦王政",
+      "始皇帝"
+    ],
+    "gender": "男",
+    "role": "秦朝开国皇帝",
+    "tier": "基础",
+    "facts": [
+      {
+        "id": "E01-01",
+        "claim": "父亲是秦庄襄王",
+        "evidence": "KQ6-c09174d83ece"
+      },
+      {
+        "id": "E01-02",
+        "claim": "出生于赵国邯郸",
+        "evidence": "KQ6-3a40e9060f8d"
+      },
+      {
+        "id": "E01-03",
+        "claim": "统一六国后采用皇帝称号",
+        "evidence": "Z7-07a1920af3e4"
+      },
+      {
+        "id": "E01-04",
+        "claim": "自称始皇帝，希望子孙以数字排序",
+        "evidence": "KQ6-4da0ed779b3c"
+      }
+    ],
+    "note": "",
+    "status": "初核待人工审定"
+  },
+  {
+    "id": "E02",
+    "person_id": "E02",
+    "theme": "中国古代皇帝",
+    "name": "刘邦",
+    "aliases": [
+      "汉高祖",
+      "汉太祖",
+      "刘季"
+    ],
+    "gender": "男",
+    "role": "西汉开国皇帝",
+    "tier": "基础",
+    "facts": [
+      {
+        "id": "E02-01",
+        "claim": "沛丰邑中阳里人",
+        "evidence": "Q8-5f846ab67d4e"
+      },
+      {
+        "id": "E02-02",
+        "claim": "早年做过泗上亭长",
+        "evidence": "H1-59f308c5ea9e"
+      },
+      {
+        "id": "E02-03",
+        "claim": "曾与项羽争夺天下",
+        "evidence": "Q8-111dac3e6ed4"
+      },
+      {
+        "id": "E02-04",
+        "claim": "汉文帝刘恒的父亲",
+        "evidence": "H4-87127e0505c6"
+      }
+    ],
+    "note": "",
+    "status": "初核待人工审定"
+  },
+  {
+    "id": "E03",
+    "person_id": "E03",
+    "theme": "中国古代皇帝",
+    "name": "刘彻",
+    "aliases": [
+      "汉武帝"
+    ],
+    "gender": "男",
+    "role": "西汉皇帝",
+    "tier": "基础",
+    "facts": [
+      {
+        "id": "E03-01",
+        "claim": "汉景帝之子",
+        "evidence": "KH6-a100d6cbe4ec"
+      },
+      {
+        "id": "E03-02",
+        "claim": "在位初年使用建元年号",
+        "evidence": "KH6-2bc1eeab945b"
+      },
+      {
+        "id": "E03-03",
+        "claim": "即位后起用李广担任未央卫尉",
+        "evidence": "KH54-4faed95e783b"
+      },
+      {
+        "id": "E03-04",
+        "claim": "在位期间多次对匈奴用兵",
+        "evidence": "KH6-270e68cb083f"
+      }
+    ],
+    "note": "",
+    "status": "初核待人工审定"
+  },
+  {
+    "id": "E04",
+    "person_id": "E04",
+    "theme": "中国古代皇帝",
+    "name": "刘秀",
+    "aliases": [
+      "光武帝",
+      "汉光武帝",
+      "文叔"
+    ],
+    "gender": "男",
+    "role": "东汉开国皇帝",
+    "tier": "基础",
+    "facts": [
+      {
+        "id": "E04-01",
+        "claim": "字文叔，南阳蔡阳人",
+        "evidence": "KD1-c730568b5229"
+      },
+      {
+        "id": "E04-02",
+        "claim": "更始时期参与昆阳大战",
+        "evidence": "KD1-7e6d7a5aea9d"
+      },
+      {
+        "id": "E04-03",
+        "claim": "称帝后以建武纪年",
+        "evidence": "KD1-029d447f5f55"
+      },
+      {
+        "id": "E04-04",
+        "claim": "汉明帝刘庄是他的儿子",
+        "evidence": "KD2-9224e941ff7f"
+      }
+    ],
+    "note": "",
+    "status": "初核待人工审定"
+  },
+  {
+    "id": "E05",
+    "person_id": "S02",
+    "theme": "中国古代皇帝",
+    "name": "刘备",
+    "aliases": [
+      "玄德",
+      "汉昭烈帝",
+      "刘玄德"
+    ],
+    "gender": "男",
+    "role": "蜀汉开国皇帝",
+    "tier": "基础",
+    "facts": [
+      {
+        "id": "E05-01",
+        "claim": "涿郡涿县人，字玄德",
+        "evidence": "S32-3c96cbddec82"
+      },
+      {
+        "id": "E05-02",
+        "claim": "先称汉中王",
+        "evidence": "Z68-79e42e949e69"
+      },
+      {
+        "id": "E05-03",
+        "claim": "在成都称帝，改元章武",
+        "evidence": "Z69-0995cc041c6e"
+      },
+      {
+        "id": "E05-04",
+        "claim": "继承人是儿子刘禅",
+        "evidence": "S33-4afcd4b65a87"
+      }
+    ],
+    "note": "",
+    "status": "初核待人工审定",
+    "shared_history_id": "S02"
+  },
+  {
+    "id": "E06",
+    "person_id": "E06",
+    "theme": "中国古代皇帝",
+    "name": "杨广",
+    "aliases": [
+      "隋炀帝"
+    ],
+    "gender": "男",
+    "role": "隋朝皇帝",
+    "tier": "基础",
+    "facts": [
+      {
+        "id": "E06-01",
+        "claim": "隋文帝之子，曾为晋王",
+        "evidence": "KU3-64d322e57664"
+      },
+      {
+        "id": "E06-02",
+        "claim": "使用大业年号",
+        "evidence": "KU3-62b1c22ac777"
+      },
+      {
+        "id": "E06-03",
+        "claim": "下令开通济渠",
+        "evidence": "KU3-f29f9bedcaa8"
+      },
+      {
+        "id": "E06-04",
+        "claim": "曾巡幸江都",
+        "evidence": "KU4-ccaa28922d20"
+      }
+    ],
+    "note": "",
+    "status": "初核待人工审定"
+  },
+  {
+    "id": "E07",
+    "person_id": "E07",
+    "theme": "中国古代皇帝",
+    "name": "李世民",
+    "aliases": [
+      "唐太宗",
+      "秦王"
+    ],
+    "gender": "男",
+    "role": "唐朝皇帝",
+    "tier": "基础",
+    "facts": [
+      {
+        "id": "E07-01",
+        "claim": "唐高祖李渊之子",
+        "evidence": "KT2-ee875019d46a"
+      },
+      {
+        "id": "E07-02",
+        "claim": "即位前封秦王",
+        "evidence": "KN2-79c79c2432b8"
+      },
+      {
+        "id": "E07-03",
+        "claim": "发动玄武门之变",
+        "evidence": "KT2-40b11c09b3ab"
+      },
+      {
+        "id": "E07-04",
+        "claim": "在位时李靖击破东突厥",
+        "evidence": "T3-e9c3519e5789"
+      }
+    ],
+    "note": "",
+    "status": "初核待人工审定"
+  },
+  {
+    "id": "E08",
+    "person_id": "E08",
+    "theme": "中国古代皇帝",
+    "name": "武则天",
+    "aliases": [
+      "武曌",
+      "则天皇后",
+      "武后"
+    ],
+    "gender": "女",
+    "role": "武周开国皇帝",
+    "tier": "基础",
+    "facts": [
+      {
+        "id": "E08-01",
+        "claim": "并州文水人，父亲武士彟",
+        "evidence": "T6-226e439c1dd2"
+      },
+      {
+        "id": "E08-02",
+        "claim": "曾为唐高宗皇后",
+        "evidence": "T6-8e7d649c589e"
+      },
+      {
+        "id": "E08-03",
+        "claim": "称帝后改国号为周",
+        "evidence": "KN4-d3d87f23e5de"
+      },
+      {
+        "id": "E08-04",
+        "claim": "晚年政权归还李唐",
+        "evidence": "KN4-874796527858"
+      }
+    ],
+    "note": "",
+    "status": "初核待人工审定"
+  },
+  {
+    "id": "E09",
+    "person_id": "E09",
+    "theme": "中国古代皇帝",
+    "name": "李隆基",
+    "aliases": [
+      "唐玄宗",
+      "唐明皇"
+    ],
+    "gender": "男",
+    "role": "唐朝皇帝",
+    "tier": "基础",
+    "facts": [
+      {
+        "id": "E09-01",
+        "claim": "唐睿宗之子",
+        "evidence": "KT8-81507de54fd5"
+      },
+      {
+        "id": "E09-02",
+        "claim": "参与平定韦氏之乱后进封平王",
+        "evidence": "N5-2e62b5bd0314"
+      },
+      {
+        "id": "E09-03",
+        "claim": "使用过开元年号",
+        "evidence": "KT8-3fe77348aa72"
+      },
+      {
+        "id": "E09-04",
+        "claim": "安史之乱中赴蜀途中经历马嵬事变",
+        "evidence": "KT9-18590f12d36d"
+      }
+    ],
+    "note": "",
+    "status": "初核待人工审定"
+  },
+  {
+    "id": "E10",
+    "person_id": "E10",
+    "theme": "中国古代皇帝",
+    "name": "赵匡胤",
+    "aliases": [
+      "宋太祖"
+    ],
+    "gender": "男",
+    "role": "北宋开国皇帝",
+    "tier": "基础",
+    "facts": [
+      {
+        "id": "E10-01",
+        "claim": "姓赵，曾为后周将领",
+        "evidence": "O1-0bd158b7d98c"
+      },
+      {
+        "id": "E10-02",
+        "claim": "在陈桥兵变中被拥立",
+        "evidence": "O1-15d5d63e5a4d"
+      },
+      {
+        "id": "E10-03",
+        "claim": "即位后改元建隆",
+        "evidence": "O1-e43c7c1987ed"
+      },
+      {
+        "id": "E10-04",
+        "claim": "在位时平定后蜀",
+        "evidence": "KO2-782348f190cd"
+      }
+    ],
+    "note": "",
+    "status": "初核待人工审定"
+  },
+  {
+    "id": "E11",
+    "person_id": "W20",
+    "theme": "中国古代皇帝",
+    "name": "赵佶",
+    "aliases": [
+      "宋徽宗",
+      "徽宗"
+    ],
+    "gender": "男",
+    "role": "北宋皇帝",
+    "tier": "基础",
+    "facts": [
+      {
+        "id": "E11-01",
+        "claim": "宋神宗第十一子",
+        "evidence": "KO19-fe6e00cac470"
+      },
+      {
+        "id": "E11-02",
+        "claim": "即位前封端王",
+        "evidence": "KO19-4daac894b2a9"
+      },
+      {
+        "id": "E11-03",
+        "claim": "退位后被尊为道君太上皇帝",
+        "evidence": "KO22-7d45d5af9d8c"
+      },
+      {
+        "id": "E11-04",
+        "claim": "儿子宋钦宗继位",
+        "evidence": "KO23-fd78c45479fe"
+      }
+    ],
+    "note": "仅依据史籍，不将小说中的招安细节当作史实。",
+    "status": "初核待人工审定"
+  },
+  {
+    "id": "E12",
+    "person_id": "E12",
+    "theme": "中国古代皇帝",
+    "name": "忽必烈",
+    "aliases": [
+      "元世祖",
+      "呼必赉"
+    ],
+    "gender": "男",
+    "role": "元朝开国皇帝",
+    "tier": "基础",
+    "facts": [
+      {
+        "id": "E12-01",
+        "claim": "四库本写作呼必赉，睿宗第四子",
+        "evidence": "KY4-0e3f9363b0a4"
+      },
+      {
+        "id": "E12-02",
+        "claim": "即位时使用中统年号",
+        "evidence": "KY4-984e36cfd98f"
+      },
+      {
+        "id": "E12-03",
+        "claim": "在位初年发行中统交钞",
+        "evidence": "KY4-32022196fdad"
+      },
+      {
+        "id": "E12-04",
+        "claim": "在位三十五年，逝于紫檀殿",
+        "evidence": "Y17-819c7398c926"
+      }
+    ],
+    "note": "《元史》四库本异译呼必赉。",
+    "status": "初核待人工审定"
+  },
+  {
+    "id": "E13",
+    "person_id": "E13",
+    "theme": "中国古代皇帝",
+    "name": "朱元璋",
+    "aliases": [
+      "明太祖",
+      "洪武帝"
+    ],
+    "gender": "男",
+    "role": "明朝开国皇帝",
+    "tier": "基础",
+    "facts": [
+      {
+        "id": "E13-01",
+        "claim": "出身濠州钟离",
+        "evidence": "KM1-0e9e5b83f0c2"
+      },
+      {
+        "id": "E13-02",
+        "claim": "早年参加郭子兴军",
+        "evidence": "KM1-6105f0d34a5a"
+      },
+      {
+        "id": "E13-03",
+        "claim": "在应天称帝，建号大明，年号洪武",
+        "evidence": "KM2-1405db4ce6d8"
+      },
+      {
+        "id": "E13-04",
+        "claim": "朱棣是其第四子",
+        "evidence": "M5-16963f6ebcb6"
+      }
+    ],
+    "note": "",
+    "status": "初核待人工审定"
+  },
+  {
+    "id": "E14",
+    "person_id": "E14",
+    "theme": "中国古代皇帝",
+    "name": "朱棣",
+    "aliases": [
+      "明成祖",
+      "永乐帝",
+      "燕王"
+    ],
+    "gender": "男",
+    "role": "明朝皇帝",
+    "tier": "基础",
+    "facts": [
+      {
+        "id": "E14-01",
+        "claim": "明太祖第四子，原封燕王",
+        "evidence": "M5-71a6bf83bc01"
+      },
+      {
+        "id": "E14-02",
+        "claim": "以靖难为名起兵",
+        "evidence": "M5-821af47c6451"
+      },
+      {
+        "id": "E14-03",
+        "claim": "在位时派郑和下西洋",
+        "evidence": "KM6-6e30c5ae4196"
+      },
+      {
+        "id": "E14-04",
+        "claim": "在位后期以北京为京师",
+        "evidence": "KM7-712ea08b5e91"
+      }
+    ],
+    "note": "",
+    "status": "初核待人工审定"
+  },
+  {
+    "id": "E15",
+    "person_id": "E15",
+    "theme": "中国古代皇帝",
+    "name": "朱由检",
+    "aliases": [
+      "明思宗",
+      "崇祯帝",
+      "明庄烈帝"
+    ],
+    "gender": "男",
+    "role": "明朝皇帝",
+    "tier": "基础",
+    "facts": [
+      {
+        "id": "E15-01",
+        "claim": "明光宗第五子",
+        "evidence": "KM23-2612c0bd3317"
+      },
+      {
+        "id": "E15-02",
+        "claim": "即位前封信王",
+        "evidence": "KM23-75c5e3ddb5ce"
+      },
+      {
+        "id": "E15-03",
+        "claim": "年号崇祯",
+        "evidence": "KM23-b564000bb7d3"
+      },
+      {
+        "id": "E15-04",
+        "claim": "北京内城陷落时死于万岁山",
+        "evidence": "KM24-b30604dec046"
+      }
+    ],
+    "note": "只按本纪限定都城陷落时的事实，避免把南明范围混入。",
+    "status": "初核待人工审定"
+  },
+  {
+    "id": "E16",
+    "person_id": "E16",
+    "theme": "中国古代皇帝",
+    "name": "玄烨",
+    "aliases": [
+      "康熙帝",
+      "清圣祖",
+      "爱新觉罗·玄烨"
+    ],
+    "gender": "男",
+    "role": "清朝皇帝",
+    "tier": "基础",
+    "facts": [
+      {
+        "id": "E16-01",
+        "claim": "清世祖第三子",
+        "evidence": "C6-58a0837a2aa8"
+      },
+      {
+        "id": "E16-02",
+        "claim": "幼年继位，年号康熙",
+        "evidence": "C6-a1b4fe90d297"
+      },
+      {
+        "id": "E16-03",
+        "claim": "辅政大臣包括鳌拜",
+        "evidence": "C6-16a720cf588e"
+      },
+      {
+        "id": "E16-04",
+        "claim": "雍正帝为其第四子",
+        "evidence": "C9-12efcf0e9cff"
+      }
+    ],
+    "note": "",
+    "status": "初核待人工审定"
+  },
+  {
+    "id": "E17",
+    "person_id": "E17",
+    "theme": "中国古代皇帝",
+    "name": "胤禛",
+    "aliases": [
+      "雍正帝",
+      "清世宗",
+      "爱新觉罗·胤禛"
+    ],
+    "gender": "男",
+    "role": "清朝皇帝",
+    "tier": "基础",
+    "facts": [
+      {
+        "id": "E17-01",
+        "claim": "康熙帝第四子",
+        "evidence": "C9-5f81f0d63604"
+      },
+      {
+        "id": "E17-02",
+        "claim": "曾封雍亲王",
+        "evidence": "C9-2e3dbc1f3801"
+      },
+      {
+        "id": "E17-03",
+        "claim": "继位后改元雍正",
+        "evidence": "C9-2362049db00d"
+      },
+      {
+        "id": "E17-04",
+        "claim": "曾以密封方式指定弘历为继承人",
+        "evidence": "C10-3122699f3525"
+      }
+    ],
+    "note": "",
+    "status": "初核待人工审定"
+  },
+  {
+    "id": "E18",
+    "person_id": "E18",
+    "theme": "中国古代皇帝",
+    "name": "弘历",
+    "aliases": [
+      "乾隆帝",
+      "清高宗",
+      "爱新觉罗·弘历"
+    ],
+    "gender": "男",
+    "role": "清朝皇帝",
+    "tier": "基础",
+    "facts": [
+      {
+        "id": "E18-01",
+        "claim": "雍正帝第四子",
+        "evidence": "C10-9273a2219c26"
+      },
+      {
+        "id": "E18-02",
+        "claim": "被秘密指定为继承人",
+        "evidence": "C10-252d10c4740a"
+      },
+      {
+        "id": "E18-03",
+        "claim": "年号乾隆，是嘉庆帝的父亲",
+        "evidence": "C16-0863458ec7d1"
+      },
+      {
+        "id": "E18-04",
+        "claim": "传位后成为太上皇帝",
+        "evidence": "C16-b83753595db2"
+      }
+    ],
+    "note": "",
+    "status": "初核待人工审定"
+  },
+  {
+    "id": "E19",
+    "person_id": "E19",
+    "theme": "中国古代皇帝",
+    "name": "溥仪",
+    "aliases": [
+      "宣统帝",
+      "爱新觉罗·溥仪"
+    ],
+    "gender": "男",
+    "role": "清朝末帝",
+    "tier": "基础",
+    "facts": [
+      {
+        "id": "E19-01",
+        "claim": "清宣宗的曾孙",
+        "evidence": "C25-8355755efef2"
+      },
+      {
+        "id": "E19-02",
+        "claim": "父亲载沣曾任摄政王",
+        "evidence": "C25-24882a3e9e5f"
+      },
+      {
+        "id": "E19-03",
+        "claim": "幼年入继，年号宣统",
+        "evidence": "C25-a11ea37d41ee"
+      },
+      {
+        "id": "E19-04",
+        "claim": "退位诏书确认共和政体",
+        "evidence": "Puyi-8486b825f020"
+      }
+    ],
+    "note": "",
+    "status": "初核待人工审定"
+  },
+  {
+    "id": "E20",
+    "person_id": "E20",
+    "theme": "中国古代皇帝",
+    "name": "胡亥",
+    "aliases": [
+      "秦二世",
+      "二世皇帝"
+    ],
+    "gender": "男",
+    "role": "秦朝皇帝",
+    "tier": "基础",
+    "facts": [
+      {
+        "id": "E20-01",
+        "claim": "秦始皇幼子",
+        "evidence": "Z7-5d67a0051298"
+      },
+      {
+        "id": "E20-02",
+        "claim": "赵高曾教他处理刑狱",
+        "evidence": "Z7-18b55d0f5f4c"
+      },
+      {
+        "id": "E20-03",
+        "claim": "秦始皇死后继位",
+        "evidence": "KQ6-862feaf55c47"
+      },
+      {
+        "id": "E20-04",
+        "claim": "死于望夷宫事变",
+        "evidence": "KQ6-d5d726fabe30"
+      }
+    ],
+    "note": "",
+    "status": "初核待人工审定"
+  },
+  {
+    "id": "E21",
+    "person_id": "E21",
+    "theme": "中国古代皇帝",
+    "name": "刘恒",
+    "aliases": [
+      "汉文帝",
+      "代王"
+    ],
+    "gender": "男",
+    "role": "西汉皇帝",
+    "tier": "进阶",
+    "facts": [
+      {
+        "id": "E21-01",
+        "claim": "刘邦之子，母亲薄姬",
+        "evidence": "H4-87127e0505c6"
+      },
+      {
+        "id": "E21-02",
+        "claim": "即位前为代王",
+        "evidence": "Q10-f887e2d3b4dc"
+      },
+      {
+        "id": "E21-03",
+        "claim": "平定诸吕后被迎立",
+        "evidence": "H4-af0eaa69807b"
+      },
+      {
+        "id": "E21-04",
+        "claim": "在位时下诏废除肉刑",
+        "evidence": "Q10-866893935a67"
+      }
+    ],
+    "note": "",
+    "status": "初核待人工审定"
+  },
+  {
+    "id": "E22",
+    "person_id": "E22",
+    "theme": "中国古代皇帝",
+    "name": "王莽",
+    "aliases": [
+      "新始祖",
+      "巨君"
+    ],
+    "gender": "男",
+    "role": "新朝开国皇帝",
+    "tier": "进阶",
+    "facts": [
+      {
+        "id": "E22-01",
+        "claim": "字巨君，与汉元后有亲属关系",
+        "evidence": "KH99-995901a447f0"
+      },
+      {
+        "id": "E22-02",
+        "claim": "曾受封安汉公",
+        "evidence": "KH99-dffd62fce028"
+      },
+      {
+        "id": "E22-03",
+        "claim": "登基后使用始建国年号",
+        "evidence": "KH99-66442c88b771"
+      },
+      {
+        "id": "E22-04",
+        "claim": "好仿古制，屡改制度",
+        "evidence": "H99b-8cbe7ea5f5f0"
+      }
+    ],
+    "note": "",
+    "status": "初核待人工审定"
+  },
+  {
+    "id": "E23",
+    "person_id": "S14",
+    "theme": "中国古代皇帝",
+    "name": "曹丕",
+    "aliases": [
+      "魏文帝",
+      "子桓"
+    ],
+    "gender": "男",
+    "role": "曹魏开国皇帝",
+    "tier": "进阶",
+    "facts": [
+      {
+        "id": "E23-01",
+        "claim": "字子桓，曹操之子",
+        "evidence": "S2-b588c28461dc"
+      },
+      {
+        "id": "E23-02",
+        "claim": "受汉献帝禅让即位",
+        "evidence": "Z69-ac498c508f1d"
+      },
+      {
+        "id": "E23-03",
+        "claim": "年号黄初",
+        "evidence": "S2-8c50ab915c5b"
+      },
+      {
+        "id": "E23-04",
+        "claim": "追尊曹操为武皇帝",
+        "evidence": "S2-5f7670b64024"
+      }
+    ],
+    "note": "",
+    "status": "初核待人工审定",
+    "shared_history_id": "S14"
+  },
+  {
+    "id": "E24",
+    "person_id": "E24",
+    "theme": "中国古代皇帝",
+    "name": "司马炎",
+    "aliases": [
+      "晋武帝",
+      "安世"
+    ],
+    "gender": "男",
+    "role": "西晋开国皇帝",
+    "tier": "进阶",
+    "facts": [
+      {
+        "id": "E24-01",
+        "claim": "字安世，司马昭长子",
+        "evidence": "KJ3-11a6791a9a04"
+      },
+      {
+        "id": "E24-02",
+        "claim": "登基后使用泰始年号",
+        "evidence": "KJ3-a3422dd8d4de"
+      },
+      {
+        "id": "E24-03",
+        "claim": "在位时灭吴，结束三国分立",
+        "evidence": "KJ3-b670e487b69d"
+      },
+      {
+        "id": "E24-04",
+        "claim": "继承人是次子司马衷",
+        "evidence": "J4-7f1c0f3cd678"
+      }
+    ],
+    "note": "",
+    "status": "初核待人工审定"
+  },
+  {
+    "id": "E25",
+    "person_id": "E25",
+    "theme": "中国古代皇帝",
+    "name": "拓跋宏",
+    "aliases": [
+      "北魏孝文帝",
+      "元宏"
+    ],
+    "gender": "男",
+    "role": "北魏皇帝",
+    "tier": "进阶",
+    "facts": [
+      {
+        "id": "E25-01",
+        "claim": "献文帝长子",
+        "evidence": "KB7-8be6ef7683fb"
+      },
+      {
+        "id": "E25-02",
+        "claim": "曾被立为皇太子",
+        "evidence": "KB6-99ddbd66a927"
+      },
+      {
+        "id": "E25-03",
+        "claim": "推动迁都洛阳",
+        "evidence": "KB7-5974bc02759e"
+      },
+      {
+        "id": "E25-04",
+        "claim": "下诏改皇族姓氏为元",
+        "evidence": "KB7-2d5c72bed5f6"
+      }
+    ],
+    "note": "",
+    "status": "初核待人工审定"
+  },
+  {
+    "id": "E26",
+    "person_id": "E26",
+    "theme": "中国古代皇帝",
+    "name": "杨坚",
+    "aliases": [
+      "隋文帝"
+    ],
+    "gender": "男",
+    "role": "隋朝开国皇帝",
+    "tier": "进阶",
+    "facts": [
+      {
+        "id": "E26-01",
+        "claim": "隋朝高祖",
+        "evidence": "KU1-1750571405e5"
+      },
+      {
+        "id": "E26-02",
+        "claim": "即位时使用开皇年号",
+        "evidence": "KU1-b7369622e511"
+      },
+      {
+        "id": "E26-03",
+        "claim": "在位时灭陈，结束南北分裂",
+        "evidence": "U2-1c4defecb02a"
+      },
+      {
+        "id": "E26-04",
+        "claim": "杨广之父",
+        "evidence": "KU3-b88ccb7cab10"
+      }
+    ],
+    "note": "",
+    "status": "初核待人工审定"
+  },
+  {
+    "id": "E27",
+    "person_id": "E27",
+    "theme": "中国古代皇帝",
+    "name": "李渊",
+    "aliases": [
+      "唐高祖"
+    ],
+    "gender": "男",
+    "role": "唐朝开国皇帝",
+    "tier": "进阶",
+    "facts": [
+      {
+        "id": "E27-01",
+        "claim": "本纪记其先世为陇西狄道人",
+        "evidence": "KT1-23a29a503e65"
+      },
+      {
+        "id": "E27-02",
+        "claim": "隋末在太原起兵",
+        "evidence": "KN1-f7887e942630"
+      },
+      {
+        "id": "E27-03",
+        "claim": "建立唐朝，年号武德",
+        "evidence": "KT1-d0a7344d2f5f"
+      },
+      {
+        "id": "E27-04",
+        "claim": "李世民是他的儿子",
+        "evidence": "KT2-ee875019d46a"
+      }
+    ],
+    "note": "",
+    "status": "初核待人工审定"
+  },
+  {
+    "id": "E28",
+    "person_id": "E28",
+    "theme": "中国古代皇帝",
+    "name": "赵构",
+    "aliases": [
+      "宋高宗",
+      "康王"
+    ],
+    "gender": "男",
+    "role": "南宋开国皇帝",
+    "tier": "进阶",
+    "facts": [
+      {
+        "id": "E28-01",
+        "claim": "宋徽宗之子，字德基",
+        "evidence": "O24-33440c52e5f0"
+      },
+      {
+        "id": "E28-02",
+        "claim": "即位前曾封康王",
+        "evidence": "O24-7d16c69427bd"
+      },
+      {
+        "id": "E28-03",
+        "claim": "即位后改元建炎",
+        "evidence": "O24-3c4306a414a4"
+      },
+      {
+        "id": "E28-04",
+        "claim": "禅位于孝宗后退居德寿宫",
+        "evidence": "KO32-3f2d9b9dbe2c"
+      }
+    ],
+    "note": "",
+    "status": "初核待人工审定"
+  },
+  {
+    "id": "E29",
+    "person_id": "E29",
+    "theme": "中国古代皇帝",
+    "name": "朱厚照",
+    "aliases": [
+      "明武宗",
+      "正德帝"
+    ],
+    "gender": "男",
+    "role": "明朝皇帝",
+    "tier": "进阶",
+    "facts": [
+      {
+        "id": "E29-01",
+        "claim": "明孝宗长子",
+        "evidence": "KM16-ebd8725876e3"
+      },
+      {
+        "id": "E29-02",
+        "claim": "年号正德",
+        "evidence": "KM16-3717ce2bb0e0"
+      },
+      {
+        "id": "E29-03",
+        "claim": "在位时宁王叛乱",
+        "evidence": "KM16-bad819800c81"
+      },
+      {
+        "id": "E29-04",
+        "claim": "去世时无子嗣，由明世宗继位",
+        "evidence": "KM17-9869c1d18420"
+      }
+    ],
+    "note": "",
+    "status": "初核待人工审定"
+  },
+  {
+    "id": "E30",
+    "person_id": "E30",
+    "theme": "中国古代皇帝",
+    "name": "皇太极",
+    "aliases": [
+      "清太宗",
+      "爱新觉罗·皇太极"
+    ],
+    "gender": "男",
+    "role": "后金大汗及清朝皇帝",
+    "tier": "进阶",
+    "facts": [
+      {
+        "id": "E30-01",
+        "claim": "清太祖第八子",
+        "evidence": "C2-f7f49fc0249d"
+      },
+      {
+        "id": "E30-02",
+        "claim": "继承汗位后使用天聪年号",
+        "evidence": "C2-096647c182fa"
+      },
+      {
+        "id": "E30-03",
+        "claim": "改国号为大清",
+        "evidence": "C3-c36c2ed84511"
+      },
+      {
+        "id": "E30-04",
+        "claim": "称帝时改元崇德",
+        "evidence": "C3-fd2413206500"
+      }
+    ],
+    "note": "",
+    "status": "初核待人工审定"
+  }
+]

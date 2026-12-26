@@ -1,0 +1,143 @@
+/* 对局使用完整视口。公开记录和操作区分开滚动。 */
+#ready.battle{width:100%;height:100dvh;max-width:none;max-height:none;border:0;border-radius:0;margin:0;padding:0;inset:0;background:var(--c);overflow:auto}
+#ready.battle .crest{display:none}
+#ready.battle #paper{padding:0;height:100%;background:none}
+#ready.battle #round{display:grid;grid-template-columns:52% 48%;grid-template-rows:64px 1fr;height:100%;min-height:540px;padding:0;background:linear-gradient(90deg,transparent 30%,#10080791),var(--vista) center/cover;position:relative}
+#ready.battle #round button{min-height:42px;padding:6px 13px;margin:0;font:600 16px/1.3 "Songti SC",serif;letter-spacing:1px}
+#ready.battle #round button:focus-visible{outline:3px solid #de8b36;outline-offset:-3px}
+#ready .battlebar{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;padding:0 4%;color:#fff5db;background:var(--c);border-bottom:3px double var(--g)}
+.logo5{font:700 30px STKaiti,serif;letter-spacing:5px}
+.game-title{letter-spacing:3px;font-size:17px}
+#ready.battle #round .battlebar button{background:none;color:#ffe6b6;border:none;padding:0 4px}
+#ready .drawer{position:absolute;z-index:10;top:60px;right:3%;width:min(94%,280px);background:#fff2dc;box-shadow:0 9px 42px #22140777;padding:14px 18px;display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;border-radius:6px;outline:1px solid #ac8349;outline-offset:-5px}
+#ready .drawer label,#ready .drawer button:nth-child(n+3){grid-column:1/-1;min-height:39px;display:flex;align-items:center;justify-content:center}
+#ready .drawer label{justify-content:start;gap:10px}
+.opponent{position:relative;isolation:isolate;min-height:0;overflow:hidden}
+.stand{position:absolute;inset:5% 4% 9%;background:var(--painting) center bottom/contain no-repeat;filter:drop-shadow(3px 7px 12px #32190852);mask-image:linear-gradient(#000 83%,transparent)}
+.E .stand{filter:drop-shadow(4px 6px 12px #21092788) brightness(.97);mask:none;bottom:10%}
+.E .stand:after{content:"";position:absolute;inset:0;background:inherit;filter:sepia(.5) saturate(1.4) brightness(1.2);mask-image:linear-gradient(115deg,#000a,transparent 55%)}
+.E .opponent:before{content:"";position:absolute;bottom:0;left:0;width:125%;height:37%;background:url(themed/desk.webp) center/100% 100% no-repeat;z-index:1}
+.opponent:after{content:"";position:absolute;inset:60% 0 0;background:linear-gradient(transparent,#18090799);pointer-events:none}
+.nameplate{position:absolute;left:8%;top:30%;font-size:26px;writing-mode:vertical-rl;letter-spacing:6px;color:#fff3d7;border:3px double var(--g);padding:13px 6px 8px;background:var(--c);box-shadow:0 5px 12px #190f0545}
+.dialogue{position:absolute;display:flex;align-items:center;justify-content:center;gap:12px;bottom:6%;left:9%;width:82%;padding:16px 20px;border:1px solid #f9dfb0;border-radius:8px;background:#fff6e5fa;box-shadow:0 5px 25px #240e0670;z-index:3;font:600 20px/1.5 "Songti SC",serif;color:#39281e}
+.dialogue:before{content:"";position:absolute;top:-8px;left:47%;width:16px;height:16px;background:#fff6e5;transform:rotate(45deg)}
+.words{position:relative;overflow-wrap:anywhere;max-height:6em;overflow:auto}
+#ready .face5{display:none}
+#ready.battle #round .replay{min-height:34px;border:0;background:none;padding:0;color:var(--c);font-size:14px;white-space:nowrap}
+.desk{min-height:0;width:min(92%,600px);height:min(90%,760px);align-self:center;display:flex;flex-direction:column;background:linear-gradient(140deg,#fff8e9,#f6e6c8);border:1px solid #f0ca83;outline:1px solid #be955a;outline-offset:-7px;border-radius:10px;box-shadow:0 12px 42px #1a080968;padding:24px;color:var(--c)}
+.score,.count,.actions5,.ask5,.booktabs,.qa{display:flex;align-items:center;gap:9px}
+.score{justify-content:space-between;text-align:center;border-bottom:1px solid #bc955c77;padding:0 0 15px}
+.count{gap:6px;font-weight:600;white-space:nowrap}
+.count b{font:normal 30px Georgia,serif}
+.count span:last-child{font-size:13px;font-weight:400}
+.turn5{background:var(--c);color:#ffedc7;font-size:15px;letter-spacing:2px;padding:6px 12px;outline:1px solid var(--g);outline-offset:-3px}
+.notebook{flex:1;min-height:90px;display:flex;flex-direction:column;overflow:hidden}
+.booktabs{justify-content:center;gap:25px;border-bottom:1px solid #bb93554d}
+#ready.battle #round .booktabs button{background:none;outline:none;border:none;border-radius:0;color:#876e4c;font-weight:400;padding:8px 0}
+#ready.battle #round .booktabs button[aria-pressed=true]{color:var(--c);font-weight:bold;box-shadow:inset 0 -3px var(--c)}
+.ledger{overflow:auto;flex:1;scrollbar-width:thin;overscroll-behavior:contain;background:repeating-linear-gradient(transparent 0 39px,#b2905d14 39px 40px)}
+.ledger.split{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.column{min-width:0}
+.split .column+.column{border-left:1px solid #bc96515e;padding-left:10px}
+.column-title{position:sticky;top:0;display:block;background:#fbf0da;padding:5px;text-align:center;font-size:14px}
+.empty5{padding:20px 0;text-align:center;color:#836c50;font-size:14px}
+.qa{padding:9px 2px;border-bottom:1px dashed #b48e5a52;font:15px/1.55 system-ui,sans-serif}
+.by{font:600 14px "Songti SC",serif;min-width:2em}
+.query{flex:1;color:#403124;overflow-wrap:anywhere}
+.answer{padding:1px 6px;background:#18534813;border:1px solid #245c4e40;color:#155041;border-radius:4px;font-size:13px;white-space:nowrap}
+.answer.neg{color:#973622;background:#a8391810;border-color:#ad472434}
+.split .qa{font-size:14px;gap:5px;flex-wrap:wrap}
+.split .by{min-width:0;font:13px Georgia}
+.split .query{min-width:50%}
+.split .answer{margin-left:auto}
+.dock{padding-top:12px;border-top:1px solid #af885780}
+#ready #round .actions5 button{flex:1;min-width:0;padding:7px 4px;min-height:47px;font-size:18px;white-space:nowrap}
+#ready #round .actions5 .solid{background:var(--c);color:#fff4dc;outline:1px solid var(--g);outline-offset:-4px}
+#ready #round .actions5 .assist{flex:1.8;font-size:16px}
+#ready #round .ask5{margin-bottom:10px}
+#ready #round .ask5 button{white-space:nowrap}
+#ready #round #draft4{font:16px system-ui;min-width:0;flex:1;width:100%;height:46px;padding:9px 12px}
+#ready #round #draft4:focus{outline:2px solid var(--c)}
+#ready #round .feedback5:empty{display:none}
+#ready #round .feedback5,#ready #round .warning5{color:#933a20;font-size:14px;margin:0 0 8px}
+#ready #round .private{background:#f6e4c9;border-left:3px solid #a5552b;margin-bottom:9px;font:14px/1.55 system-ui;max-height:25dvh;overflow:auto}
+.private summary{cursor:pointer;color:var(--c)}
+.prompt5,.reveal5,.guessed{text-align:center;margin:0 0 10px;display:block;font-weight:600}
+.guessed{font-size:24px;overflow-wrap:anywhere}
+@media(max-width:780px) and (orientation:portrait){
+ #ready.battle #round{grid-template-columns:100%;grid-template-rows:50px minmax(212px,42%) 1fr;min-height:620px;background:linear-gradient(transparent 37%,var(--c) 53%),var(--vista) 26% 0/auto 55% no-repeat,var(--c)}
+ .E #ready.battle #round{background-position:center,13% 0}
+ #ready .battlebar{padding:0 12px}.game-title{font-size:14px;letter-spacing:0}.logo5{font-size:21px;letter-spacing:1px}
+ #ready .drawer{top:48px}
+ .stand{inset:3% 3% 2%}.E .stand{bottom:5%}.E .opponent:before{height:30%;width:100%}
+ .nameplate{top:25%;left:5%;font-size:19px;padding:8px 4px 4px}
+ .dialogue{left:5%;width:90%;bottom:4%;padding:9px 12px;font-size:17px;gap:7px}
+ .desk{height:100%;width:100%;padding:15px 16px max(16px,env(safe-area-inset-bottom));border-radius:8px 8px 0 0}
+ .score{padding-bottom:8px}.count{font-size:14px;gap:4px}.count b{font-size:23px}.turn5{font-size:14px;letter-spacing:0;padding:5px 9px}
+ #ready.battle #round .booktabs button{min-height:37px;font-size:15px}
+ .dock{padding-top:8px}.qa{padding:6px 2px}.empty5{padding:10px 0}
+ #ready.battle #round:has(.private,.prompt5,.warning5,#draft4:focus){grid-template-rows:50px auto minmax(0,1fr);min-height:520px}
+ #ready #round:has(.private,.prompt5,.warning5,#draft4:focus) .opponent{padding:8px 12px}
+ #round:has(.private,.prompt5,.warning5,#draft4:focus) :is(.stand,.nameplate,.opponent:before,.opponent:after){display:none}
+ #round:has(.private,.prompt5,.warning5,#draft4:focus) .dialogue{position:relative;inset:auto;width:100%;min-height:50px;font-size:15px}
+ #round:has(.private,.prompt5,.warning5,#draft4:focus) .dialogue:before{display:none}
+ #ready #round:has(.private,.prompt5,.warning5,#draft4:focus) .face5{display:block;width:40px;height:40px;background:var(--c)}
+}
+@media(max-height:710px) and (orientation:portrait){
+ #ready.battle #round{min-height:560px;grid-template-rows:46px 34% 1fr}
+ .desk{padding:12px 14px}.empty5{font-size:13px}
+ #ready #round .actions5 button{min-height:40px;font-size:16px}
+}
+@media(max-height:560px) and (orientation:landscape){
+ #ready.battle #round{min-height:380px;grid-template-rows:44px 1fr;grid-template-columns:43% 57%}
+ #ready .drawer{top:42px}.desk{height:97%;padding:12px;width:98%;overflow:auto}
+ .score{padding-bottom:3px}.count b{font-size:19px}.dialogue{font-size:14px;padding:8px;left:3%;width:94%}
+ #ready #round .actions5 button{min-height:38px;font-size:15px}
+ .nameplate{font-size:15px;left:3%}
+}
+/* 核对与求助时收拢记录，给私密操作留出独立纸面。 */
+#ready.battle #round .private{font-size:16px;padding:14px 16px;line-height:1.65;border-radius:3px;background:#f6e8ce}
+#ready .private b{display:block;font-size:13px;letter-spacing:2px;color:#9a4322;margin-bottom:6px}
+#ready .private summary{margin-top:6px;font-size:14px}
+#ready .desk:has(.prompt5,.private) .notebook{flex:1 1 48%;min-height:77px}
+#ready .desk:has(.prompt5,.private) .dock{flex:1 0 auto;display:flex;flex-direction:column;justify-content:center}
+#ready #round .prompt5{letter-spacing:1px;line-height:1.65}
+#ready #round .guessed{font:600 30px/1.4 STKaiti,serif;letter-spacing:4px;margin:6px 0 18px}
+#ready .private details{font-size:14px;color:#4c3624}
+#ready .ledger:has(.empty5):not(.split){display:grid;place-items:center}
+#ready .ledger:not(.split) .empty5:before{content:"问";font:30px STKaiti,serif;display:block;line-height:42px;width:42px;border:3px double currentColor;border-radius:6px;margin:0 auto 12px;transform:rotate(-7deg);opacity:.36}
+#ready.battle #round .ledger .empty5{letter-spacing:1px}
+#ready.battle #round .drawer{max-height:calc(100dvh - 66px);overflow:auto}
+#ready .ledger .column{width:100%}
+@media(max-width:780px) and (orientation:portrait){
+ #ready.battle #round:has(.prompt5,.private){grid-template-rows:50px auto auto;align-content:start;gap:5px;background:linear-gradient(#140a0559,#1d1109a8),var(--vista) center/cover}
+ #ready.battle #round:has(.prompt5,.private) .desk{width:94%;margin:0 auto;height:clamp(365px,65dvh,640px)}
+ #ready .desk:has(.prompt5,.private) .notebook{flex-basis:45%}
+ #ready.battle #round:has(.prompt5,.private) .opponent{padding:12px 4%}
+ #ready.battle #round:has(.prompt5,.private) .opponent:before,#ready.battle #round:has(.prompt5,.private) .opponent:after{display:none}
+ #ready.battle #round:has(.prompt5,.private) .dialogue{justify-content:start}
+ #ready.battle #round:has(.prompt5,.private) .face5{width:54px;height:54px}
+ #ready.battle #round:has(#draft4:focus) .desk{min-height:290px}
+}
+@media(max-height:670px){
+ #ready .ledger:not(.split) .empty5:before{display:none}
+ #ready.battle #round .private{padding:6px 8px;font-size:14px;line-height:1.4}
+ #ready.battle #round .desk{overflow:auto}
+}
+
+/* 第一次操作时提示，不覆盖输入区或对手台词 */
+#ready .tip14{display:flex;align-items:center;gap:6px;background:#f4e3c0;color:#57381f;border-left:3px solid #a44d29;border-radius:2px 6px 6px 2px;padding:8px 2px 8px 12px;margin-bottom:10px;font:15px/1.55 system-ui;flex:none}
+#ready .tip14 b{color:#883619;margin-right:9px;font-family:"Songti SC",serif}
+#ready.battle #round .tip14 button{background:transparent;color:#77452a;font:22px/1 sans-serif;min-width:36px;min-height:36px;align-self:center;padding:0;border:0}
+#ready .notebook .tip14{margin:6px 0 0}
+@media(max-height:730px),(max-width:480px){
+ #ready .tip14{font-size:14px;line-height:1.45;padding:6px 0 6px 9px;margin-bottom:7px}
+ #ready .desk:has(.tip14) .empty5:before{display:none}
+ #ready .desk:has(.tip14) .empty5{padding:5px 0}
+ #ready .desk:has(.tip14) .notebook{min-height:0}
+}
+@media(max-height:670px) and (orientation:portrait){
+ #ready.battle #round:has(.tip14):not(:has(#draft4:focus)){grid-template-rows:44px 30% 1fr}
+ #ready .desk:has(.tip14) .tip14{font-size:13px}
+}
+#tipsStatus14:empty{display:none}

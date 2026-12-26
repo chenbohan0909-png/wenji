@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="zh">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1,viewport-fit=cover"
+  /><link rel="stylesheet" href="/wardrobe.css">
+<title>问迹 · 猫咪王国</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      color: #fff6dc;
+      background: #152339;
+      font: 15px/1.55 system-ui;
+    }
+    body:before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background:
+        linear-gradient(90deg, #11192bde, #17223b50),
+        url(/atlas) left top / max(310vw, 330vh) auto no-repeat;
+      z-index: -1;
+    }
+    main {
+      max-width: 1000px;
+      margin: auto;
+      padding: 3vh 4vw;
+    }
+    header,
+    .row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    header {
+      justify-content: space-between;
+      margin-bottom: 10px;
+      font-weight: bold;
+      letter-spacing: 2px;
+      color: #ffda92;
+    }
+    section {
+      background: #152238ef;
+      border: 1px solid #ffdfa54d;
+      padding: 16px;
+      border-radius: 18px;
+    }
+    article {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 12px;
+    }
+    h1,
+    h2,
+    p {
+      margin: 0 0 10px;
+    }
+    h1 {
+      font: bold 32px serif;
+      letter-spacing: 4px;
+    }
+    h2 {
+      font-size: 18px;
+      color: #ffd79a;
+    }
+    p,
+    small {
+      color: #d5dbe7;
+    }
+    button,
+    input,
+    select {
+      padding: 10px 12px;
+      border: 1px solid #ffffff38;
+      border-radius: 10px;
+      background: #30435b;
+      color: white;
+      font: inherit;
+      margin: 3px 1px;
+      max-width: 100%;
+    }
+    input {
+      width: 145px;
+    }
+    button {
+      cursor: pointer;
+    }
+    button:disabled {
+      opacity: 0.55;
+      cursor: default;
+    }
+    .on,
+    .gold {
+      background: #ffda92;
+      color: #252230;
+      font-weight: bold;
+    }
+    img {
+      width: 115px;
+      border-radius: 9px;
+      float: right;
+      margin: 0 0 5px 8px;
+    }
+    aside {
+      position: fixed;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #963f32;
+      border-radius: 10px;
+      pointer-events: none;
+    }
+    aside:not(:empty) {
+      padding: 10px 20px;
+    }
+    footer {
+      display: none;
+    }
+    b {
+      color: #ffda92;
+    }
+    .home {
+      max-width: 440px;
+      margin-top: 7vh;
+    }
+    hr {
+      border: 0;
+      border-top: 1px solid #ffffff30;
+    }
+    #progress:not(:empty) {
+      min-height: 3.1em;
+      font-variant-numeric: tabular-nums;
+    }
+    #clock {
+      font-variant-numeric: tabular-nums;
+    }
+    @media (orientation: portrait) {
+      article {
+        display: block;
+      }
+      section {
+        margin-bottom: 10px;
+      }
+      footer {
+        display: block;
+        text-align: center;
+        background: #17263c;
+        padding: 5px;
+      }
+    }
+    @media (max-height: 500px) {
+      main {
+        padding: 6px 2vw;
+      }
+      section {
+        padding: 10px;
+      }
+      .home {
+        margin: 0;
+        max-width: 560px;
+      }
+      button,
+      input,
+      select {
+        padding: 7px 9px;
+      }
+      body {
+        font-size: 14px;
+      }
+      h2,
+      p,
+      header {
+        margin-bottom: 5px;
+      }
+    }
+    section {
+      overflow-wrap: anywhere;
+      min-width: 0;
+    }
+    main > section:not(.home) {
+      margin-top: 10px;
+    }
+    summary {
+      cursor: pointer;
+      color: #ffda92;
+    }
+    details[open] {
+      padding-bottom: 10px;
+    }
+    #words {
+      font-size: 16px;
+    }
+    button:active {
+      filter: brightness(1.3);
+    }
+    .tile {
+      display: inline-block;
+      background-image: url(/atlas);
+      background-size: 310% 328%;
+      border-radius: 50%;
+      vertical-align: middle;
+      width: 40px;
+      height: 40px;
+      border: 1px solid #dfb674;
+    }
+    .fullHost {
+      width: 32%;
+      height: 155px;
+      object-fit: contain;
+      margin: 0;
+      float: right;
+      border-radius: 10px;
+    }
+    .hostFace {
+      width: 48px;
+      height: 48px;
+      object-fit: cover;
+      border-radius: 50%;
+      float: none;
+      margin: 0 6px;
+      vertical-align: middle;
+    }
+    .vista {
+      border-radius: 12px;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1.07;
+      background-size: 310% 328%;
+      background-color: #122239;
+      margin: 8px 0;
+    }
+    .tile0,
+    .tile1,
+    .tile2 {
+      background-position-y: 0%;
+    }
+    .tile3,
+    .tile4,
+    .tile5 {
+      background-position-y: 45%;
+    }
+    .tile6,
+    .tile7,
+    .tile8 {
+      background-position-y: 92%;
+    }
+    .tile0,
+    .tile3,
+    .tile6 {
+      background-position-x: 0%;
+    }
+    .tile1,
+    .tile4,
+    .tile7 {
+      background-position-x: 50%;
+    }
+    .tile2,
+    .tile5,
+    .tile8 {
+      background-position-x: 100%;
+    }
+    .roster {
+      display: flex;
+      gap: 4px;
+    }
+    .roster button {
+      flex: 1;
+      font-size: 12px;
+    }
+    .roster i {
+      display: block;
+      margin: auto;
+    }
+    #sound,
+    .top {
+      max-width: 980px;
+      margin: auto;
+      padding: 5px 3vw;
+      color: #ffd598;
+      background: #132139ed;
+    }
+    .top a {
+      color: #ffda92;
+      text-decoration: none;
+    }
+    .top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    #sound button {
+      font-size: 13px;
+      padding: 6px;
+    }
+    #sound input {
+      width: 74px;
+      vertical-align: middle;
+      padding: 0;
+    }
+    #sound summary {
+      cursor: pointer;
+    }
+    section:has(#words) {
+      border-color: #bc995b;
+    }
+    header {
+      letter-spacing: 0;
+    }
+    @media (orientation: landscape) and (max-height: 550px) {
+      .vista {
+        width: 108px;
+        float: right;
+        margin: 0 0 4px 5px;
+      }
+      .tile:not(.vista) {
+        width: 29px;
+        height: 29px;
+      }
+      .hostFace {
+        width: 32px;
+        height: 32px;
+      }
+      main {
+        padding-bottom: 30px;
+      }
+      #sound,
+      .top {
+        font-size: 12px;
+      }
+    }
+    @media (orientation: landscape) and (min-width: 700px) {
+      main:has(.vista):has(#words) {
+        display: grid;
+        grid-template-columns: 1fr 0.96fr 1.23fr;
+        gap: 8px;
+        align-items: stretch;
+        max-width: 1300px;
+      }
+      main:has(.vista):has(#words) header {
+        grid-column: 1/-1;
+        margin: 0;
+      }
+      main:has(.vista):has(#words) article {
+        display: contents;
+      }
+      main:has(.vista) > section:has(#words) {
+        margin: 0;
+      }
+      main:has(.vista) .vista {
+        float: none;
+        display: block;
+        width: 100%;
+        aspect-ratio: 1.07;
+      }
+    }
+    @media (orientation: landscape) and (max-height: 550px) and (min-width: 700px) {
+      #sound details:not([open]) {
+        display: inline-block;
+        margin-left: 12px;
+      }
+      main:has(.vista):has(#words) {
+        font-size: 13px;
+      }
+      main:has(.vista) h2 {
+        font-size: 16px;
+      }
+      main:has(.vista) button {
+        font-size: 13px;
+        padding: 7px;
+      }
+      main:has(.vista) .vista {
+        width: 72px;
+        float: right;
+        margin: 0 0 3px 3px;
+      }
+      main:has(.vista) .vista ~ hr {
+        clear: both;
+      }
+      .roster .tile:not(.vista) {
+        width: 43px;
+        height: 43px;
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="/kingdom.css">
+  <footer>请旋转手机，横屏体验猫咪王国</footer>
+  <nav class="top">
+    <a href="/hall">‹ 问迹大厅</a><span>规则之外　/　猫咪王国</span>
+  </nav>
+  <div id="sound" hidden>
+    <button id="mic">开启通话</button><span id="status">未连接</span>
+    <button id="hang">挂断</button> <button id="read">开启旁白</button>
+    <button id="skip">跳过</button> <button id="preview">主持人试听</button>
+    <details>
+      <summary>声音设置</summary>
+      <button id="music">音乐播放 / 暂停</button>音乐<input
+        type="range"
+        id="musicVol"
+        min="0"
+        max="1"
+        step=".05"
+        value=".2"
+      />音效<input
+        type="range"
+        id="fxVol"
+        min="0"
+        max="1"
+        step=".05"
+        value=".2"
+      />主持<input
+        type="range"
+        id="hostVol"
+        min="0"
+        max="1"
+        step=".05"
+        value=".8"
+      />伙伴<input
+        type="range"
+        id="peerVol"
+        min="0"
+        max="1"
+        step=".05"
+        value="1"
+      />
+    </details>
+    <div id="broadcast" role="status"></div>
+  </div>
+  <main></main>
+  <aside role="status"></aside>
+  <script src="/audio.js"></script>
+  <script src="/stage.js"></script>
+  <script src="/app.js"></script>
+</html>

@@ -1,0 +1,11 @@
+.royal{display:inline-block;aspect-ratio:1;background:url(/cat-hosts.webp) var(--x,0%) var(--y,0%)/300% 200% no-repeat}
+.royal[data-host="1"],.royal[data-host="4"]{--x:50%}
+.royal[data-host="2"],.royal[data-host="5"]{--x:100%}
+.royal:is([data-host="3"],[data-host="4"],[data-host="5"]){--y:100%}
+.narrator .royal{height:100%;mask-image:linear-gradient(black 82%,transparent 94%)}
+[data-view="lobby"] main section:nth-child(2) > .fullHost.royal{height:auto;width:min(32%,146px)}
+.royal:where(:not([data-host="1"],[data-host="2"])){background-image:url(/royal2.webp)}
+.royal[data-host="4"]:where(:not([data-suit]),[data-suit="cat"]){background:url(/huanye.webp) center/contain no-repeat}
+.royal[data-suit="hotel"]{background-image:url(/hotel.webp)}
+.royal[data-suit="academy"]{background-image:url(/academy.webp)}
+.royal[data-suit="space"]{background-image:url(/space.webp)}

@@ -1,0 +1,212 @@
+#pick{width:100%;height:100%;max-width:none;max-height:none;inset:0;margin:0;padding:0;border:none;outline:none;border-radius:0;color:#fff4d9;background:var(--tone);overflow:auto}
+#pick[open]{display:grid;grid-template-columns:50% 50%;grid-template-rows:66px minmax(430px,1fr)}
+#pick button{margin:0;padding:0;border:0;text-decoration:none}
+#pick .rail{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;padding:0 5%;background:color-mix(in srgb,var(--tone) 88%,transparent);border-bottom:1px solid #ffdb9877}
+.rail strong{font-size:23px;letter-spacing:6px}
+#number{font:15px Georgia;letter-spacing:3px;min-width:85px;text-align:right}
+.bio{align-self:center;justify-self:center;background:#fff4deef;border-radius:8px;outline:1px solid #c7a469;outline-offset:-7px;color:var(--tone);width:min(93%,510px);padding:36px 32px;box-shadow:0 15px 50px #150a0938;text-align:left}
+.identity{display:flex;align-items:center;gap:12px}
+#rname{font-size:42px;letter-spacing:5px}
+#animal{border:1px solid;padding:3px 6px;font-size:15px}
+#pick #listen{margin-left:auto;font-size:16px}
+#trait{margin-top:14px;letter-spacing:3px;color:#985020}
+#strategy{margin:8px 0 24px;line-height:1.5}
+#faces{display:grid;grid-template-columns:repeat(6,1fr);gap:9px;border-top:1px solid #ac895769;padding:24px 0}
+#pick #faces button{background:none;color:inherit;font-size:15px;min-width:0}
+#pick #faces img{width:100%;display:block;border-radius:50%;border:2px solid transparent;margin-bottom:6px}
+#pick #faces [aria-pressed=true] img{border-color:white;outline:3px solid var(--tone)}
+#pick #confirmRole{background:var(--tone);color:#fff3d0;width:100%;min-height:55px;font-size:21px;letter-spacing:5px;outline:1px solid #f0cc86;outline-offset:-5px}
+@media(max-width:800px) and (orientation:portrait){
+#pick[open]{grid-template-columns:100%;grid-template-rows:50px minmax(240px,1fr) auto}
+#pick .rail{font-size:14px;padding:0 14px}.rail strong{font-size:18px;letter-spacing:3px}
+#number{min-width:70px;font-size:12px}
+.bio{width:min(95%,480px);padding:16px 19px;margin-bottom:10px}
+#rname{font-size:29px}#trait{margin-top:1px;font-size:14px}#strategy{margin:4px 0 8px;font-size:14px}
+#faces{gap:5px;padding:11px 0}#pick #faces button{font-size:13px}
+#pick #confirmRole{min-height:44px;font-size:18px}
+}
+@media(max-height:520px) and (orientation:landscape){
+#pick[open]{grid-template-rows:44px minmax(266px,1fr)}
+.bio{padding:14px}#rname{font-size:24px}#strategy,#trait{margin:3px 0;font-size:13px}#faces{padding:8px 0}#pick #confirmRole{min-height:42px}#pick #listen{font-size:13px}
+}
+#pick[open]{background:var(--tone)}
+#pick::before{content:'';position:absolute;inset:66px 0 0;z-index:-1;background:linear-gradient(90deg,transparent 43%,#150f131f),var(--scene) 27% 15%/cover no-repeat}
+#pick .bio{background:#fff4def5}
+@media(max-width:800px) and (orientation:portrait){
+#pick::before{display:none}
+#pick .model{background:linear-gradient(transparent 78%,var(--tone)),var(--scene) 19% 30%/cover no-repeat}
+#pick .bio{margin-top:-12px;z-index:1}
+}
+@media(max-height:520px) and (orientation:landscape){#pick::before{top:44px}}
+/* 同一角色在大厅与选人页共用场景和头像。 */
+body:not(.N) #tag{left:1%;top:40%;z-index:1}
+#pick #faces img{aspect-ratio:1;object-fit:cover}
+.W{--vista:url(themed/lake.webp);--haze:#e5b674;--rim:#fff1c06b;--shade:#482112}
+.E{--vista:url(themed/palace.webp);--haze:#de7952;--rim:#ffca8077;--shade:#300d2b}
+.S{--vista:url(themed/camp.webp);--haze:#db8159;--rim:#ffc57470;--shade:#482116}
+body[data-layered] #land{display:none}
+body[data-layered] main,#pick[open][data-layered]::before{
+ background:linear-gradient(90deg,transparent 40%,color-mix(in srgb,var(--shade) 55%,transparent)),var(--vista) 48% center/cover no-repeat;
+}
+body[data-layered] .stage,#pick[data-layered] .model{
+ position:relative;isolation:isolate;container-type:size;display:grid;place-items:end center;overflow:visible;padding:0
+}
+/* 远景、人物、近景薄雾各自独立。仅衣摆下端过渡，头饰和两侧不裁剪。 */
+body[data-layered] #bust,#pick[data-layered] .model::after{
+ content:"";display:block;position:absolute;inset:3% 1% 0;width:auto;height:auto;aspect-ratio:auto;margin:0;
+ background:var(--painting) center bottom/contain no-repeat;
+ filter:drop-shadow(-2px -1px 2px var(--rim)) drop-shadow(3px 10px 14px #180a0845);
+ mask-image:linear-gradient(#000 85%,transparent 100%)
+}
+body[data-layered] .stage::before,#pick[data-layered] .model::before{
+ content:"";position:absolute;inset:72% -5% 0;pointer-events:none;z-index:1;
+ background:radial-gradient(ellipse at 50% 95%,color-mix(in srgb,var(--haze) 42%,transparent),transparent 69%);
+}
+body[data-layered] #tag{z-index:2;left:0}
+#pick[data-layered] .model{overflow:hidden}
+#pick[data-layered] .bio{position:relative;z-index:2}
+@media(max-width:850px){
+ body[data-layered] main{background:linear-gradient(transparent calc(100% - 350px),var(--c) calc(100% - 260px)),var(--vista) center top/auto calc(100% - 250px) no-repeat,var(--c)}
+ body[data-layered] #bust{inset:4% -1% 0 5%}
+ body[data-layered] .stage{min-height:265px}
+}
+@media(max-width:800px) and (orientation:portrait){
+ #pick[data-layered] .model{background:linear-gradient(transparent 78%,var(--tone)),var(--vista) center/cover no-repeat}
+ #pick[data-layered] .model::after{bottom:2%}
+}
+@media(max-width:850px) and (max-height:660px){
+ .S .stage{min-height:266px}
+}
+/* 宫灯从画面左侧照入，衣饰受光范围跟随人物透明轮廓。 */
+body.E[data-layered] #bust,.E #pick[data-layered] .model::after{
+ mask-image:none;filter:brightness(.94) drop-shadow(6px 9px 10px #260e2261);bottom:4%
+}
+body.E #bust::after,.E #pick .model .lamplight{
+ content:"";position:absolute;pointer-events:none;inset:0;
+ background:var(--painting) center bottom/contain no-repeat;
+ filter:sepia(.53) saturate(1.45) brightness(1.16);
+ mask-image:linear-gradient(115deg,#000b,transparent 51%);z-index:1
+}
+.E #pick[data-layered] .model .lamplight{inset:3% 1% 4%}
+body.E[data-layered] .stage::before,.E #pick[data-layered] .model::before{
+ animation:none;inset:auto auto 0 50%;transform:translateX(-50%);z-index:2;
+ width:145%;height:31%;background:url(themed/desk.webp) center bottom/100% 100% no-repeat;
+}
+body.E #pick[data-layered] .model{overflow:visible}
+body.E #tag{z-index:3}
+body.E[data-layered] .stage,body.E #pick .model{isolation:isolate}
+@media(max-width:850px){
+ body.E[data-layered] .stage::before{width:calc(100% + 28px);height:25%}
+}
+@media(max-width:800px) and (orientation:portrait){
+ .E #pick[data-layered] .model::before{width:100%;height:25%}
+}
+@media(max-width:850px){
+ body.E[data-layered] main{background-position:center top,13% top}
+}
+@media(max-width:800px) and (orientation:portrait){
+ .E #pick[data-layered] .model{background-position:center,13% center;overflow:hidden}
+}
+@media(min-width:851px){
+ body.E[data-layered] .stage::before{left:calc(50% + min(21.6vw,261.6px));width:100vw;height:36%}
+ body.E[data-layered] .stage::after{
+  content:"";position:absolute;top:99%;height:100vh;left:-100vw;width:300vw;
+  background:linear-gradient(#230909,#47171c 5%,#24090f 15%);pointer-events:none
+ }
+ body.E section,body.E footer{z-index:2}
+}
+@media(min-width:801px),(orientation:landscape){
+ .E #pick[data-layered] .model::before{left:100%;width:100vw;height:35%}
+}
+
+/* 保留静态底图，第一帧就绪后才切换到角色层。 */
+.motion7{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.motion7 canvas{position:absolute;max-width:none;filter:none;pointer-events:none;display:block}
+.N main,.N .model{isolation:isolate;position:relative}
+.N .motion7{z-index:-1}
+.N .motion7:after{content:"";position:absolute;inset:0;background:var(--veil)}
+body:not(.N) #bust.live7,body:not(.N) .stand.live7{background-image:none}
+#pick[data-layered] .model.live7:after,body.E #bust.live7:after,.live7 .lamplight,.E .stand.live7:after,.land6.live7:before{display:none}
+#pick[data-layered] .model .motion7{inset:3% 1% 0;mask-image:linear-gradient(#000 85%,transparent);filter:drop-shadow(3px 10px 14px #180a0845)}
+.E #pick[data-layered] .model .motion7{bottom:4%;mask:none;filter:brightness(.94) drop-shadow(6px 9px 10px #260e2261)}
+.land6 .motion7{inset:7% 0 0;z-index:-1}
+@media(max-width:760px){.land6 .motion7{inset:12% 46% 0 0}}
+@media(max-width:800px) and (orientation:portrait){#pick[data-layered] .model .motion7{bottom:2%}}
+body[data-still] .stage:before,body[data-still] #pick .model:before{animation:none!important}
+#body #still7{width:auto}
+
+/* 首访图文引导 */
+dialog.guide8{width:min(420px,94vw);max-height:92dvh;padding:0;border:1px solid #dcb474;outline:none;background:#ffefd1;color:#183e3a;text-align:left;overflow:auto}
+.guide8>h2,.guide8>button{display:none}
+.guide8::backdrop{background:#071e22ac;backdrop-filter:blur(4px)}
+.guide8 .view8{background-color:var(--shade8);background-image:linear-gradient(90deg,transparent 24%,var(--shade8) 79%),var(--art8);height:clamp(130px,25dvh,212px);background-size:cover;background-position:18% 28%;display:flex;align-items:center;justify-content:flex-end;border-bottom:3px double #ba8948}
+.view8 div{width:47%;padding:0 16px 0 0;font-size:18px;line-height:1.55;color:#fff2d5;text-shadow:0 1px 4px #160e09bb}
+.view8 b{display:block;color:#ffcf80;letter-spacing:.2em;margin-bottom:6px;font-size:15px}
+.sheet8{padding:22px 26px;background:linear-gradient(130deg,#fff8e7,#f8e6c5)}
+.step8{font-size:13px;letter-spacing:.1em;color:#865021}
+.sheet8 h3{font-size:25px;letter-spacing:.06em;margin:8px 0 12px;outline:none}
+.sheet8 p{font-size:16px;line-height:1.65;margin:10px 0}
+.buttons8,.answers8{display:flex;gap:8px;align-items:center}
+.buttons8{margin-top:18px;border-top:1px solid #ae7b453d;padding-top:16px}
+.guide8 button{margin:0;border:1px solid #ad8a54;border-radius:4px;padding:7px 12px;font-size:16px}
+.answers8 button{flex:1;padding:6px 0}
+#skip8:not(:last-child){margin-right:auto;color:#735438;border:0;padding:4px 0}
+#next8,#skip8:last-child,.answers8 button[aria-pressed=true]{background:#154a45;color:#ffe4ac;border-color:#174a44}
+#skip8:last-child{flex:1}
+#reply8{color:#88471e;font-size:15px;min-height:3.3em}
+@media(max-width:360px),(max-height:650px){.sheet8{padding:14px 16px}.sheet8 p{font-size:15px}.guide8 button{font-size:15px;padding:6px 8px}}
+@media(orientation:landscape) and (max-height:520px){dialog.guide8{width:min(700px,96vw)}.guide8 #body{display:grid;grid-template-columns:32% 1fr}.guide8 .view8{height:auto;align-self:stretch;background-position:9% 30%;background-image:linear-gradient(transparent 45%,var(--shade8) 94%),var(--art8);align-items:end}.view8 div{width:100%;padding:8px;background:linear-gradient(transparent,var(--shade8) 20%);font-size:15px}.sheet8 h3{margin:4px 0;font-size:21px}.buttons8{margin-top:6px;padding-top:6px}}
+
+/* 第九步：个人资料 */
+#user span img,.profile9 img,.recordAvatar9 img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover}
+#user span:has(img){aspect-ratio:1;line-height:0}
+#user strong{max-width:6em;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.recordAvatar9{display:inline-block;width:38px;height:38px;vertical-align:middle;margin-right:9px}
+dialog.profile9{width:min(422px,94vw);max-height:94dvh;overflow:auto;padding:0;border:1px solid #dfb972;outline:0;background:#fff4de;color:#173f3b;text-align:left}
+.profile9>h2,.profile9>button{display:none}
+.profile9::backdrop{background:#061f22a8;backdrop-filter:blur(4px)}
+.banner9{display:flex;align-items:center;gap:18px;padding:20px 26px;background:linear-gradient(95deg,#0b302fee,#133938cc 52%,#173e3a24),url(themed/lake.webp) center 45%/cover;border-bottom:3px double #c89752;color:#fff5da}
+.banner9 small{color:#ffda99;letter-spacing:.13em}
+.banner9 strong{display:block;font-size:24px;margin-top:5px;overflow-wrap:anywhere}
+#portrait9{flex:none;display:grid;place-items:center;width:72px;height:72px;border:2px solid #f6d799;outline:1px solid #e4b463;outline-offset:3px;border-radius:50%;background:#fcdfab;color:#763420;font-size:32px}
+.fields9{padding:11px 24px 22px}
+.caption9,.actions9,#choices9{display:flex;align-items:center;justify-content:space-between}
+.profile9 button{margin:0;border:0;padding:0}
+#initial9{font-size:14px;color:#88451f}
+#initial9[aria-pressed=true]:before{content:'✓ '}
+#choices9 button{position:relative;width:14%;aspect-ratio:1;min-height:0;border-radius:50%;background:#f3dfb7}
+#choices9 button[aria-pressed=true]{outline:2px solid #aa4323;outline-offset:2px}
+#choices9 button[aria-pressed=true]:after{content:'✓';position:absolute;right:-3px;bottom:-3px;background:#993c22;color:white;border:1px solid #fff4de;border-radius:50%;width:17px;line-height:17px;font:14px/17px sans-serif}
+.fields9 label{display:block;margin:17px 0 6px}
+.fields9 input{border:1px solid #ceac77;border-radius:5px;background:#fffcf5;font-size:16px;line-height:22px}
+.fields9 input:focus{outline:2px solid #28625a}
+.sample9{margin:15px 0 8px;padding:10px 12px;background:#eee5cd;border-radius:5px;line-height:1.5;font-size:15px;overflow-wrap:anywhere}
+.sample9 b{color:#8e4222;margin-right:10px}
+.fields9 small{display:block;color:#705635;line-height:1.5;font-size:13px}
+.actions9{gap:12px;margin-top:16px}
+.actions9 button{border:1px solid #bb965f;border-radius:5px;flex:1}
+.actions9 button[type=submit]{background:#164942;color:#ffedcd;flex:2}
+@media(max-width:380px),(max-height:680px){
+ .fields9{padding:5px 16px 12px}.banner9{padding:13px 20px}
+ #portrait9{width:56px;height:56px}.fields9 label{margin:10px 0 4px}
+ .sample9,.actions9{margin-top:10px}.fields9 input{padding:8px}
+}
+@media(max-width:500px){#user strong{max-width:4em}}
+@media(orientation:landscape) and (min-width:560px) and (max-height:520px){
+ dialog.profile9{width:min(760px,96vw)}
+ #profileForm9{display:grid;grid-template-columns:31% 1fr}
+ .banner9{flex-direction:column;justify-content:center;text-align:center;background-position:64% center}
+ .fields9{display:grid;grid-template-columns:2fr 3fr;gap:5px 12px;padding:6px 16px 12px}
+ .caption9,#choices9,.sample9,.fields9 small,.actions9{grid-column:1/-1;margin:0}
+ .fields9 label{margin:4px 0 0;font-size:15px}
+ .fields9 label[for=address9]{grid-column:2;grid-row:3}
+ .fields9 input{min-width:0}
+ #choices9 button{max-width:44px}
+ .sample9{padding:6px 9px}
+}
+.profile9 #demo9{grid-column:1/-1;width:100%;background:#913e28;color:#fff2d9;border-radius:5px;margin:0 0 8px;font-size:16px}
+@media(max-height:680px){.profile9 #demo9{margin-bottom:3px}.profile9 .sample9{margin:5px 0;padding:5px 8px}.profile9 .actions9{margin-top:5px}}
+#address9[aria-invalid=true]{outline:2px solid #9d3525}
+.profile9 #demo9:disabled{background:#f5dfc8;color:#892d20;font-size:14px}
+.profile9 .actions9 button:disabled{opacity:.5;cursor:default}
+@media(max-width:360px){.profile9 .fields9 small{font-size:12px;line-height:1.35}}
