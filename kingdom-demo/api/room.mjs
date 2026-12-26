@@ -79,9 +79,23 @@ export default async function handler(req,res){
   if(!create&&seat<0&&op!=='join')return send({error:'请重新入房'},403)
   if(r.busyUntil>now){
    if(signal)return send([],503)
-   if(op!=='sync'||seat<0)return send({error:'本轮推演中，请稍后再操作'},503)
    if(r.g)for(const p of r.players)if(!p.gone)p.last=now
-   return send(snapshot(id,r,play(r,key,{op:'sync'},now)))
+   if(op==='sync'&&seat>=0)return send(snapshot(id,r,play(r,key,{op:'sync'},now)))
+   if(!r.players[seat]?.wait||!['move','npc','inspect'].includes(op))
+    return send({error:'本轮推演中，请稍后再操作'},503)
+   // Only a successful replacement writes a new ETag, invalidating the old result.
+   try{
+    const s=play(r,key,{op,arg,epoch,round,uid},now,official)
+    if(r.players[seat].wait)return send(snapshot(id,r,s))
+    delete r.busyUntil
+    r.touch=now
+    await save(path,r,etag)
+    return send(snapshot(id,r,s))
+   }catch(e){
+    if(e instanceof BlobPreconditionFailedError)continue
+    if(e.name==='Error')return send({error:e.message},400)
+    throw e
+   }
   }
   const expired=!!r.busyUntil
   if(expired)recover(r)
@@ -91,7 +105,11 @@ export default async function handler(req,res){
    if(!await gate)throw Object.assign(Error('请求已取消'),{stopRetry:true})
    if((r.calls||0)>=180)throw Object.assign(Error('本房间已达模型调用上限'),{stopRetry:true,budget:true})
    r.calls=(r.calls||0)+1
-   return official(job,input,current)
+   try{return await official(job,input,current)}
+   finally{
+    // Sync requests cannot persist heartbeats while the model holds this revision.
+    if(r.g)for(const p of r.players)if(!p.gone)p.last=Date.now()
+   }
   }
   if(signal){
    if(seat<0||r.players.length!==2)return send([],403)
@@ -117,7 +135,7 @@ export default async function handler(req,res){
   try{
    const saved=await save(path,r,etag)
    unlock(true)
-   if(asyncJob)waitUntil(finish(path,r,saved.etag).catch(e=>console.error('room completion',e.name)))
+   if(asyncJob)waitUntil(finish(path,r,saved.etag).catch(e=>{if(!(e instanceof BlobPreconditionFailedError))console.error('room completion',e.name)}))
    return send(data)
   }catch(e){
    unlock(false)
