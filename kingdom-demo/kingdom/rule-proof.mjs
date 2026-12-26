@@ -19,6 +19,13 @@ export function proveRules(start, path, tick, interact) {
   }
   function observe(r, step) {
     const hits = [];
+    // An explicitly written action may also be the undo of another rule.
+    // Both run in one transaction, so compare against the same initial state.
+    const before = r.players.map(({ mark, forgot, traits }) => ({
+      mark,
+      forgot,
+      traits: traits?.slice(),
+    }));
     observeLaws(
       r,
       (l, p, actors, reverse) => {
@@ -29,11 +36,13 @@ export function proveRules(start, path, tick, interact) {
         // A no-op cannot be a witness. Check the final state, including later
         // effects on the very same action, rather than trusting the UI message.
         if (
-          !actors.every(
-            (x) =>
-              (!grant || !holds(r, x, grant)) &&
-              (!remove || holds(r, x, remove)),
-          )
+          !actors.every((x) => {
+            const previous = before[r.players.indexOf(x)];
+            return (
+              (!grant || !holds(r, previous, grant)) &&
+              (!remove || holds(r, previous, remove))
+            );
+          })
         )
           return;
         hits.push({ index, p, actors, grant, remove, reverse });

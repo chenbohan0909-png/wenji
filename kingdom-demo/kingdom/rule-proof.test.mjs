@@ -172,3 +172,11 @@ test("同一事件作用于不同对象时允许一方得到，另一方失去",
   assert.equal(w.coverage[1].targets[0], 1 - w.coverage[1].seat);
   assert.equal(w.coverage[2].targets[0], w.coverage[2].seat);
 });
+
+test("同一解除动作由正反两条规则描述，按整次操作的前后状态核实", async () => {
+  const w = await compile([
+    law("打喷嚏会获得隐身", "打喷嚏", { grant: "隐身", undo: "拍手" }),
+    law("拍手会失去隐身", "拍手", { remove: "隐身", need: "隐身" }),
+  ]);
+  assert.equal(w.coverage.length, 2);
+});
