@@ -1,3 +1,4 @@
+import { proveRules } from "./rule-proof.mjs";
 import { journey, handoff, grounded, visitGesture } from "./journey.mjs";
 import { context, commit, view, fork } from "./adjudicate.mjs";
 import {
@@ -581,8 +582,14 @@ function think(r, i, text, ask, now) {
         answer = await ask(
           "judge",
           feedback ? { ...query, validationError: feedback } : query,
-          () => p.wait === ticket && r.players[i] === p && active(r) &&
-            ticket.epoch === p.epoch && !r.g.offline && p.role === "玩家" && live(p),
+          () =>
+            p.wait === ticket &&
+            r.players[i] === p &&
+            active(r) &&
+            ticket.epoch === p.epoch &&
+            !r.g.offline &&
+            p.role === "玩家" &&
+            live(p),
         );
       } catch (error) {
         if (p.wait !== ticket) return;
@@ -883,18 +890,11 @@ export function play(r, key, a, now = Date.now(), ask = official) {
 }
 
 // Validate the planner's proposed steps with the full multiplayer inventory and ending logic.
-function replayWorld(mode, world, path) {
+export function replayWorld(mode, world, path) {
   const test = room(true);
   test.mode = mode;
   for (const key of ["a", "b"])
     act(test, key, { op: "join", arg: { name: key, avatar: 0 } }, 0);
   begin(test, world, 0);
-  let time = 0;
-  for (const [i, op, arg] of path) {
-    time += 5000;
-    for (const p of test.players) p.last = time;
-    tick(test, time);
-    interact(test, i, op, arg, time);
-  }
-  check(test.phase === "双人通关", "实际双人路径未能通关");
+  return proveRules(test, path, tick, interact);
 }

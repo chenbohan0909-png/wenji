@@ -1,9 +1,11 @@
+import { checkEffects } from "./rule-check.mjs";
 import { catalog, rules } from "./rules.mjs";
 import { validate } from "./mechanics.mjs";
 import { simulate } from "./world.mjs";
 export async function design(mode, lines, ask, feedback = "") {
   const data = await ask("design", { mode, proposals: lines, feedback });
   const laws = validate(data, lines);
+  checkEffects(laws, mode);
   const tasks = data.tasks;
   if (
     !Array.isArray(tasks) ||
@@ -33,8 +35,12 @@ export async function design(mode, lines, ask, feedback = "") {
   };
 }
 export async function verify(mode, w, ask) {
+  checkEffects(w.laws, mode);
   const trace = [];
   w.proof = simulate(mode, w, trace);
+  // Load the actual game engine after module initialization (it also imports flow).
+  const { replayWorld } = await import("./adventure.mjs");
+  w.coverage = replayWorld(mode, w, w.proof.path);
   const review = await ask("review", {
     trace,
     mode,

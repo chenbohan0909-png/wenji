@@ -96,7 +96,7 @@ function proposal(s) {
             : btn("接受我的改写", "confirm", "", "gold") +
               btn("拒绝并重新提案", "edit"))
         : s.phase === "未通过校验"
-          ? "<p>审核、生成或复核未通过，未开启世界。可尝试简化提案，避免物品互相依赖。</p>" +
+          ? "<p>" + safe(s.ruleIssue || "审核、生成或复核未通过，未开启世界。可尝试简化提案，避免物品互相依赖。") + "</p>" +
             btn("重新提案", "edit") +
             (s.canBackup
               ? ""

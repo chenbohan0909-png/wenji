@@ -1,4 +1,14 @@
 import { names } from "./rules.mjs";
+// Simulation observers never enter a room snapshot or a live request.
+const observers = new WeakMap();
+export function observeLaws(room, observer, step) {
+  observers.set(room, observer);
+  try {
+    step();
+  } finally {
+    observers.delete(room);
+  }
+}
 const builtins = ["移动", "拾取", "调查", "交谈", "出城", "定时"];
 const isText = (s, n) =>
   typeof s === "string" && s.length <= n && !/[<>\x00-\x1f]/.test(s);
@@ -108,6 +118,13 @@ export function requireLaw(r, p, event, at) {
             l.need,
         );
     }
+    if (!l.grant && !l.remove)
+      observers.get(r)?.(
+        l,
+        p,
+        event === "出城" ? r.players.filter((x) => !x.watching) : [p],
+        false,
+      );
   }
 }
 function effect(r, p, l, reverse = false) {
@@ -118,6 +135,7 @@ function effect(r, p, l, reverse = false) {
       : l.scope === "伙伴"
         ? r.players.filter((x) => x !== p)
         : [p];
+  observers.get(r)?.(l, p, targets, reverse);
   for (const actor of targets) {
     if (actor.watching) continue;
     if (reverse) change(actor, l.grant, false);

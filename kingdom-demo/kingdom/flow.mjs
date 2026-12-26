@@ -1,3 +1,4 @@
+import { checkProposals, RuleIssue } from "./rule-check.mjs";
 import { design, verify } from "./creative.mjs";
 import { act } from "./engine.mjs";
 import { audit, build, simulate } from "./world.mjs";
@@ -49,13 +50,17 @@ function phase(r, name) {
 function requireState(ok) {
   if (!ok) throw Error("当前操作不可用");
 }
-function fail(r) {
+function fail(r, e) {
+  if (e instanceof RuleIssue) r.ruleIssue = e.message;
   phase(r, "未通过校验");
 }
 const validators = new WeakMap();
 function publish(r, w) {
   const proof = simulate(r.mode, w);
-  validators.get(r)?.(r.mode, w, proof.path);
+  const coverage = validators.get(r)?.(r.mode, w, proof.path);
+  if (w.laws?.length && coverage) w.coverage = coverage;
+  if (w.laws?.length && w.coverage?.length !== w.laws.length)
+    throw new RuleIssue("未能逐条验证原创规则，世界尚未开启。");
   r.world = w;
   r.start = Date.now();
   r.end = r.start + (r.mode === "新手" ? 600000 : 1200000);
@@ -84,7 +89,8 @@ function generate(r, ask) {
 }
 async function custom(r, ask, lines) {
   r.original = lines;
-  let feedback = "";
+  let feedback = "",
+    issue;
   for (let n = 0; n < 2; n++) {
     try {
       phase(r, n ? "修复并重验" : "理解原创规则");
@@ -110,16 +116,24 @@ async function custom(r, ask, lines) {
       return;
     } catch (e) {
       if (r.world) return;
+      if (e instanceof RuleIssue) issue = e;
       if (e.stopRetry) break;
       feedback = e.message;
     }
   }
-  fail(r);
+  fail(r, issue);
 }
 function review(r, ask) {
   r.since = Date.now();
   phase(r, "审核提案");
   const proposals = r.players.flatMap((p) => p.lines);
+  try {
+    checkProposals(proposals);
+  } catch (e) {
+    if (!(e instanceof RuleIssue)) throw e;
+    fail(r, e);
+    return;
+  }
   if (proposals.some((x) => !rules.includes(x))) {
     r.pending = custom(r, ask, proposals);
     return;
@@ -135,7 +149,7 @@ function review(r, ask) {
       if (r.players.every((p) => p.confirmed)) generate(r, ask);
       else phase(r, "确认改写");
     })
-    .catch(() => fail(r));
+    .catch((e) => fail(r, e));
 }
 export function dispatch(r, key, action, ask = official, validatePath) {
   if (validatePath) validators.set(r, validatePath);
@@ -168,7 +182,7 @@ export function dispatch(r, key, action, ask = official, validatePath) {
         phase(r, "双人模拟与复核");
         r.pending = verify(r.mode, r.draft, ask)
           .then((w) => publish(r, w))
-          .catch(() => fail(r));
+          .catch((e) => fail(r, e));
       } else generate(r, ask);
     }
   } else if (op === "presetVote") {
@@ -201,6 +215,7 @@ export function dispatch(r, key, action, ask = official, validatePath) {
       delete x.confirmed;
       delete x.suggest;
     }
+    delete r.ruleIssue;
     delete r.original;
     delete r.draft;
     delete r.accepted;
@@ -210,6 +225,7 @@ export function dispatch(r, key, action, ask = official, validatePath) {
   const state = act(r, key, { op: "sync" });
   return {
     ...state,
+    ruleIssue: r.ruleIssue,
     canBackup: !!backup(r),
     agreed: p.agree,
     presetVote: !!p.presetVote,
