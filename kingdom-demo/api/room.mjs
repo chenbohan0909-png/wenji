@@ -89,7 +89,10 @@ export default async function handler(req,res){
   const path='rooms/'+id+'.json'
   let {r,etag}=await read(path)
   const now=Date.now()
-  if(sessionStore&&!create && retry<4 && (!r ||
+  // A partner can finish readying just before this seat submits. Allow
+  // the phase to catch up without resubmitting an already-applied action.
+  const waitingForProposal=op==='submit' && r?.phase==='准备'
+  if(sessionStore&&!create && retry<4 && (!r || waitingForProposal ||
     (op!=='join'&&!r.players.some(p=>p.key===key)) ||
     (Number.isSafeInteger(req.body.minVersion)&&r.version<req.body.minVersion))){
     await new Promise(resolve=>setTimeout(resolve,120+retry*75))
@@ -104,6 +107,7 @@ export default async function handler(req,res){
   r.presenceGraceMs=10000
   const seat=r.players.findIndex(p=>p.key===key)
   if(!create&&seat<0&&op!=='join')return send({error:'请重新入房'},403)
+  if(waitingForProposal)return send({error:'请等双方准备好后再提交规则'},409)
   if(r.busyUntil>now){
    if(signal)return send([],503)
    if(r.g)for(const p of r.players)if(!p.gone)p.last=now
