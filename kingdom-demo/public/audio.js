@@ -75,8 +75,14 @@ async function describe(peer, kind) {
     });
   if (peer === pc) outbox.push({ kind, sdp: peer.localDescription.sdp });
 }
+let lastSignalPoll = 0;
 async function poll() {
   if (!localStream || polling) return;
+  // Media is peer-to-peer. Keep negotiation fast, but avoid reading the
+  // entire room every 350 ms while both peers are already connected.
+  if (pc?.connectionState === "connected" && !outbox.length &&
+      Date.now() - lastSignalPoll < 2500) return;
+  lastSignalPoll = Date.now();
   polling = true;
   const generation = callGeneration;
   try {

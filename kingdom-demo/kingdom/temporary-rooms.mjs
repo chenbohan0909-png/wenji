@@ -1,23 +1,12 @@
-import {
-  createCipheriv,
-  createDecipheriv,
-  hkdfSync,
-  randomBytes,
-} from "node:crypto";
+import { randomBytes } from "node:crypto";
+import { RevisionConflict, roomCodec } from "./room-codec.mjs";
+export { RevisionConflict };
 import { setTimeout as pause } from "node:timers/promises";
 
 // Only for short-lived demo sessions in one region. Cache eviction ends
 // a session. Never merge cache state with a durable room of the same code.
-export class RevisionConflict extends Error {}
 export function temporaryRooms(cache, secret, ttlMs) {
-  if (!/^[a-f0-9]{64}$/i.test(secret || "")) throw Error("Missing room key");
-  const key = hkdfSync(
-    "sha256",
-    Buffer.from(secret, "hex"),
-    Buffer.alloc(0),
-    "kingdom-demo/room-v1",
-    32,
-  );
+  const { seal, open } = roomCodec(secret, "kingdom-demo/room-v1");
   const waiting = new Map();
   const successor = (path, etag) => path + "/next/" + (etag || "new");
   const load = async (path) => {
@@ -34,18 +23,8 @@ export function temporaryRooms(cache, secret, ttlMs) {
       if (i === 9) throw Error("Session revision lag");
     }
     if (token == null) return {};
-    const bytes = Buffer.from(token, "base64url");
-    const cipher = createDecipheriv("aes-256-gcm", key, bytes.subarray(0, 12));
-    cipher.setAAD(Buffer.from(path));
-    cipher.setAuthTag(bytes.subarray(-16));
-    const data = Buffer.concat([
-      cipher.update(bytes.subarray(12, -16)),
-      cipher.final(),
-    ]);
-    return {
-      etag: bytes.subarray(0, 12).toString("hex"),
-      data: data.toString(),
-    };
+    const { iv, data } = open(path, token);
+    return { etag: iv.toString("hex"), data: data.toString() };
   };
   async function commit(path, data, expected) {
     // Serialize writers in the same worker. Across workers, settle concurrent
@@ -63,15 +42,7 @@ export function temporaryRooms(cache, secret, ttlMs) {
       (await load(path)).etag !== expected
     )
       throw new RevisionConflict();
-    const cipher = createCipheriv("aes-256-gcm", key, iv);
-    cipher.setAAD(Buffer.from(path));
-    const token = Buffer.concat([
-      iv,
-      cipher.update(data),
-      cipher.final(),
-      cipher.getAuthTag(),
-    ]);
-    const sealed = token.toString("base64url");
+    const sealed = seal(path, data, iv);
     await cache.set(successor(path, expected), sealed, {
       ttl: 20,
       name: "kingdom-revision",

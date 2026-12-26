@@ -384,8 +384,15 @@ document.addEventListener("visibilitychange", () => {
 });
 if (id) run("sync");
 else home();
+let lastResultPoll = 0;
 setInterval(() => {
-  if (state) run("sync");
+  if (!state) return;
+  // A result screen only waits for the partner's replay vote.
+  if (state.ended) {
+    if (document.hidden || Date.now() - lastResultPoll < 4000) return;
+    lastResultPoll = Date.now();
+  }
+  run("sync");
 }, 1100);
 
 function ending(s, seats) {

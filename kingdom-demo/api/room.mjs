@@ -1,5 +1,7 @@
 import {get,put,BlobPreconditionFailedError} from '@vercel/blob'
-import {temporaryRooms,RevisionConflict} from '../kingdom/temporary-rooms.mjs'
+import {temporaryRooms} from '../kingdom/temporary-rooms.mjs'
+import {RevisionConflict} from '../kingdom/room-codec.mjs'
+import {redisRooms} from '../kingdom/redis-rooms.mjs'
 import {waitUntil,getCache} from '@vercel/functions'
 import {randomInt} from 'node:crypto'
 import QRCode from 'qrcode'
@@ -8,8 +10,14 @@ import {play} from '../kingdom/adventure.mjs'
 import {official} from '../kingdom/model.mjs'
 
 const ttl=7200000
-const sessionStore=process.env.KINGDOM_ROOM_STORE==='runtime'?
-  temporaryRooms(getCache({namespace:'kingdom-demo-v1'}),process.env.WENJI_ROUND_KEY,ttl):null
+const storeMode=process.env.KINGDOM_ROOM_STORE || (process.env.KV_REST_API_URL?'redis':'blob')
+let sessionStore
+function initStore(){
+ if(sessionStore || storeMode==='blob')return
+ if(storeMode==='redis')sessionStore=redisRooms(process.env,ttl)
+ else if(storeMode==='runtime')sessionStore=temporaryRooms(getCache({namespace:'kingdom-demo-v1'}),process.env.WENJI_ROUND_KEY,ttl)
+ else throw Error('Unknown room store')
+}
 const conflict=e=>e instanceof BlobPreconditionFailedError||e instanceof RevisionConflict
 const encode=r=>JSON.stringify(r,(k,v)=>v instanceof Set?[...v]:v instanceof Promise?undefined:v)
 async function read(path){
@@ -53,6 +61,7 @@ async function finish(path,r,etag){
   r.end+=Math.max(0,now-r.g.last)
   r.g.last=now
  }
+ r.touch=Date.now()
  for(let retry=0;;retry++){
   try{await save(path,r,etag);return}
   catch(e){
@@ -84,6 +93,7 @@ export default async function handler(req,res){
  const create=op==='create'&&!signal
  if(create&&(!process.env.TRIAL_PIN||pass!==process.env.TRIAL_PIN))return send({error:'试玩口令不正确'},403)
  if(!create&&!/^\d{6}$/.test(id))return send({error:'请输入六位房间号'},400)
+ initStore()
  for(let retry=0;retry<5;retry++){
   if(create)id=String(randomInt(100000,1000000))
   const path='rooms/'+id+'.json'
@@ -92,9 +102,9 @@ export default async function handler(req,res){
   // A partner can finish readying just before this seat submits. Allow
   // the phase to catch up without resubmitting an already-applied action.
   const waitingForProposal=op==='submit' && r?.phase==='准备'
-  if(sessionStore&&!create && retry<4 && (!r || waitingForProposal ||
-    (op!=='join'&&!r.players.some(p=>p.key===key)) ||
-    (Number.isSafeInteger(req.body.minVersion)&&r.version<req.body.minVersion))){
+  const staleCache=storeMode==='runtime' && (!r || (op!=='join'&&!r.players.some(p=>p.key===key)))
+  if(sessionStore&&!create && retry<4 && (staleCache || waitingForProposal ||
+    (r&&Number.isSafeInteger(req.body.minVersion)&&r.version<req.body.minVersion))){
     await new Promise(resolve=>setTimeout(resolve,120+retry*75))
     continue
   }
@@ -158,13 +168,14 @@ export default async function handler(req,res){
     const s=play(r,key,{op:create?'join':op,arg,epoch,round,uid},now,ask)
     data=snapshot(id,r,s)
    }catch(e){unlock(false);return send({error:e.message},400)}
-   if(op==='sync'&&!expired&&version===r.version&&(!r.g||now-last<2200))return send(data)
+   if(op==='sync'&&!expired&&version===r.version&&(!r.g||s.ended||now-last<3000))return send(data)
   }
   const asyncJob=r.pending||r.players.some(p=>p.wait?.task)
   if(asyncJob)r.busyUntil=now+115000
   r.touch=now
   try{
    const saved=await save(path,r,etag)
+   if(create)console.info('kingdom-room-store',storeMode,'created')
    unlock(true)
    if(asyncJob)waitUntil(finish(path,r,saved.etag).catch(e=>{if(!conflict(e))console.error('room completion',e.name)}))
    return send(data)
