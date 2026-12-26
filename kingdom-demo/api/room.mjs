@@ -168,7 +168,7 @@ export default async function handler(req,res){
     const s=play(r,key,{op:create?'join':op,arg,epoch,round,uid},now,ask)
     data=snapshot(id,r,s)
    }catch(e){unlock(false);return send({error:e.message},400)}
-   if(op==='sync'&&!expired&&version===r.version&&(!r.g||s.ended||now-last<3000))return send(data)
+   if(op==='sync'&&!expired&&version===r.version&&(!r.g||data.ended||now-last<3000))return send(data)
   }
   const asyncJob=r.pending||r.players.some(p=>p.wait?.task)
   if(asyncJob)r.busyUntil=now+115000
