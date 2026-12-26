@@ -1,6 +1,6 @@
 import { items, places } from "./engine.mjs";
 import { has, matching } from "./mechanics.mjs";
-import { deps, rules } from "./rules.mjs";
+import { deps, catalogId, jointIds, jointAllowed } from "./rules.mjs";
 import { residents } from "./actions.mjs";
 
 // Public objectives, never the solution path, hidden dependencies or a teammate's bag.
@@ -10,7 +10,7 @@ export function journey(r, i) {
     w = r.world,
     g = r.g;
   const shown = (id) =>
-    w.ids.includes(id) && w.public.rules.includes(rules[id]);
+    w.ids.includes(id) && w.public.rules.some((text) => catalogId(text) === id);
   const need = [1, 2, ...(shown(0) ? [0] : []), ...(shown(1) ? [3] : [])];
   const held = (n) => r.players.some((x) => x.bag.includes(n));
   const checklist = need
@@ -66,10 +66,23 @@ export function journey(r, i) {
     const seen = new Set();
     while (!seen.has(n)) {
       seen.add(n);
-      const d = w.ids.find(
+      const blocked = w.ids.filter(
         (id) =>
-          shown(id) && deps[id]?.[0] === n && !r.taken.includes(deps[id][1]),
+          deps[id]?.[0] === n && shown(id) && !r.taken.includes(deps[id][1]),
       );
+      const d = blocked.find((id) => !jointIds.has(id));
+      if (d === undefined && blocked.length && !jointAllowed(r, blocked[0])) {
+        tip =
+          (p.pos === n
+            ? "请伙伴来"
+            : q.pos === n
+              ? "去找伙伴，在"
+              : "两人先到") +
+          places[n] +
+          "会合，再拾取" +
+          items[n];
+        break;
+      }
       if (d === undefined) {
         if (n === 3 && !r.taken.includes(2)) {
           n = 2;
@@ -79,7 +92,7 @@ export function journey(r, i) {
       }
       n = deps[d][1];
     }
-    if (n === 0 && g.fish)
+    if (!tip && n === 0 && g.fish)
       tip =
         (g.fish.from === i || q.watching || q.role === "AI"
           ? "你可"
@@ -90,7 +103,7 @@ export function journey(r, i) {
         residents[g.fish.at] +
         "取回鱼干";
     else if (p.mark === 2) tip = "猫形不能拾取，请同场伙伴解咒或回广场找邮差";
-    else
+    else if (!tip)
       tip =
         (p.pos === n ? "这里有" : "去" + places[n] + "寻找") +
         items[n] +

@@ -1,8 +1,8 @@
 import { verbs, requireLaw, trigger } from "./mechanics.mjs";
-import { deps, rules } from "./rules.mjs";
+import { deps, rules, jointAllowed, itemPlaces } from "./rules.mjs";
 import cast from "../engine/roles.js";
 export const hosts = cast.map((x) => x[0]);
-export const places = ["中央广场", "猫咪商店", "钟楼", "王宫", "王国城门"];
+export const places = [...itemPlaces, "王国城门"];
 export const items = ["鱼干", "月光绸带", "铜铃", "金猫徽章"];
 export function room(ai = false) {
   return {
@@ -86,7 +86,8 @@ export function act(r, key, { op, arg }, now = Date.now()) {
         check(r.mode === "新手" || p.bag.length < 6, "背包已满");
         for (const id of r.world?.ids || []) {
           const d = deps[id];
-          if (d && d[0] === arg) check(r.taken.includes(d[1]), rules[id]);
+          if (d && d[0] === arg)
+            check(r.taken.includes(d[1]) || jointAllowed(r, id), rules[id]);
         }
         check(p.mark !== 2, "猫化时无法拾取");
         requireLaw(r, p, "拾取", arg);

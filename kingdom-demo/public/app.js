@@ -90,7 +90,13 @@ function proposal(s) {
           btn("给我灵感", "idea") +
           btn("提交规则", "submit", "", "gold")
       : s.phase === "确认改写"
-        ? own +
+        ? (s.changes?.length
+            ? s.changes.map((c) =>
+                "<p><b>" + (c.seat === s.me ? "你的提案" : "伙伴的提案") +
+                "</b> · " + safe(c.reason) + "</p><p>原文　" + safe(c.from) +
+                "</p><p>建议　<b>" + safe(c.to) + "</b></p>"
+              ).join("")
+            : own) +
           (s.confirmed
             ? "等待伙伴确认"
             : btn("接受我的改写", "confirm", "", "gold") +

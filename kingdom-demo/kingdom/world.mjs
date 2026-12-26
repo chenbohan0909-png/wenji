@@ -8,7 +8,16 @@ import {
 } from "./mechanics.mjs";
 import { giftIntent } from "./actions.mjs";
 import { act, room, places, items } from "./engine.mjs";
-import { catalog, rules } from "./rules.mjs";
+import { RuleIssue } from "./rule-check.mjs";
+import {
+  catalog,
+  rules,
+  catalogId,
+  deps,
+  jointPickup,
+  jointIds,
+  jointAllowed,
+} from "./rules.mjs";
 import { randomInt } from "node:crypto";
 const valid = (id) => Number.isInteger(id) && !!rules[id];
 function ensure(ok, msg) {
@@ -31,7 +40,7 @@ export function simulate(mode, w, trace) {
     for (const l of matching(w, event, op === "event" ? p.pos : arg)) {
       for (const j of op === "escape" ? [0, 1] : [i]) {
         const actor = r.players[j];
-        if (has(r, actor, l.need)) continue;
+        if (has(r, actor, l.need) || jointAllowed(r, l.pickupId)) continue;
         if (l.need === "猫" || l.need === "猫耳") {
           if (op === "take" && l.need === "猫") throw Error("猫化无法拾取");
           // Prefer an unconditional player-defined transformation at the gate.
@@ -167,6 +176,16 @@ export function simulate(mode, w, trace) {
       const i = w.tasks.includes(item) ? w.tasks.indexOf(item) : item % 2;
       try {
         step(i, "move", item);
+        if (
+          w.ids.some(
+            (id) =>
+              jointIds.has(id) &&
+              deps[id][0] === item &&
+              !r.taken.includes(deps[id][1]),
+          ) &&
+          r.players[1 - i].pos !== item
+        )
+          step(1 - i, "move", item);
         step(i, "take", item);
       } catch {}
     }
@@ -192,6 +211,11 @@ export function compile(mode, required, kind, draft) {
   ensure(
     Array.isArray(ids) &&
       ids.every(valid) &&
+      ids.every(
+        (id) =>
+          (!jointIds.has(id) || required.includes(id)) &&
+          !ids.includes(jointPickup.get(id)),
+      ) &&
       new Set(ids).size === ids.length &&
       ids.length === count(kind) &&
       required.every((id) => ids.includes(id)),
@@ -221,30 +245,39 @@ export function compile(mode, required, kind, draft) {
   return w;
 }
 const count = (kind) => (kind === "hidden" ? 10 : kind === "false" ? 7 : 6);
-export async function audit(mode, proposals, ask) {
-  // Exact matches have authoritative IDs. Keep dependency replay and author
-  // consent, but don't pay for a model response that would be discarded.
-  const result = proposals.every((line) => rules.includes(line))
-    ? { ids: proposals.map((line) => rules.indexOf(line)) }
-    : await ask("audit", { ...catalog, mode, proposals });
-  ensure(
-    Array.isArray(result?.ids) &&
-      result.ids.length === proposals.length &&
-      result.ids.every(valid),
-    "审核格式错误",
+// At most six proposals. Minimize the number of changed lines across
+// the entire dependency graph, including the palace's built-in bell lock.
+// For ties prefer retaining earlier lines. Never substitute a different item.
+export function resolvePickups(mode, ids) {
+  const bits = (n) => n.toString(2).split("1").length - 1;
+  const masks = Array.from({ length: 1 << ids.length }, (_, i) => i).sort(
+    (a, b) => bits(a) - bits(b) || b - a,
   );
-  // Reject dependency cycles before requesting a world. Any replacement is still author-gated.
-  const ids = [];
-  for (const [i, line] of proposals.entries()) {
-    const id = rules.includes(line) ? rules.indexOf(line) : result.ids[i];
+  for (const mask of masks) {
+    const candidate = ids.map((id, i) =>
+      mask & (1 << i) ? jointPickup.get(id) : id,
+    );
+    if (
+      candidate.includes(undefined) ||
+      candidate.some((id) => candidate.includes(jointPickup.get(id)))
+    )
+      continue;
     try {
-      simulate(mode, { ids: [...ids, id], tasks: [1, 2] });
-      ids.push(id);
+      simulate(mode, { ids: candidate.filter(valid), tasks: [1, 2] });
+      return candidate;
     } catch {
-      ids.push([0, 1, 13, 14, 15, 16].find((x) => !ids.includes(x)));
+      // No path with this set of exceptions. The original is never discarded.
     }
   }
-  return ids;
+  throw new RuleIssue(
+    "这些拾取条件互相依赖，无法在保留原物品的前提下解开。请选一件允许先拿的物品，重新提案。",
+  );
+}
+export async function audit(mode, proposals) {
+  const ids = proposals.map(catalogId);
+  if (!ids.every(valid))
+    throw new RuleIssue("请按原文提交原创规则，不能用其他预设替换。");
+  return resolvePickups(mode, ids);
 }
 export async function build(
   mode,
@@ -254,10 +287,25 @@ export async function build(
   kind = mode === "新手" ? "true" : randomInt(2) ? "false" : "hidden",
 ) {
   const required = [...new Set(accepted)];
+  const available = { ...catalog, rules: { ...catalog.rules } };
+  for (const id of required)
+    if (jointIds.has(id)) {
+      available.rules[id] = rules[id];
+      for (const [original, alt] of jointPickup)
+        if (alt === id) delete available.rules[original];
+    }
   // Give the designer a solvable completion rather than making it guess
   // a dependency graph from scratch. The result still passes compile + review.
   const suggestedIds = [...required];
-  for (const id of new Set([13, 14, 15, 16, 0, 1, ...rules.keys()])) {
+  for (const id of new Set([
+    13,
+    14,
+    15,
+    16,
+    0,
+    1,
+    ...Object.keys(available.rules).map(Number),
+  ])) {
     if (suggestedIds.length === count(kind)) break;
     if (suggestedIds.includes(id)) continue;
     try {
@@ -272,7 +320,7 @@ export async function build(
     try {
       progress(attempt ? "修复并重验" : "生成世界");
       const draft = await ask("build", {
-        ...catalog,
+        ...available,
         mode,
         required,
         count: count(kind),
@@ -283,12 +331,12 @@ export async function build(
       const w = compile(mode, required, kind, draft);
       progress("独立复核");
       const result = await ask("review", {
-        ...catalog,
+        ...available,
         mode,
         required,
         kind,
         world: w,
-        step: "[席位0或1,操作,地点或物品编号]，4为城门，每步预估5秒。服务器已经逐步执行成功。按队伍判断物品依赖，escape是两人共同出城，任一人发起即可。普通模式的假规则或隐藏规则以kind为准。",
+        step: "[席位0或1,操作,地点或物品编号]，4为城门，每步预估5秒。服务器已经逐步执行成功。按队伍判断物品依赖，双人会合拾取是单人前置条件的例外，同地时任意一人可取，escape是两人共同出城，任一人发起即可。普通模式的假规则或隐藏规则以kind为准。",
       });
       ensure(
         result?.ok === true,

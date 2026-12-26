@@ -1,8 +1,15 @@
 import { checkProposals, RuleIssue } from "./rule-check.mjs";
-import { design, verify } from "./creative.mjs";
+import { design, verify, wording } from "./creative.mjs";
 import { act } from "./engine.mjs";
-import { audit, build, simulate } from "./world.mjs";
-import { rules } from "./rules.mjs";
+import { audit, build, simulate, resolvePickups } from "./world.mjs";
+import {
+  rules,
+  catalogId,
+  jointIds,
+  jointPickup,
+  deps,
+  names,
+} from "./rules.mjs";
 import { official } from "./model.mjs";
 import { readFileSync } from "node:fs";
 const samples = ["新手", "普通"].map((mode) =>
@@ -56,6 +63,14 @@ function fail(r, e) {
 }
 const validators = new WeakMap();
 function publish(r, w) {
+  // Preserve the actual accepted wording, including common pickup synonyms.
+  if (r.accepted && !w.laws && r.players.every((p) => p.suggest)) {
+    const labels = r.players.flatMap((p) => p.suggest);
+    w.public.rules = w.public.rules.map((text) => {
+      const index = r.accepted.indexOf(rules.indexOf(text));
+      return index < 0 ? text : labels[index];
+    });
+  }
   const proof = simulate(r.mode, w);
   const coverage = validators.get(r)?.(r.mode, w, proof.path);
   if (w.laws?.length && coverage) w.coverage = coverage;
@@ -88,7 +103,7 @@ function generate(r, ask) {
     });
 }
 async function custom(r, ask, lines) {
-  r.original = lines;
+  r.original = r.players.flatMap((p) => p.lines);
   let feedback = "",
     issue;
   for (let n = 0; n < 2; n++) {
@@ -134,8 +149,19 @@ function review(r, ask) {
     fail(r, e);
     return;
   }
-  if (proposals.some((x) => !rules.includes(x))) {
-    r.pending = custom(r, ask, proposals);
+  const originals = proposals.map(catalogId);
+  // For mixed proposals, resolve only known pickup edges. Leave all
+  // remaining player text intact for the custom compiler.
+  if (originals.includes(-1)) {
+    try {
+      const resolved = resolvePickups(r.mode, originals);
+      const lines = proposals.map((line, i) =>
+        resolved[i] === originals[i] ? line : rules[resolved[i]],
+      );
+      r.pending = custom(r, ask, lines);
+    } catch (e) {
+      fail(r, e);
+    }
     return;
   }
   r.pending = audit(r.mode, proposals, ask)
@@ -143,7 +169,10 @@ function review(r, ask) {
       r.accepted = ids;
       let offset = 0;
       for (const p of r.players) {
-        p.suggest = p.lines.map(() => rules[ids[offset++]]);
+        p.suggest = p.lines.map((line) => {
+          const id = ids[offset++];
+          return id === catalogId(line) ? line : rules[id];
+        });
         p.confirmed = p.lines.every((line, i) => line === p.suggest[i]);
       }
       if (r.players.every((p) => p.confirmed)) generate(r, ask);
@@ -151,12 +180,58 @@ function review(r, ask) {
     })
     .catch((e) => fail(r, e));
 }
+function changes(r) {
+  if (r.phase !== "确认改写") return;
+  return r.players.flatMap((author, seat) =>
+    author.lines.flatMap((from, i) => {
+      const to = author.suggest[i];
+      if (from === to) return [];
+      const id = catalogId(to);
+      let reason = "只调整表述，原文和建议请逐条核对。";
+      if (jointIds.has(id)) {
+        const [target, need] = deps[id];
+        reason =
+          names[target] +
+          "和" +
+          names[need] +
+          "的拾取条件形成循环。保留单人条件，增加双人会合的例外。";
+      }
+      return [{ seat, from, to, reason }];
+    }),
+  );
+}
 export function dispatch(r, key, action, ask = official, validatePath) {
   if (validatePath) validators.set(r, validatePath);
   const { op, arg } = action;
   const p = r.players.find((x) => x.key === key);
   if (!r.ai || r.world || r.phase === "准备") return act(r, key, action);
   requireState(p);
+  // In-flight rooms from an older deployment may still carry a preset
+  // unrelated to the original. Do not display or accept those suggestions.
+  if (
+    r.phase === "确认改写" &&
+    r.players.some((author) =>
+      author.lines.some((from, i) => {
+        const to = author.suggest[i];
+        return (
+          wording(from) !== wording(to) &&
+          jointPickup.get(catalogId(from)) !== catalogId(to)
+        );
+      }),
+    )
+  ) {
+    for (const author of r.players) {
+      delete author.suggest;
+      delete author.confirmed;
+    }
+    delete r.draft;
+    delete r.accepted;
+    fail(
+      r,
+      new RuleIssue("旧版建议可能改变提案原意，已保留双方原文。请重新提案。"),
+    );
+    return dispatch(r, key, { op: "sync" }, ask, validatePath);
+  }
   if (op === "submit") {
     requireState(r.phase === "提案" && !p.lines);
     if (
@@ -233,6 +308,7 @@ export function dispatch(r, key, action, ask = official, validatePath) {
     lines: p.lines,
     previous: p.previous,
     suggest: p.suggest,
+    changes: changes(r),
     confirmed: p.confirmed,
     elapsed: r.since ? Math.floor((Date.now() - r.since) / 1000) : 0,
     originals: r.players.every((x) => x.lines)

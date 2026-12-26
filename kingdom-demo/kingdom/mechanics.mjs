@@ -1,4 +1,4 @@
-import { names } from "./rules.mjs";
+import { names, catalogId, deps, jointAllowed } from "./rules.mjs";
 // Simulation observers never enter a room snapshot or a live request.
 const observers = new WeakMap();
 export function observeLaws(room, observer, step) {
@@ -25,6 +25,22 @@ export function validate(data, lines) {
   )
     bad();
   return data.laws.map((raw, i) => {
+    const pickupId = catalogId(lines[i]);
+    if (deps[pickupId]) {
+      const [at, need] = deps[pickupId];
+      return {
+        text: lines[i],
+        on: "拾取",
+        at,
+        need: names[need],
+        grant: "",
+        remove: "",
+        scope: "自己",
+        undo: "",
+        period: 0,
+        pickupId,
+      };
+    }
     // This is the game's built-in two-stage action, never an extra button
     // which grants full cat form on the first click.
     if (/^(?:连续)?触碰禁铃(?:两次|2次)(?:就)?会变成猫[。！]?$/.test(lines[i]))
@@ -126,7 +142,7 @@ export function requireLaw(r, p, event, at) {
     for (const actor of event === "出城"
       ? r.players.filter((x) => !x.watching)
       : [p]) {
-      if (!has(r, actor, l.need))
+      if (!has(r, actor, l.need) && !jointAllowed(r, l.pickupId))
         throw Error(
           l.text +
             " · " +

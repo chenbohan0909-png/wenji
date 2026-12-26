@@ -123,7 +123,7 @@ test("有条件的同一动作不会绕过校验，非主线死规则不能借�
   for (let i = 0; i < 2; i++) run(i, "join", { name: "玩家" + i, avatar: i });
   run(0, "ready");
   run(1, "ready");
-  run(0, "submit", ["跳舞会消除浓雾"]);
+  run(0, "submit", ["跳舞会消除雾气。"]);
   run(1, "submit", ["挥手会获得星星"]);
   await r.pending;
   assert.equal(r.phase, "确认改写");

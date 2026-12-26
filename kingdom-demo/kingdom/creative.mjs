@@ -1,10 +1,29 @@
-import { checkEffects } from "./rule-check.mjs";
-import { catalog, rules } from "./rules.mjs";
+import { checkEffects, RuleIssue } from "./rule-check.mjs";
+import { catalog, rules, catalogId } from "./rules.mjs";
 import { validate } from "./mechanics.mjs";
 import { simulate } from "./world.mjs";
+// The compiler may polish surface wording, never change the objects,
+// participants, polarity, location or trigger to make an easier world.
+export const wording = (s) =>
+  s
+    .normalize("NFKC")
+    .replace(/[\s。,!]/gu, "")
+    .replaceAll("得到", "获得")
+    .replaceAll("才可以", "才能")
+    .replaceAll("还需要", "还需");
 export async function design(mode, lines, ask, feedback = "") {
   const data = await ask("design", { mode, proposals: lines, feedback });
   const laws = validate(data, lines);
+  for (const [i, l] of laws.entries()) {
+    if (wording(l.text) !== wording(lines[i]))
+      throw new RuleIssue(
+        "第" +
+          (i + 1) +
+          "条「" +
+          lines[i] +
+          "」的改写可能改变原意，已保留原文。请明确触发条件和效果后重新提案。",
+      );
+  }
   checkEffects(laws, mode);
   const tasks = data.tasks;
   if (
@@ -15,7 +34,7 @@ export async function design(mode, lines, ask, feedback = "") {
   )
     throw Error("任务异常");
   const visible = [...new Set(laws.map((x) => x.text))];
-  const ids = visible.map((x) => rules.indexOf(x)).filter((x) => x >= 0);
+  const ids = visible.map(catalogId).filter((x) => x >= 0);
   for (const id of [13, 14, 15, 16, 0, 1]) {
     if (visible.length >= (mode === "新手" ? 6 : 7)) break;
     if (!visible.includes(rules[id])) {
