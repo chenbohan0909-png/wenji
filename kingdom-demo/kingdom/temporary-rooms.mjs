@@ -19,8 +19,20 @@ export function temporaryRooms(cache, secret, ttlMs) {
     32,
   );
   const waiting = new Map();
+  const successor = (path, etag) => path + "/next/" + (etag || "new");
   const load = async (path) => {
-    const token = await cache.get(path);
+    let token = await cache.get(path);
+    // A warm worker may still serve the preceding snapshot. Follow a
+    // short-lived chain of immutable revisions instead of writing over it.
+    for (let i = 0; i < 10; i++) {
+      const tag = token
+        ? Buffer.from(token, "base64url").subarray(0, 12).toString("hex")
+        : undefined;
+      const next = await cache.get(successor(path, tag));
+      if (!next) break;
+      token = next;
+      if (i === 9) throw Error("Session revision lag");
+    }
     if (token == null) return {};
     const bytes = Buffer.from(token, "base64url");
     const cipher = createDecipheriv("aes-256-gcm", key, bytes.subarray(0, 12));
@@ -41,11 +53,11 @@ export function temporaryRooms(cache, secret, ttlMs) {
     // This is best effort, not an atomic database transaction.
     const iv = randomBytes(12),
       etag = iv.toString("hex");
-    const lock = "claim:" + path;
+    const lock = "claim:" + successor(path, expected);
     const current = await load(path);
     if (current.etag !== expected) throw new RevisionConflict();
     await cache.set(lock, etag, { ttl: 5, name: "kingdom-claim" });
-    await pause(55);
+    await pause(140);
     if (
       (await cache.get(lock)) !== etag ||
       (await load(path)).etag !== expected
@@ -59,12 +71,23 @@ export function temporaryRooms(cache, secret, ttlMs) {
       cipher.final(),
       cipher.getAuthTag(),
     ]);
-    await cache.set(path, token.toString("base64url"), {
+    const sealed = token.toString("base64url");
+    await cache.set(successor(path, expected), sealed, {
+      ttl: 20,
+      name: "kingdom-revision",
+    });
+    await cache.set(path, sealed, {
       ttl: Math.ceil(ttlMs / 1000),
       name: "kingdom-session",
     });
-    if ((await load(path)).etag !== etag) throw new RevisionConflict();
-    return { etag };
+    // Confirmation can race a later action. Check our specific revision,
+    // not the head, which may already contain that subsequent action.
+    for (const delay of [0, 75, 150, 250]) {
+      if (delay) await pause(delay);
+      if ((await cache.get(successor(path, expected))) === sealed)
+        return { etag };
+    }
+    throw new RevisionConflict();
   }
   async function save(path, data, expected) {
     const previous = waiting.get(path) ?? Promise.resolve();

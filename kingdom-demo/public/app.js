@@ -206,6 +206,7 @@ async function run(op, arg) {
         pass: op==="create" ? sessionStorage.wenjiPass : undefined,
         op,
         arg,
+        minVersion: state?.version,
         round: state?.round,
         epoch: state?.epoch,
         uid: Date.now() + "-" + Math.random(),

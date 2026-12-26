@@ -53,7 +53,14 @@ async function finish(path,r,etag){
   r.end+=Math.max(0,now-r.g.last)
   r.g.last=now
  }
- await save(path,r,etag)
+ for(let retry=0;;retry++){
+  try{await save(path,r,etag);return}
+  catch(e){
+   if(!sessionStore||!conflict(e)||retry>=3)throw e
+   await new Promise(resolve=>setTimeout(resolve,120+retry*160))
+   if((await read(path)).etag!==etag)return
+  }
+ }
 }
 function snapshot(id,r,s){
  s.listening=!!r.players[s.me]?.listen
@@ -82,6 +89,14 @@ export default async function handler(req,res){
   const path='rooms/'+id+'.json'
   let {r,etag}=await read(path)
   const now=Date.now()
+  if(sessionStore&&!create && retry<4 && (!r ||
+    (op!=='join'&&!r.players.some(p=>p.key===key)) ||
+    (Number.isSafeInteger(req.body.minVersion)&&r.version<req.body.minVersion))){
+    await new Promise(resolve=>setTimeout(resolve,120+retry*75))
+    continue
+  }
+  if(sessionStore && !create && r && Number.isSafeInteger(req.body.minVersion)&&r.version<req.body.minVersion)
+    return send({error:'房间正在同步，请重试'},503)
   if(create){
     if(r&&now-r.touch<ttl)continue
     r=room(true)
