@@ -63,6 +63,8 @@ test("双人房间从准备、快速开局到探索，双方轮询与行动保�
     assert.equal(res.statusCode, 200, result?.error);
     return result;
   }
+  let now = Date.now();
+  t.mock.method(Date, "now", () => now);
   id = (await call(0, "create", { name: "猫球", avatar: 0 })).id;
   await call(1, "join", { name: "米米", avatar: 1 });
   await call(0, "quick");
@@ -75,4 +77,18 @@ test("双人房间从准备、快速开局到探索，双方轮询与行动保�
   await call(0, "move", 1);
   assert.equal((await call(1)).players[0].pos, 1);
   assert.equal(records.size, 1);
+
+  // Seat 1's final sync arrives just before the write interval elapses.
+  // Seat 0 should see ten uninterrupted seconds before a real disconnect.
+  now += 2999;
+  await call(1);
+  for (const ms of [4000, 4000, 1999]) {
+    now += ms;
+    assert.equal((await call(0)).offline, null);
+  }
+  now += 2;
+  assert.equal((await call(0)).offline, 60);
+  await call(1);
+  assert.equal((await call(0)).offline, null);
+  assert.equal((await call(1)).players[0].pos, 1);
 });

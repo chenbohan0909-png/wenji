@@ -11,6 +11,7 @@ import {official} from '../kingdom/model.mjs'
 
 const ttl=7200000
 const storeMode=process.env.KINGDOM_ROOM_STORE || (process.env.KV_REST_API_URL?'redis':'blob')
+const heartbeatInterval=storeMode==='redis'?3000:2200
 let sessionStore
 function initStore(){
  if(sessionStore || storeMode==='blob')return
@@ -114,7 +115,9 @@ export default async function handler(req,res){
     if(r&&now-r.touch<ttl)continue
     r=room(true)
   }else if(!r||now-r.touch>=ttl)return send({error:'房间不存在或已过期'},404)
-  r.presenceGraceMs=10000
+  // The most recent successful sync can be newer than the stored heartbeat.
+  // Leave a full ten seconds even when that sync skipped a redundant write.
+  r.presenceGraceMs=10000+(storeMode==='redis'?heartbeatInterval:0)
   const seat=r.players.findIndex(p=>p.key===key)
   if(!create&&seat<0&&op!=='join')return send({error:'请重新入房'},403)
   if(waitingForProposal)return send({error:'请等双方准备好后再提交规则'},409)
@@ -168,7 +171,7 @@ export default async function handler(req,res){
     const s=play(r,key,{op:create?'join':op,arg,epoch,round,uid},now,ask)
     data=snapshot(id,r,s)
    }catch(e){unlock(false);return send({error:e.message},400)}
-   if(op==='sync'&&!expired&&version===r.version&&(!r.g||data.ended||now-last<3000))return send(data)
+   if(op==='sync'&&!expired&&version===r.version&&(!r.g||data.ended||now-last<heartbeatInterval))return send(data)
   }
   const asyncJob=r.pending||r.players.some(p=>p.wait?.task)
   if(asyncJob)r.busyUntil=now+115000
