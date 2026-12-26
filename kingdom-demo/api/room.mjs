@@ -1,5 +1,6 @@
 import {get,put,BlobPreconditionFailedError} from '@vercel/blob'
-import {waitUntil} from '@vercel/functions'
+import {temporaryRooms,RevisionConflict} from '../kingdom/temporary-rooms.mjs'
+import {waitUntil,getCache} from '@vercel/functions'
 import {randomInt} from 'node:crypto'
 import QRCode from 'qrcode'
 import {room} from '../kingdom/engine.mjs'
@@ -7,15 +8,25 @@ import {play} from '../kingdom/adventure.mjs'
 import {official} from '../kingdom/model.mjs'
 
 const ttl=7200000
+const sessionStore=process.env.KINGDOM_ROOM_STORE==='runtime'?
+  temporaryRooms(getCache({namespace:'kingdom-demo-v1'}),process.env.WENJI_ROUND_KEY,ttl):null
+const conflict=e=>e instanceof BlobPreconditionFailedError||e instanceof RevisionConflict
 const encode=r=>JSON.stringify(r,(k,v)=>v instanceof Set?[...v]:v instanceof Promise?undefined:v)
 async function read(path){
+ if(sessionStore){
+  const {data,etag}=await sessionStore.load(path)
+  if(!data)return {}
+  const r=JSON.parse(data)
+  if(r.g)r.g.seen=new Set(r.g.seen)
+  return {r,etag}
+ }
  const result=await get(path,{access:'private',useCache:false,headers:{"Accept-Encoding":"identity"}})
  if(!result)return {}
  const r=await new Response(result.stream).json()
  if(r.g)r.g.seen=new Set(r.g.seen)
  return {r,etag:result.blob.etag}
 }
-const save=(path,r,etag)=>put(path,encode(r),{
+const save=(path,r,etag)=>sessionStore?sessionStore.save(path,encode(r),etag):put(path,encode(r),{
  access:'private',contentType:'application/octet-stream',addRandomSuffix:false,
  ...(etag?{allowOverwrite:true,ifMatch:etag}:{})
 })
@@ -93,7 +104,7 @@ export default async function handler(req,res){
     await save(path,r,etag)
     return send(snapshot(id,r,s))
    }catch(e){
-    if(e instanceof BlobPreconditionFailedError)continue
+    if(conflict(e))continue
     if(e.name==='Error')return send({error:e.message},400)
     throw e
    }
@@ -136,11 +147,11 @@ export default async function handler(req,res){
   try{
    const saved=await save(path,r,etag)
    unlock(true)
-   if(asyncJob)waitUntil(finish(path,r,saved.etag).catch(e=>{if(!(e instanceof BlobPreconditionFailedError))console.error('room completion',e.name)}))
+   if(asyncJob)waitUntil(finish(path,r,saved.etag).catch(e=>{if(!conflict(e))console.error('room completion',e.name)}))
    return send(data)
   }catch(e){
    unlock(false)
-   if(e instanceof BlobPreconditionFailedError){
+   if(conflict(e)){
      if(retry===4)console.warn('room conflict',op,r.phase,etag?.length,etag?.startsWith('W/'))
      await new Promise(resolve=>setTimeout(resolve,40+randomInt(120)))
      continue
