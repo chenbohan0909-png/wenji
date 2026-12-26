@@ -9,14 +9,14 @@ import {official} from '../kingdom/model.mjs'
 const ttl=7200000
 const encode=r=>JSON.stringify(r,(k,v)=>v instanceof Set?[...v]:v instanceof Promise?undefined:v)
 async function read(path){
- const result=await get(path,{access:'private',useCache:false})
+ const result=await get(path,{access:'private',useCache:false,headers:{"Accept-Encoding":"identity"}})
  if(!result)return {}
  const r=await new Response(result.stream).json()
  if(r.g)r.g.seen=new Set(r.g.seen)
  return {r,etag:result.blob.etag}
 }
 const save=(path,r,etag)=>put(path,encode(r),{
- access:'private',contentType:'application/json',addRandomSuffix:false,
+ access:'private',contentType:'application/octet-stream',addRandomSuffix:false,
  ...(etag?{allowOverwrite:true,ifMatch:etag}:{})
 })
 function recover(r){
@@ -35,6 +35,7 @@ async function finish(path,r,etag){
   delete r.pending
   delete r.busyUntil
  }catch{recover(r)}
+ if(r.world&&!r.g)play(r,r.players[0].key,{op:"sync"},Date.now())
  if(r.g){
   const now=Date.now()
   for(const p of r.players)if(!p.gone)p.last=now
@@ -120,7 +121,11 @@ export default async function handler(req,res){
    return send(data)
   }catch(e){
    unlock(false)
-   if(e instanceof BlobPreconditionFailedError)continue
+   if(e instanceof BlobPreconditionFailedError){
+     if(retry===4)console.warn('room conflict',op,r.phase,etag?.length,etag?.startsWith('W/'))
+     await new Promise(resolve=>setTimeout(resolve,40+randomInt(120)))
+     continue
+   }
    throw e
   }
  }
