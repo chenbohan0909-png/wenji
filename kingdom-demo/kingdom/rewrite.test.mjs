@@ -177,3 +177,21 @@ test("旧版房间残留的不相关建议不能被继续接受", async () => {
   go(1, "edit");
   assert.deepEqual(go(1).previous, [bell]);
 });
+test("复核能看见两人会合取铃，以及另一人随后凭全队铜铃取得绸带", async () => {
+  const ids = await audit("新手", [ribbon, bell]);
+  const w = await design(
+    "新手",
+    [ribbon, "拍手会获得星星", rules[ids[1]]],
+    ask,
+  );
+  const trace = [];
+  simulate("新手", w, trace);
+  const copper = trace.find((x) => x.队伍新取得 === "铜铃");
+  const silk = trace.find((x) => x.队伍新取得 === "月光绸带");
+  assert.equal(copper.全队在此会合, true);
+  assert.equal(copper.地点, "钟楼");
+  assert(!copper.拾取前队伍物品.includes("月光绸带"));
+  assert(silk.拾取前队伍物品.includes("铜铃"));
+  assert.notEqual(silk.拾取者, copper.拾取者);
+  assert(copper.步骤 < silk.步骤);
+});

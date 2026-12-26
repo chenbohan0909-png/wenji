@@ -113,10 +113,25 @@ export function simulate(mode, w, trace) {
       ...(x.mark === 2 ? ["猫"] : x.mark === 1 ? ["猫耳"] : []),
     ];
     const before = trace && r.players.map(statuses);
+    const inventory =
+      trace &&
+      op === "take" &&
+      w.laws?.some((l) => l.on === "拾取" || items.includes(l.need))
+        ? r.taken.map((n) => items[n])
+        : null;
     if (op === "risk") p.mark = (p.mark || 0) + 1;
     else act(r, i ? "B" : "A", { op, arg }, (path.length + 1) * 5000);
     path.push([i, op, arg]);
     if (trace) {
+      if (inventory)
+        trace.push({
+          步骤: path.length,
+          拾取前队伍物品: inventory,
+          全队在此会合: r.players.every((x) => x.pos === arg),
+          地点: places[arg],
+          拾取者: i,
+          队伍新取得: items[arg],
+        });
       if (op === "risk")
         trace.push(
           "第" +
@@ -154,6 +169,7 @@ export function simulate(mode, w, trace) {
       if (op === "escape")
         trace.push({
           result: r.phase,
+          队伍已取得: r.taken.map((k) => items[k]),
           exitChecks: matching(w, "出城", 4).map((l) => ({
             need: l.need,
             passedByPlayer: r.players.map((x) => has(r, x, l.need)),
@@ -161,7 +177,7 @@ export function simulate(mode, w, trace) {
           players: r.players.map((x, j) => ({
             player: j,
             location: places[x.pos],
-            items: x.bag.map((k) => items[k]),
+            个人收集任务完成: x.found === true,
             形态: ["人形", "猫耳", "猫"][x.mark || 0],
             附加状态: [...(x.traits || []), ...(x.forgot ? ["失忆"] : [])],
           })),
