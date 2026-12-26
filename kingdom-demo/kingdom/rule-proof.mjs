@@ -1,4 +1,4 @@
-import { has, observeLaws } from "./mechanics.mjs";
+import { has, observeLaws, secondBell } from "./mechanics.mjs";
 import { RuleIssue, checkEffects } from "./rule-check.mjs";
 
 // Branch only from states reached by actual multiplayer transitions. The main
@@ -136,6 +136,7 @@ export function proveRules(start, path, tick, interact) {
           } else if (l.on === "拾取") yield [i, "take", p.pos];
           else if (l.on === "交谈") yield [i, "npc"];
           else if (l.on === "调查") yield [i, "inspect"];
+          else if (l.on === secondBell) yield [i, "risk"];
           else if (l.on !== "出城") yield [i, "event", l.on];
           if (l.undo && has(r, p, l.grant)) yield [i, "event", l.undo];
         }

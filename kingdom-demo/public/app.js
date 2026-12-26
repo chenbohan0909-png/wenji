@@ -204,7 +204,7 @@ async function run(op, arg) {
         epoch: state?.epoch,
         uid: Date.now() + "-" + Math.random(),
       }),
-      signal: AbortSignal.timeout(14000),
+      signal: AbortSignal.timeout(op === "sync" && state ? 4200 : 14000),
     });
     const s = await resp.json();
     if (s.error) {
@@ -372,6 +372,9 @@ main.onclick = async (e) => {
   if (op === "event") return run(op, state.customEvents[Number(arg)]);
   run(op, op === "mode" ? arg : Number(arg));
 };
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "visible" && state) run("sync");
+});
 if (id) run("sync");
 else home();
 setInterval(() => {

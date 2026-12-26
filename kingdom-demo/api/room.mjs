@@ -75,6 +75,7 @@ export default async function handler(req,res){
     if(r&&now-r.touch<ttl)continue
     r=room(true)
   }else if(!r||now-r.touch>=ttl)return send({error:'房间不存在或已过期'},404)
+  r.presenceGraceMs=10000
   const seat=r.players.findIndex(p=>p.key===key)
   if(!create&&seat<0&&op!=='join')return send({error:'请重新入房'},403)
   if(r.busyUntil>now){

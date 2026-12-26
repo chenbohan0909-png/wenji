@@ -2,6 +2,7 @@ import { proveRules } from "./rule-proof.mjs";
 import { journey, handoff, grounded, visitGesture } from "./journey.mjs";
 import { context, commit, view, fork } from "./adjudicate.mjs";
 import {
+  secondBell,
   verbs,
   matching,
   has,
@@ -183,11 +184,13 @@ function tick(r, now) {
   if (!active(r)) return;
   const g = r.g,
     ps = r.players;
+  // The deployed adapter persists heartbeats less often than the local server.
+  const grace = r.presenceGraceMs ?? 5000;
   const absent = ps.filter(
-    (p) => live(p) && p.role === "玩家" && now - p.last >= 5000,
+    (p) => live(p) && p.role === "玩家" && now - p.last >= grace,
   );
   const since = absent.length
-    ? Math.min(...absent.map((p) => p.last + 5000))
+    ? Math.min(...absent.map((p) => p.last + grace))
     : now;
   const cut =
     g.cue ||
@@ -206,7 +209,7 @@ function tick(r, now) {
   }
   for (const p of absent)
     if (!p.gone) {
-      p.gone = p.last + 5000;
+      p.gone = p.last + grace;
       delete p.wait;
       r.version++;
     }
@@ -335,7 +338,10 @@ function interact(r, i, op, arg, now) {
     p.hints++;
   } else if (op === "risk") {
     check(p.mark < 2, "请先恢复人形");
-    p.mark++;
+    if (p.mark === 1 && matching(r.world, secondBell, p.pos).length) {
+      requireLaw(r, p, secondBell, p.pos);
+      trigger(r, p, secondBell, p.pos);
+    } else p.mark++;
     p.note =
       p.mark === 1
         ? "碰了禁铃，长出了猫耳。"
@@ -809,6 +815,8 @@ export function play(r, key, a, now = Date.now(), ask = official) {
     typeof a.uid === "string" && a.uid.length > 0 && a.uid.length <= 80,
     "缺少行动编号",
   );
+  // Active players can be tapping continuously while the client skips polling.
+  p.last = now;
   const id = i + "-" + a.uid;
   if (g.seen.has(id)) return snapshot(r, i, now);
   if (op === "heard") {

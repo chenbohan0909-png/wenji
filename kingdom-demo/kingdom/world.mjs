@@ -34,6 +34,29 @@ export function simulate(mode, w, trace) {
         if (has(r, actor, l.need)) continue;
         if (l.need === "猫" || l.need === "猫耳") {
           if (op === "take" && l.need === "猫") throw Error("猫化无法拾取");
+          // Prefer an unconditional player-defined transformation at the gate.
+          // This gives the semantic reviewer a direct witness on the exit path.
+          const transform =
+            op === "escape" &&
+            w.laws.find((x) => {
+              if (
+                x.grant !== l.need ||
+                x.need ||
+                x.remove ||
+                x.at !== -1 ||
+                x.scope !== "自己" ||
+                !verbs(w).includes(x.on) ||
+                matching(w, x.on, actor.pos).length !== 1 ||
+                w.laws.some((y) => y.undo === x.on)
+              )
+                return false;
+              try {
+                return !giftIntent(x.on, actor.pos);
+              } catch {
+                return false;
+              }
+            });
+          if (transform) step(j, "event", transform.on, depth + 1);
           while (!has(r, actor, l.need)) step(j, "risk", 0, depth + 1);
         } else {
           const source = w.laws.find(
@@ -76,13 +99,26 @@ export function simulate(mode, w, trace) {
       }
     }
     timers(r, (path.length + 1) * 5);
-    const before = trace && r.players.map((x) => [...(x.traits || [])]);
+    const statuses = (x) => [
+      ...(x.traits || []),
+      ...(x.mark === 2 ? ["猫"] : x.mark === 1 ? ["猫耳"] : []),
+    ];
+    const before = trace && r.players.map(statuses);
     if (op === "risk") p.mark = (p.mark || 0) + 1;
     else act(r, i ? "B" : "A", { op, arg }, (path.length + 1) * 5000);
     path.push([i, op, arg]);
     if (trace) {
+      if (op === "risk")
+        trace.push(
+          "第" +
+            path.length +
+            "步 玩家" +
+            i +
+            "触碰禁铃，变为" +
+            (p.mark === 2 ? "猫" : "猫耳形态"),
+        );
       const changes = r.players.flatMap((x, j) => {
-        const after = x.traits || [],
+        const after = statuses(x),
           who = (i === j ? "本人" : "伙伴") + "玩家" + j;
         return [
           ...after
@@ -93,7 +129,7 @@ export function simulate(mode, w, trace) {
             .map((t) => who + "失去" + t),
         ];
       });
-      if (op === "event" || changes.length)
+      if (op !== "risk" && (op === "event" || changes.length))
         trace.push(
           "第" +
             path.length +
@@ -117,8 +153,8 @@ export function simulate(mode, w, trace) {
             player: j,
             location: places[x.pos],
             items: x.bag.map((k) => items[k]),
-            traits: [...(x.traits || [])],
-            mark: x.mark || 0,
+            形态: ["人形", "猫耳", "猫"][x.mark || 0],
+            附加状态: [...(x.traits || []), ...(x.forgot ? ["失忆"] : [])],
           })),
         });
     }
@@ -186,7 +222,11 @@ export function compile(mode, required, kind, draft) {
 }
 const count = (kind) => (kind === "hidden" ? 10 : kind === "false" ? 7 : 6);
 export async function audit(mode, proposals, ask) {
-  const result = await ask("audit", { ...catalog, mode, proposals });
+  // Exact matches have authoritative IDs. Keep dependency replay and author
+  // consent, but don't pay for a model response that would be discarded.
+  const result = proposals.every((line) => rules.includes(line))
+    ? { ids: proposals.map((line) => rules.indexOf(line)) }
+    : await ask("audit", { ...catalog, mode, proposals });
   ensure(
     Array.isArray(result?.ids) &&
       result.ids.length === proposals.length &&
@@ -214,6 +254,19 @@ export async function build(
   kind = mode === "新手" ? "true" : randomInt(2) ? "false" : "hidden",
 ) {
   const required = [...new Set(accepted)];
+  // Give the designer a solvable completion rather than making it guess
+  // a dependency graph from scratch. The result still passes compile + review.
+  const suggestedIds = [...required];
+  for (const id of new Set([13, 14, 15, 16, 0, 1, ...rules.keys()])) {
+    if (suggestedIds.length === count(kind)) break;
+    if (suggestedIds.includes(id)) continue;
+    try {
+      simulate(mode, { ids: [...suggestedIds, id], tasks: [1, 2] });
+      suggestedIds.push(id);
+    } catch {
+      /* skip cyclic additions */
+    }
+  }
   let failure = "";
   for (let attempt = 0; attempt < 2; attempt++) {
     try {
@@ -223,6 +276,7 @@ export async function build(
         mode,
         required,
         count: count(kind),
+        suggestedIds,
         previousFailure: failure,
       });
       progress("双人模拟");
@@ -234,7 +288,7 @@ export async function build(
         required,
         kind,
         world: w,
-        step: "[席位0或1,操作,地点或物品编号]，4为城门，每步预估5秒",
+        step: "[席位0或1,操作,地点或物品编号]，4为城门，每步预估5秒。服务器已经逐步执行成功。按队伍判断物品依赖，escape是两人共同出城，任一人发起即可。普通模式的假规则或隐藏规则以kind为准。",
       });
       ensure(
         result?.ok === true,

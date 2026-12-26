@@ -9,7 +9,8 @@ export function observeLaws(room, observer, step) {
     observers.delete(room);
   }
 }
-const builtins = ["移动", "拾取", "调查", "交谈", "出城", "定时"];
+export const secondBell = "第二次触碰禁铃";
+const builtins = ["移动", "拾取", "调查", "交谈", "出城", "定时", secondBell];
 const isText = (s, n) =>
   typeof s === "string" && s.length <= n && !/[<>\x00-\x1f]/.test(s);
 export function validate(data, lines) {
@@ -23,7 +24,21 @@ export function validate(data, lines) {
     !isText(data.story, 180)
   )
     bad();
-  return data.laws.map((raw) => {
+  return data.laws.map((raw, i) => {
+    // This is the game's built-in two-stage action, never an extra button
+    // which grants full cat form on the first click.
+    if (/^(?:连续)?触碰禁铃(?:两次|2次)(?:就)?会变成猫[。！]?$/.test(lines[i]))
+      return {
+        text: lines[i],
+        on: secondBell,
+        at: -1,
+        need: "猫耳",
+        grant: "猫",
+        remove: "",
+        scope: "自己",
+        undo: "",
+        period: 0,
+      };
     const {
       text,
       on,
@@ -40,6 +55,7 @@ export function validate(data, lines) {
       !text.trim() ||
       ![on, need, grant, remove, undo].every((x) => isText(x, 30)) ||
       !on.trim() ||
+      on === secondBell ||
       !Number.isInteger(at) ||
       at < -1 ||
       at > 4 ||
